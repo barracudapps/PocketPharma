@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "880387983623",
+    "firebase_url": "https://pocketpharma-77636-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "pocketpharma-77636",
+    "storage_bucket": "pocketpharma-77636.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:880387983623:android:ef5f954272b8a1814b5da2",
+        "android_client_info": {
+          "package_name": "com.barracudapps.pocket_pharma"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "880387983623-9kh6e74tb56mij82l7b8d7med9lub37h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barracudapps.pocket_pharma",
+            "certificate_hash": "2083561b90413b11d401864a41c21558b1004b41"
+          }
+        },
+        {
+          "client_id": "880387983623-iucn5b3v1cjso7ce7gct58blrbej04jl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barracudapps.pocket_pharma",
+            "certificate_hash": "b73247506c7bddaca9664e2cc0a30c9101b10a63"
+          }
+        },
+        {
+          "client_id": "880387983623-uqh9mh8422iepge9iqt1d6h3gmbuue8c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArFv67Z3R4zWyH5ESgpFCqDyFy0S_qzqE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "880387983623-uqh9mh8422iepge9iqt1d6h3gmbuue8c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
