@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pocket_pharma/auth/auth.dart';
+import 'package:pocket_pharma/pages/root.dart';
+import 'package:pocket_pharma/tools/medication.dart';
 
 import '../tools/global_variables.dart' as GV;
 import '../tools/medslist.dart';
@@ -47,15 +49,23 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    sze = MediaQuery.of(context).size;
+    List<Medication> _pvMeds = widget.auth!.getMeds() as List<Medication>;
 
     return DraggableHome(
       alwaysShowLeadingAndAction: true,
       title: const Text("Pocket Pharma"),
       leading: IconButton(
-        onPressed: () => null,
+        onPressed: () {
+          Auth().signOut();
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>  RootPage(widget.auth!),
+            ),
+          );
+        },
         icon: const Icon(
-          Icons.account_circle_rounded,
+          Icons.exit_to_app,
         ),
       ),
       actions: [

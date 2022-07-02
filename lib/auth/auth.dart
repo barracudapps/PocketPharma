@@ -4,6 +4,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../tools/medication.dart';
+
 abstract class AuthImpl {
   Future<String> googleSignIn();
   Future<String> signIn(String email, String password);
@@ -13,17 +15,23 @@ abstract class AuthImpl {
   Future<String> getCurrentUserID();
   Future<String> getCurrentEmail();
   Future<void> signOut();
+
+  /////////// DATABASE ////////////
+  Future<List<Medication>> getMeds();
 }
 
 class Auth implements AuthImpl {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final DatabaseReference _databaseReference = FirebaseDatabase.instance.ref();
+  final DatabaseReference _dbRef = FirebaseDatabase.instance.ref();
 
+  /// It signs in the user using Google Sign In.
+  ///
+  /// Returns:
+  ///   The user's ID.
   Future<String> googleSignIn() async {
     String uid = "";
     try {
       final gUser = await GoogleSignIn().signIn();
-      print("HERE 2");
       final gSA = await gUser?.authentication;
       if(gSA != null) {
         final credential = GoogleAuthProvider.credential(
@@ -34,13 +42,17 @@ class Auth implements AuthImpl {
         uid = await getCurrentUserID();
       }
     }catch (e){
-      print("PROBLEM HERE");
       print(e);
     }
     return uid;
   }
 
-  Future<String> signIn(String email, String password) async {
+  /// A function that takes in two strings and returns a future string.
+  ///
+  /// Args:
+  ///   email (String): The email of the user.
+  ///   password (String): The password of the user.
+   Future<String> signIn(String email, String password) async {
     String uid = "";
     try {
       _firebaseAuth.signInWithEmailAndPassword(email: email, password: password)
@@ -51,6 +63,12 @@ class Auth implements AuthImpl {
      return uid;
   }
 
+  /// A function that takes in two parameters, email and password, and returns a
+  /// Future<String>
+  ///
+  /// Args:
+  ///   email (String): The email address of the user.
+  ///   password (String): The password for the user.
   Future<String> signUp(String email, String password) async {
     String uid = "" ;
     try {
@@ -65,6 +83,11 @@ class Auth implements AuthImpl {
     return uid;
   }
 
+  /// It resets the password of the user.
+  ///
+  /// Args:
+  ///   email (String): The email address of the user who wants to reset their
+  /// password.
   Future<void> resetPassword(String email) async {
     try {
       await _firebaseAuth.sendPasswordResetEmail(email: email);
@@ -73,14 +96,28 @@ class Auth implements AuthImpl {
     }
   }
 
+  /// Get the current user from Firebase Auth, and if there is one, return it as a
+  /// User object, otherwise return null.
   Future<User?> getCurrentUser() async => await _firebaseAuth.currentUser;
 
+  /// Get the current user, then get the user's ID.
   Future<String> getCurrentUserID() => getCurrentUser().then((user) => user!.uid);
 
+  /// Get the current user, then get the email of that user.
   Future<String> getCurrentEmail() => getCurrentUser().then((user) => user!.email!);
 
+  /// It signs out the user from the app.
   Future<void> signOut() async {
     await GoogleSignIn().signOut();
     await FirebaseAuth.instance.signOut();
+  }
+
+  /////////// DATABASE ////////////
+
+  Future<List<Medication>> getMeds() async{
+    List<Medication> _meds = [];
+    DatabaseReference _dbMeds = FirebaseDatabase.instance.ref("meds");
+    print("HERE: "+_dbMeds.get().toString());
+    return _meds;
   }
 }

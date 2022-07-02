@@ -114,7 +114,6 @@ class _LoginPageState extends State<LoginPage> {
         }
       } catch (e) {
         setState(() {
-          print(e);
           _isLoading = false;
           if(userId == null) {
             showDialog(

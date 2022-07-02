@@ -71,6 +71,8 @@ class _RootPageState extends State<RootPage> {
           onSignedIn: _signedIn,
         );
       case AuthStatus.SIGNED_IN:
+        widget.auth.getCurrentUserID().then((value) => _userID = value);
+        print("HERE= "+_userID.toString());
         if(_userID != null && _userID!.isNotEmpty) {
           return HomePage(
             userID: _userID,
@@ -78,6 +80,10 @@ class _RootPageState extends State<RootPage> {
             onSignedOut: _signedOut,
           );
         }
+        return LoginPage(
+          auth: widget.auth,
+          onSignedIn: _signedIn,
+        );
         break;
       case AuthStatus.NOT_DETERMINED:
         return _buildWaitingScreen();
