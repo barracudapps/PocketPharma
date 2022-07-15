@@ -22,7 +22,7 @@ abstract class AuthImpl {
 
 class Auth implements AuthImpl {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final DatabaseReference _dbRef = FirebaseDatabase.instance.ref();
+  final FirebaseDatabase _dbRef = FirebaseDatabase.instance;
 
   /// It signs in the user using Google Sign In.
   ///
@@ -116,8 +116,8 @@ class Auth implements AuthImpl {
 
   Future<List<Medication>> getMeds() async{
     List<Medication> _meds = [];
-    DatabaseReference _dbMeds = FirebaseDatabase.instance.ref("meds");
-    print("HERE: "+_dbMeds.get().toString());
+    DataSnapshot _dbMeds = await _dbRef.ref("meds").get();
+    print("HERE: "+_dbMeds.children.elementAt(0).value.toString());
     return _meds;
   }
 }

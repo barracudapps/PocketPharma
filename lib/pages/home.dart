@@ -5,6 +5,7 @@ import 'package:pocket_pharma/tools/medication.dart';
 
 import '../tools/global_variables.dart' as GV;
 import '../tools/medslist.dart';
+import 'alerts.dart';
 import 'search.dart';
 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -22,7 +23,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  Size sze = const Size(0, 0);
+  late List<Medication> _pvMeds;
 
   ListView _myListView() => ListView.builder(
     padding: const EdgeInsets.only(top: 0),
@@ -47,9 +48,13 @@ class _HomePageState extends State<HomePage> {
     },
   );
 
+  void _getMeds() async{
+    _pvMeds = await widget.auth!.getMeds();
+  }
+
   @override
   Widget build(BuildContext context) {
-    List<Medication> _pvMeds = widget.auth!.getMeds() as List<Medication>;
+    _getMeds();
 
     return DraggableHome(
       alwaysShowLeadingAndAction: true,
@@ -235,12 +240,12 @@ class _HomePageState extends State<HomePage> {
               FontAwesomeIcons.anglesRight,
               color: Colors.deepOrangeAccent,
             ),
-            onTap: () => null, /*Navigator.pushReplacement(
+            onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => null,
+                builder: (context) => AlertPage(auth: widget.auth!),
               ),
-            ),*/
+            ),
           ),
         ),
       ],
