@@ -49,7 +49,7 @@ class _HomePageState extends State<HomePage> {
   );
 
   void _getMeds() async{
-    _pvMeds = await widget.auth!.getMeds();
+    widget.auth!.getMeds();
   }
 
   @override

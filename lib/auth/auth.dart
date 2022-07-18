@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../tools/medication.dart';
+import '../tools/medslist.dart';
 
 abstract class AuthImpl {
   Future<String> googleSignIn();
@@ -17,12 +17,11 @@ abstract class AuthImpl {
   Future<void> signOut();
 
   /////////// DATABASE ////////////
-  Future<List<Medication>> getMeds();
+  Future<void> getMeds();
 }
 
 class Auth implements AuthImpl {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-  final FirebaseDatabase _dbRef = FirebaseDatabase.instance;
 
   /// It signs in the user using Google Sign In.
   ///
@@ -114,10 +113,33 @@ class Auth implements AuthImpl {
 
   /////////// DATABASE ////////////
 
-  Future<List<Medication>> getMeds() async{
-    List<Medication> _meds = [];
-    DataSnapshot _dbMeds = await _dbRef.ref("meds").get();
-    print("HERE: "+_dbMeds.children.elementAt(0).value.toString());
-    return _meds;
+  Future<void> getMeds() async{
+    medsList = [];
+    try {
+      FirebaseFirestore.instance.collection('meds').get().then((value) {
+        if (value.docs.isNotEmpty){
+          value.docs.forEach((el) {
+            medsList.add(
+              Medication(
+                image: el['img'],
+                name: el['name'],
+                brand: el['brand'],
+                use: el['use'],
+                doses: el['doses'],
+                symptoms: el['symptoms'],
+                conditions: el['conditions'],
+                price: el['price'],
+                prescription: el['prescription'],
+                barcode: el['barcode'],
+              ),
+            );
+            print("HERE: "+el['name']);
+          });
+        }
+      });
+    }catch(e){
+      print("OUPS");
+      medsList = [];
+    }
   }
 }

@@ -275,7 +275,7 @@ class MedItem extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text("${medication.getDosesLeft}/${medication.getDoses}"),
-                  Text("exp: ${medication.getDates[1].month}/${medication.getDates[1].year}")
+                  Text("exp: ${medication.getDates![1].month}/${medication.getDates![1].year}")
                 ],
               ),
             ),
