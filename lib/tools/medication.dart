@@ -6,7 +6,7 @@ class Medication{
   late final String brand;
   late final String use;
   late final int doses;
-  late int? dosesLeft;
+  late int dosesLeft;
   late final List<String> symptoms;
   late final List<String> conditions;
   late final List<DateTime>? dates;
@@ -20,7 +20,7 @@ class Medication{
     required this.brand,
     required this.use,
     required this.doses,
-    this.dosesLeft,
+    required this.dosesLeft,
     required this.symptoms,
     required this.conditions,
     this.dates,
@@ -34,7 +34,7 @@ class Medication{
   String get getBrand => brand;
   String get getUse => use;
   int get getDoses => doses;
-  int? get getDosesLeft => dosesLeft;
+  int get getDosesLeft => dosesLeft;
   List<String> get getSymptoms => symptoms;
   List<String> get getConditions => conditions;
   List<DateTime>? get getDates => dates;

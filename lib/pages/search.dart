@@ -9,6 +9,8 @@ import 'home.dart';
 
 import 'package:searchable_listview/searchable_listview.dart';
 import 'package:barcode_scan2/barcode_scan2.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
 
 class MedPage extends StatefulWidget{
   const MedPage({Key? key}) : super(key: key);
@@ -29,7 +31,6 @@ class _MedPageState extends State<MedPage>{
   Future scan() async {
     bool _found = false;
     bool _end = false;
-    late String _brand;
 
     try {
       ScanResult scresult = await BarcodeScanner.scan();
@@ -208,6 +209,7 @@ class MedItem extends StatelessWidget {
     required this.medication,
   }) : super(key: key);
 
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -227,12 +229,12 @@ class MedItem extends StatelessWidget {
                   Container(
                     height: 60,
                     width: 60,
-                    decoration: BoxDecoration(
+                    child: Material(
                       borderRadius: const BorderRadius.horizontal(left: Radius.circular(5)),
-                      image: DecorationImage(
-                        image: AssetImage("assets/images/${medication.getImage}.webp"),
+                      child: CachedNetworkImage(
+                        imageUrl: medication.getImage,
                         fit: BoxFit.cover,
-                      ),
+                      ),//AssetImage("assets/images/${medication.getImage}.webp"),
                     ),
                   ),
                   const SizedBox(
@@ -268,14 +270,12 @@ class MedItem extends StatelessWidget {
               ),
             ),
             Container(
-              padding: EdgeInsets.only(right: 10),
-
+              padding: const EdgeInsets.only(right: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("${medication.getDosesLeft}/${medication.getDoses}"),
-                  Text("exp: ${medication.getDates![1].month}/${medication.getDates![1].year}")
+                  Text(medication.getDoses.toString()),
                 ],
               ),
             ),

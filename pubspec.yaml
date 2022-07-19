@@ -23,6 +23,8 @@ dependencies:
   firebase_auth: any
   firebase_core: any
   firebase_database: any
+  firebase_storage: any
+  cached_network_image: any
   google_sign_in: any
   url_launcher: any
 

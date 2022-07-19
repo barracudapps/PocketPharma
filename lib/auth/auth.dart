@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../tools/medication.dart';
@@ -114,32 +116,55 @@ class Auth implements AuthImpl {
   /////////// DATABASE ////////////
 
   Future<void> getMeds() async{
-    medsList = [];
+    List<String> _symptoms = [];
     try {
-      FirebaseFirestore.instance.collection('meds').get().then((value) {
+      await FirebaseFirestore.instance.collection('symptoms').doc("symptomsList").get().then((value) =>
+          value.data()!.forEach((key, value) =>
+              _symptoms.add(value.toString())
+          )
+      );
+    }catch(e){
+      _symptoms = [];
+    }
+    try {
+      await FirebaseFirestore.instance.collection('meds').get().then((value) async {
         if (value.docs.isNotEmpty){
-          value.docs.forEach((el) {
+          for (var el in value.docs) {
+            late String _imageLink;
+            List<String> _sym = [];
+            List<String> _cond = [];
+            List<double> _price = [];
+
+            for(int i = 0; i < el["symptoms"].length; i++){
+              _sym.add(_symptoms[el["symptoms"][i]-1]);
+            }
+            el["conditions"].forEach((cond) => _cond.add(cond));
+            el["price"].forEach((price) => _price.add(price));
+
+            await FirebaseStorage.instance.ref().child("meds/"+el['img']+".webp").getDownloadURL().then((link) => _imageLink = link);
+
             medsList.add(
               Medication(
-                image: el['img'],
+                image: _imageLink,
                 name: el['name'],
                 brand: el['brand'],
                 use: el['use'],
                 doses: el['doses'],
-                symptoms: el['symptoms'],
-                conditions: el['conditions'],
-                price: el['price'],
+                dosesLeft: el['doses'],
+                symptoms: _sym,
+                conditions: _cond,
+                price: _price,
                 prescription: el['prescription'],
                 barcode: el['barcode'],
               ),
             );
-            print("HERE: "+el['name']);
-          });
+          }
         }
       });
     }catch(e){
-      print("OUPS");
+      print("OUPS " +e.toString());
       medsList = [];
     }
+    print("MEDSLIST: "+medsList.toString());
   }
 }

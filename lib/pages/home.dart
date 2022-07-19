@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:pocket_pharma/auth/auth.dart';
-import 'package:pocket_pharma/pages/root.dart';
-import 'package:pocket_pharma/tools/medication.dart';
 
 import '../tools/global_variables.dart' as GV;
 import '../tools/medslist.dart';
+import '../auth/auth.dart';
+import 'root.dart';
 import 'alerts.dart';
 import 'search.dart';
 
@@ -23,7 +22,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late List<Medication> _pvMeds;
 
   ListView _myListView() => ListView.builder(
     padding: const EdgeInsets.only(top: 0),
@@ -48,13 +46,9 @@ class _HomePageState extends State<HomePage> {
     },
   );
 
-  void _getMeds() async{
-    widget.auth!.getMeds();
-  }
-
   @override
   Widget build(BuildContext context) {
-    _getMeds();
+    medsList.isEmpty ? widget.auth!.getMeds().then((value) => setState((){})):null;
 
     return DraggableHome(
       alwaysShowLeadingAndAction: true,
@@ -151,7 +145,7 @@ class _HomePageState extends State<HomePage> {
               color: Theme.of(context).primaryColor,
             ),
             title: Text(
-              "Ma pharmacie",
+              "Tous les médicaments",
               style: TextStyle(
                 color: Theme.of(context).primaryColor,
               ),
@@ -191,7 +185,7 @@ class _HomePageState extends State<HomePage> {
               color: Theme.of(context).primaryColor,
             ),
             title: Text(
-              "Tous les médicaments",
+              "Ma pharmacie",
               style: TextStyle(
                 color: Theme.of(context).primaryColor,
               ),
@@ -201,7 +195,7 @@ class _HomePageState extends State<HomePage> {
               child: Row(
                 children: [
                   Text(
-                    medsList.length.toString(),
+                    myMedsList.length.toString(),
                     style: TextStyle(
                       color: Theme.of(context).primaryColor,
                     ),
