@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../tools/global_variables.dart' as GV;
+import '../tools/global_variables.dart';
 import '../tools/medslist.dart';
 import '../auth/auth.dart';
 import 'root.dart';
 import 'alerts.dart';
 import 'search.dart';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:draggable_home/draggable_home.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key, this.userID, this.auth, this.onSignedOut}) : super(key: key);
+  const HomePage({Key? key, this.userID, required this.auth, this.onSignedOut}) : super(key: key);
 
   final String? userID;
   final AuthImpl? auth;
@@ -23,32 +24,10 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
 
-  ListView _myListView() => ListView.builder(
-    padding: const EdgeInsets.only(top: 0),
-    scrollDirection: Axis.horizontal,
-    physics: const BouncingScrollPhysics(),
-    shrinkWrap: true,
-    itemCount: 10,
-    itemBuilder: (context, index) {
-      return Row(
-        children: [
-          IconButton(
-            onPressed: () => null,
-            icon: const Icon(
-              FontAwesomeIcons.hourglass,
-              color: Colors.white,
-              size: 50,
-            ),
-          ),
-          const SizedBox(width: 10,),
-        ],
-      );
-    },
-  );
-
   @override
   Widget build(BuildContext context) {
     medsList.isEmpty ? widget.auth!.getMeds().then((value) => setState((){})):null;
+    history == null ? widget.auth!.getHistory():null;
 
     return DraggableHome(
       alwaysShowLeadingAndAction: true,
@@ -101,39 +80,28 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             const SizedBox(height: 40,),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  padding: const EdgeInsets.only(left: 15),
-                  child: const Text(
-                    "Récent",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+            if(history != null)...[
+              Container(
+                padding: const EdgeInsets.only(left: 15),
+                child: const Text(
+                  "Dernier médicament consulté",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.only(right: 15),
-                  child: Text("Effacer",
-                    style: TextStyle(
-                      decoration: TextDecoration.underline,
-                      color: Theme.of(context).primaryColor,
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+              ),
+              const SizedBox(height: 40,),
+              Container(
+                height: 60,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: CachedNetworkImage(
+                  imageUrl: history!.getImage,
+                  fit: BoxFit.cover,
                 ),
-              ],
-            ),
-            const SizedBox(height: 40,),
-            Container(
-              height: 60,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: _myListView(),
-            ),
+              ),
+            ],
           ],
         ),
       ),
@@ -173,7 +141,7 @@ class _HomePageState extends State<HomePage> {
             onTap: () => Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const MedPage(),
+                builder: (context) => MedPage(auth: widget.auth, perso: false,),
               ),
             ),
           ),
@@ -210,12 +178,12 @@ class _HomePageState extends State<HomePage> {
                 mainAxisAlignment: MainAxisAlignment.end,
               ),
             ),
-            onTap: () => null, /*Navigator.pushReplacement(
+            onTap: () => Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => null,
+                builder: (context) => MedPage(auth: widget.auth, perso: true,),
               ),
-            ),*/
+            ),
           ),
         ),
         Card(

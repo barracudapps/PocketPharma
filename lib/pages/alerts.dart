@@ -23,7 +23,7 @@ class AlertState extends State<AlertPage>{
             onPressed: () => Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const HomePage(),
+                builder: (context) => HomePage(auth: Auth()),
               ),
             ),
           ),

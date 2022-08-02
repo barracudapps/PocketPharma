@@ -302,8 +302,7 @@ class _LoginPageState extends State<LoginPage> {
               color: Colors.greenAccent,
             ),
           ),
-          validator: (value) =>
-          value!.isEmpty ? "e-mail vide" : null,
+          validator: (value) => value!.isEmpty ? "e-mail vide" : null,
           onSaved: (value) => _email = value!,
         ),
       );

@@ -27,6 +27,8 @@ dependencies:
   cached_network_image: any
   google_sign_in: any
   url_launcher: any
+  bloc: ^8.0.3
+  flutter_bloc: ^8.0.1
 
 dev_dependencies:
   flutter_test:

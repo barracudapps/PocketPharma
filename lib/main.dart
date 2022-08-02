@@ -30,6 +30,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      builder: (context, widget) {
+        Widget error = const Text("Oups ! Il y a eu un petit souci...\nRelancez l'application");
+        if (widget is Scaffold || widget is Navigator) {
+          error = Scaffold(body: Center(child: error));
+        }
+        ErrorWidget.builder = (errorDetails) => error;
+        if (widget != null) return widget;
+        throw ('widget is null');
+      },
       title: 'Pocket Pharma',
       theme: ThemeData(
         primaryColor: Colors.lightGreen,
@@ -39,7 +48,7 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      home: RootPage(Auth()),//const HomePage(),
+      home: HomePage(auth: Auth()),//RootPage(Auth()),//HomePage(auth: Auth()),
     );
   }
 }
