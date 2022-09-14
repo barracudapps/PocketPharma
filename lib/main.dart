@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:pocket_pharma/pages/info_meds.dart';
 
-import 'pages/home.dart';
-import 'pages/login.dart';
 import 'pages/root.dart';
 import 'auth/auth.dart';
+import 'pages/info_meds.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -48,7 +48,7 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      home: HomePage(auth: Auth()),//RootPage(Auth()),//HomePage(auth: Auth()),
+      home: RootPage(Auth()),//HomePage(auth: Auth()),
     );
   }
 }
