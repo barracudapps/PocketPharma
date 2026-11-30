@@ -22,6 +22,12 @@ Publisher: **BarracudApps** (Belgium). Android package: `com.barracudapps.pocket
 | `play/graphics/<locale>/phone-1..7.jpg`, `feature-graphic.jpg`, `play/graphics/icon-512.png` | Google Play screenshots (1080 x 1920), feature graphic (1024 x 500) and icon (512 x 512) |
 | `apple/screenshots/<locale>/iphone-6.9-1..7.jpg`, `ipad-13-1..7.jpg` | App Store screenshots: iPhone 6.9" (1320 x 2868) and iPad 13" (2064 x 2752) |
 | `promo/` | Generator of all the graphics above and of the README visuals (`captions.json` for the texts; see `promo/README.md` to regenerate) |
+| `promo/video/pocketpharma-pub-16x9.mp4`, `pocketpharma-pub-9x16.mp4` (+ `-poster.jpg`) | 39 s promotional video in French (H.264, 30 fps, AAC, -16 LUFS), made with AniCraft and FilmCraft from the real app; sources and how to regenerate it are in `promo/video/README.md` |
+
+## Promotional video
+- **Google Play**: the promo video field takes a **YouTube URL**, not a file. `promo/video/pocketpharma-pub-16x9.mp4` (1920 x 1080, 39 s) is ready to upload to YouTube (public or unlisted, ads disabled). Then paste its URL in Store listing > Graphics > Video.
+- **Social networks**: `promo/video/pocketpharma-pub-9x16.mp4` (1080 x 1920) is for Reels, Shorts, TikTok and stories. Its text stays out of the top 250 px and the bottom 400 px.
+- **App Store**: app previews have their own specifications (exact device resolutions, 15-30 s, captured on the device). These videos do not meet them as they are and are not used there.
 
 ## URLs to enter in the stores (GitHub Pages)
 Base: `https://barracudapps.github.io/PocketPharma/legal/`

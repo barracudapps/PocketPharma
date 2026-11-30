@@ -27,6 +27,12 @@
 
 Les visuels des stores (Google Play, App Store, 7 langues) sont générés à partir de l'application réelle : voir [`store/promo/`](store/promo/README.md).
 
+### Vidéo
+
+<p align="center"><a href="store/promo/video/pocketpharma-pub-16x9.mp4"><img src="docs/assets/promo/video-preview.gif" alt="Extrait de la vidéo de présentation de PocketPharma : logo, ajout d'un médicament, péremptions, traitement et prises du jour" width="480"></a></p>
+
+Vidéo de présentation de 39 s (en français, sans voix off) : [format 16:9](store/promo/video/pocketpharma-pub-16x9.mp4) (YouTube) et [format 9:16](store/promo/video/pocketpharma-pub-9x16.mp4) (Reels, Shorts, TikTok, stories). Elle a été réalisée avec AniCraft et FilmCraft à partir de l'application réelle, et se régénère avec [`store/promo/video/build.sh`](store/promo/video/README.md).
+
 ---
 
 ## Sommaire

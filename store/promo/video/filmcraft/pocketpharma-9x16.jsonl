@@ -1,0 +1,292 @@
+{"id": "file.newProject", "params": {"name": "PocketPharma 9x16"}}
+{"id": "prefs.get", "params": {"key": "media.indeterminateTimebase"}}
+{"id": "prefs.set", "params": {"key": "media.indeterminateTimebase", "value": "30"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/add/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 1, "name": "App · add"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/cabinet/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 2, "name": "App · cabinet"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/treatment/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 3, "name": "App · treatment"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/today/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 4, "name": "App · today"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/symptoms/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 5, "name": "App · symptoms"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/share/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 6, "name": "App · share"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/footage/household/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 7, "name": "App · household"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/ani/hook/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 8, "name": "AniCraft · hook"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/ani/logo/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 9, "name": "AniCraft · logo"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/ani/privacy/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 10, "name": "AniCraft · privacy"}}
+{"id": "file.importImageSequence", "params": {"path": ".cache/ani/endcard/frame_00001.png"}}
+{"id": "clip.rename", "params": {"item": 11, "name": "AniCraft · endcard"}}
+{"id": "file.import", "params": {"paths": [".cache/ani/phone.png", ".cache/ani/phone-shadow.png", ".cache/ani/bg-9x16.png"]}}
+{"id": "file.import", "params": {"paths": [".cache/audio/music.wav", ".cache/audio/sfx-tap.wav", ".cache/audio/sfx-whoosh.wav", ".cache/audio/sfx-pop.wav", ".cache/audio/sfx-lock.wav", ".cache/audio/sfx-chime.wav"]}}
+{"id": "prefs.set", "params": {"key": "media.indeterminateTimebase", "value": "29.97df"}}
+{"id": "file.newSequence", "params": {"name": "Téléphone", "width": 1052, "height": 2058, "fps": 30, "video": 3, "audio": 1}}
+{"id": "timeline.place", "params": {"item": 13, "track": "V1", "seconds": 0, "duration": {"seconds": 24.5}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 1, "track": "V2", "seconds": 0.0, "duration": {"seconds": 4.0}, "sourceIn": {"seconds": 0.4}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 2, "track": "V2", "seconds": 4.0, "duration": {"seconds": 3.5}, "sourceIn": {"seconds": 0.4666666666666667}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 3, "track": "V2", "seconds": 7.5, "duration": {"seconds": 3.5}, "sourceIn": {"seconds": 0.13333333333333333}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 4, "track": "V2", "seconds": 11.0, "duration": {"seconds": 3.0}, "sourceIn": {"seconds": 0.26666666666666666}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 5, "track": "V2", "seconds": 14.0, "duration": {"seconds": 4.0}, "sourceIn": {"seconds": 0.13333333333333333}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 6, "track": "V2", "seconds": 18.0, "duration": {"seconds": 3.5}, "sourceIn": {"seconds": 0.13333333333333333}, "video": true, "audio": true}}
+{"id": "timeline.place", "params": {"item": 7, "track": "V2", "seconds": 21.5, "duration": {"seconds": 3.0}, "sourceIn": {"seconds": 0.2}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 27, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "effects.setParam", "params": {"clip": 28, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "effects.setParam", "params": {"clip": 29, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "effects.setParam", "params": {"clip": 30, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "effects.setParam", "params": {"clip": 31, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "effects.setParam", "params": {"clip": 32, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "effects.setParam", "params": {"clip": 33, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "timeline.place", "params": {"item": 12, "track": "V3", "seconds": 0, "duration": {"seconds": 24.5}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 34, "effect": "motion", "param": "position", "value": [526, 1029]}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 28, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 29, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 30, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 31, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 32, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 33, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "file.newSequence", "params": {"name": "PocketPharma 9x16", "width": 1080, "height": 1920, "fps": 30, "sampleRate": 48000, "video": 8, "audio": 3}}
+{"id": "timeline.place", "params": {"item": 14, "track": "V1", "seconds": 0, "duration": {"seconds": 39.0}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 53, "effect": "motion", "param": "scale", "value": 100, "time": 0, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 53, "effect": "motion", "param": "scale", "value": 110, "time": 9906624000000, "keyframe": true}}
+{"id": "timeline.place", "params": {"item": 8, "track": "V2", "seconds": 0.0, "duration": {"seconds": 3.0}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 54, "effect": "motion", "param": "position", "value": [540, 1150]}}
+{"id": "effects.setParam", "params": {"clip": 54, "effect": "motion", "param": "scale", "value": 100}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 54, "effect": "cross_dissolve", "frames": 6, "edge": "out", "align": "end"}}
+{"id": "timeline.place", "params": {"item": 9, "track": "V2", "seconds": 3.0, "duration": {"seconds": 3.0}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 56, "effect": "motion", "param": "position", "value": [540, 830]}}
+{"id": "effects.setParam", "params": {"clip": 56, "effect": "motion", "param": "scale", "value": 100}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 56, "effect": "cross_dissolve", "frames": 10, "edge": "out", "align": "end"}}
+{"id": "timeline.place", "params": {"item": 10, "track": "V2", "seconds": 30.5, "duration": {"seconds": 3.5}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 58, "effect": "motion", "param": "position", "value": [540, 1130]}}
+{"id": "effects.setParam", "params": {"clip": 58, "effect": "motion", "param": "scale", "value": 100}}
+{"id": "timeline.place", "params": {"item": 11, "track": "V2", "seconds": 34.0, "duration": {"seconds": 5.0}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": true}}
+{"id": "effects.setParam", "params": {"clip": 59, "effect": "motion", "param": "position", "value": [540, 700]}}
+{"id": "effects.setParam", "params": {"clip": 59, "effect": "motion", "param": "scale", "value": 100}}
+{"id": "sequence.applyVideoTransition", "params": {"clip": 59, "effect": "cross_dissolve", "frames": 8, "edge": "in", "align": "center"}}
+{"id": "timeline.place", "params": {"item": 25, "track": "V3", "seconds": 6.0, "duration": {"seconds": 24.5}, "sourceIn": {"seconds": 0.0}, "video": true, "audio": false}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "position", "value": [540, 2700], "time": 1524096000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "position", "value": [540, 1200], "time": 1663804800000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "position", "value": [540, 1200], "time": 7620480000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "position", "value": [540, 2700], "time": 7747488000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 64.0, "time": 1524096000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 66.5, "time": 2540160000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 64.0, "time": 3429216000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 66.5, "time": 4318272000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 64.0, "time": 5080320000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 66.5, "time": 6096384000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 64.0, "time": 6985440000000, "keyframe": true}}
+{"id": "effects.setParam", "params": {"clip": 61, "effect": "motion", "param": "scale", "value": 66.5, "time": 7747488000000, "keyframe": true}}
+{"id": "sequence.inspect", "params": {}}
+{"id": "effects.setInterpolation", "params": {"clip": 61, "effect": "motion", "param": "position", "interpolation": "continuousBezier", "all": true}}
+{"id": "effects.setInterpolation", "params": {"clip": 61, "effect": "motion", "param": "scale", "interpolation": "continuousBezier", "all": true}}
+{"id": "sequence.open", "params": {"item": 52}}
+{"id": "graphics.newText", "params": {"text": "Votre armoire\nà pharmacie…\nc'est le bazar ?", "position": [540, 330], "size": 84, "font": "Inter", "fontStyle": "Bold", "seconds": 2.75, "track": 3, "time": 38102400000}}
+{"id": "graphics.set", "params": {"clip": 63, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 63, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 38102400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 63, "layer": 0, "props": {"opacity": 100}, "time": 127008000000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 63, "layer": 0, "props": {"position": [540, 330]}, "time": 165110400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 63, "layer": 0, "props": {"opacity": 100}, "time": 660441600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 63, "layer": 0, "props": {"opacity": 0}, "time": 731566080000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "PocketPharma", "position": [540, 1240], "size": 124, "font": "Inter", "fontStyle": "Bold", "seconds": 2.55, "track": 3, "time": 876355200000}}
+{"id": "graphics.set", "params": {"clip": 65, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 65, "layer": 0, "props": {"position": [540, 1276], "opacity": 0}, "time": 876355200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 65, "layer": 0, "props": {"opacity": 100}, "time": 965260800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 65, "layer": 0, "props": {"position": [540, 1240]}, "time": 1003363200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 65, "layer": 0, "props": {"opacity": 100}, "time": 1447891200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 65, "layer": 0, "props": {"opacity": 0}, "time": 1519015680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Vos médicaments,\nrangés et sous contrôle", "position": [540, 1330], "size": 50, "font": "Inter", "fontStyle": "SemiBold", "seconds": 2.3, "track": 4, "time": 939859200000}}
+{"id": "graphics.set", "params": {"clip": 67, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 67, "layer": 0, "props": {"position": [540, 1366], "opacity": 0}, "time": 939859200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 67, "layer": 0, "props": {"opacity": 100}, "time": 1028764800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 67, "layer": 0, "props": {"position": [540, 1330]}, "time": 1066867200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 67, "layer": 0, "props": {"opacity": 100}, "time": 1447891200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 67, "layer": 0, "props": {"opacity": 0}, "time": 1519015680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Ajoutez vos médicaments\nen un instant", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 3.9, "track": 3, "time": 1549497600000}}
+{"id": "graphics.set", "params": {"clip": 69, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 69, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 1549497600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 69, "layer": 0, "props": {"opacity": 100}, "time": 1638403200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 69, "layer": 0, "props": {"position": [540, 330]}, "time": 1676505600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 69, "layer": 0, "props": {"opacity": 100}, "time": 2463955200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 69, "layer": 0, "props": {"opacity": 0}, "time": 2535079680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Scan du code-barres\nou catalogue officiel", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 3.7, "track": 4, "time": 1600300800000}}
+{"id": "graphics.set", "params": {"clip": 71, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 71, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 1600300800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 71, "layer": 0, "props": {"opacity": 100}, "time": 1689206400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 71, "layer": 0, "props": {"position": [540, 502]}, "time": 1727308800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 71, "layer": 0, "props": {"opacity": 100}, "time": 2463955200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 71, "layer": 0, "props": {"opacity": 0}, "time": 2535079680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Péremptions et stocks\nsous contrôle", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 3.4, "track": 3, "time": 2565561600000}}
+{"id": "graphics.set", "params": {"clip": 73, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 73, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 2565561600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 73, "layer": 0, "props": {"opacity": 100}, "time": 2654467200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 73, "layer": 0, "props": {"position": [540, 330]}, "time": 2692569600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 73, "layer": 0, "props": {"opacity": 100}, "time": 3353011200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 73, "layer": 0, "props": {"opacity": 0}, "time": 3424135680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Les alertes vous préviennent à temps", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 3.2, "track": 4, "time": 2616364800000}}
+{"id": "graphics.set", "params": {"clip": 75, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 75, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 2616364800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 75, "layer": 0, "props": {"opacity": 100}, "time": 2705270400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 75, "layer": 0, "props": {"position": [540, 502]}, "time": 2743372800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 75, "layer": 0, "props": {"opacity": 100}, "time": 3353011200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 75, "layer": 0, "props": {"opacity": 0}, "time": 3424135680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "« 2× par jour pour Emma »\nc'est noté", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 3.4, "track": 3, "time": 3454617600000}}
+{"id": "graphics.set", "params": {"clip": 77, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 77, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 3454617600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 77, "layer": 0, "props": {"opacity": 100}, "time": 3543523200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 77, "layer": 0, "props": {"position": [540, 330]}, "time": 3581625600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 77, "layer": 0, "props": {"opacity": 100}, "time": 4242067200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 77, "layer": 0, "props": {"opacity": 0}, "time": 4313191680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Un traitement programmé\nen quelques gestes", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 3.2, "track": 4, "time": 3505420800000}}
+{"id": "graphics.set", "params": {"clip": 79, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 79, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 3505420800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 79, "layer": 0, "props": {"opacity": 100}, "time": 3594326400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 79, "layer": 0, "props": {"position": [540, 502]}, "time": 3632428800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 79, "layer": 0, "props": {"opacity": 100}, "time": 4242067200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 79, "layer": 0, "props": {"opacity": 0}, "time": 4313191680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Les prises du jour,\navec rappels", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 2.9, "track": 3, "time": 4343673600000}}
+{"id": "graphics.set", "params": {"clip": 81, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 81, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 4343673600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 81, "layer": 0, "props": {"opacity": 100}, "time": 4432579200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 81, "layer": 0, "props": {"position": [540, 330]}, "time": 4470681600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 81, "layer": 0, "props": {"opacity": 100}, "time": 5004115200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 81, "layer": 0, "props": {"opacity": 0}, "time": 5075239680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Cochez d'un geste : le stock suit", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 2.7, "track": 4, "time": 4394476800000}}
+{"id": "graphics.set", "params": {"clip": 83, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 83, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 4394476800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 83, "layer": 0, "props": {"opacity": 100}, "time": 4483382400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 83, "layer": 0, "props": {"position": [540, 502]}, "time": 4521484800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 83, "layer": 0, "props": {"opacity": 100}, "time": 5004115200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 83, "layer": 0, "props": {"opacity": 0}, "time": 5075239680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Des repères,\npas un diagnostic", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 3.9, "track": 3, "time": 5105721600000}}
+{"id": "graphics.set", "params": {"clip": 85, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 85, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 5105721600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 85, "layer": 0, "props": {"opacity": 100}, "time": 5194627200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 85, "layer": 0, "props": {"position": [540, 330]}, "time": 5232729600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 85, "layer": 0, "props": {"opacity": 100}, "time": 6020179200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 85, "layer": 0, "props": {"opacity": 0}, "time": 6091303680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Aide à l'automédication\nEn cas d'urgence : 112", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 3.7, "track": 4, "time": 5156524800000}}
+{"id": "graphics.set", "params": {"clip": 87, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 87, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 5156524800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 87, "layer": 0, "props": {"opacity": 100}, "time": 5245430400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 87, "layer": 0, "props": {"position": [540, 502]}, "time": 5283532800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 87, "layer": 0, "props": {"opacity": 100}, "time": 6020179200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 87, "layer": 0, "props": {"opacity": 0}, "time": 6091303680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Partagez avec\nvotre soignant", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 3.4, "track": 3, "time": 6121785600000}}
+{"id": "graphics.set", "params": {"clip": 89, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 89, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 6121785600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 89, "layer": 0, "props": {"opacity": 100}, "time": 6210691200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 89, "layer": 0, "props": {"position": [540, 330]}, "time": 6248793600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 89, "layer": 0, "props": {"opacity": 100}, "time": 6909235200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 89, "layer": 0, "props": {"opacity": 0}, "time": 6980359680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Code anonymisé ou QR,\nsans compte", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 3.2, "track": 4, "time": 6172588800000}}
+{"id": "graphics.set", "params": {"clip": 91, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 91, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 6172588800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 91, "layer": 0, "props": {"opacity": 100}, "time": 6261494400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 91, "layer": 0, "props": {"position": [540, 502]}, "time": 6299596800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 91, "layer": 0, "props": {"opacity": 100}, "time": 6909235200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 91, "layer": 0, "props": {"opacity": 0}, "time": 6980359680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Toute la famille,\ntous vos appareils", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 2.9, "track": 3, "time": 7010841600000}}
+{"id": "graphics.set", "params": {"clip": 93, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 93, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 7010841600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 93, "layer": 0, "props": {"opacity": 100}, "time": 7099747200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 93, "layer": 0, "props": {"position": [540, 330]}, "time": 7137849600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 93, "layer": 0, "props": {"opacity": 100}, "time": 7671283200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 93, "layer": 0, "props": {"opacity": 0}, "time": 7742407680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Partage avec le foyer,\ntransfert chiffré", "position": [540, 502], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 2.7, "track": 4, "time": 7061644800000}}
+{"id": "graphics.set", "params": {"clip": 95, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 95, "layer": 0, "props": {"position": [540, 538], "opacity": 0}, "time": 7061644800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 95, "layer": 0, "props": {"opacity": 100}, "time": 7150550400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 95, "layer": 0, "props": {"position": [540, 502]}, "time": 7188652800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 95, "layer": 0, "props": {"opacity": 100}, "time": 7671283200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 95, "layer": 0, "props": {"opacity": 0}, "time": 7742407680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "100 % local · chiffré\nsans compte · sans pub", "position": [540, 330], "size": 72, "font": "Inter", "fontStyle": "Bold", "seconds": 3.3, "track": 3, "time": 7798291200000}}
+{"id": "graphics.set", "params": {"clip": 97, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 97, "layer": 0, "props": {"position": [540, 366], "opacity": 0}, "time": 7798291200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 97, "layer": 0, "props": {"opacity": 100}, "time": 7887196800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 97, "layer": 0, "props": {"position": [540, 330]}, "time": 7925299200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 97, "layer": 0, "props": {"opacity": 100}, "time": 8560339200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 97, "layer": 0, "props": {"opacity": 0}, "time": 8631463680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Vos données restent\nsur votre appareil", "position": [540, 500], "size": 42, "font": "Inter", "fontStyle": "SemiBold", "seconds": 3.0, "track": 4, "time": 7874496000000}}
+{"id": "graphics.set", "params": {"clip": 99, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 99, "layer": 0, "props": {"position": [540, 536], "opacity": 0}, "time": 7874496000000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 99, "layer": 0, "props": {"opacity": 100}, "time": 7963401600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 99, "layer": 0, "props": {"position": [540, 500]}, "time": 8001504000000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 99, "layer": 0, "props": {"opacity": 100}, "time": 8560339200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 99, "layer": 0, "props": {"opacity": 0}, "time": 8631463680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "PocketPharma", "position": [540, 1090], "size": 118, "font": "Inter", "fontStyle": "Bold", "seconds": 4.6, "track": 3, "time": 8738150400000}}
+{"id": "graphics.set", "params": {"clip": 101, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 101, "layer": 0, "props": {"position": [540, 1126], "opacity": 0}, "time": 8738150400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 101, "layer": 0, "props": {"opacity": 100}, "time": 8827056000000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 101, "layer": 0, "props": {"position": [540, 1090]}, "time": 8865158400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 101, "layer": 0, "props": {"opacity": 100}, "time": 9754214400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 101, "layer": 0, "props": {"opacity": 0}, "time": 9901543680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "Disponible sur Android, iOS, Windows,\nmacOS, Linux et le Web", "position": [540, 1185], "size": 42, "font": "Inter", "fontStyle": "SemiBold", "seconds": 4.3, "track": 4, "time": 8814355200000}}
+{"id": "graphics.set", "params": {"clip": 103, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 103, "layer": 0, "props": {"position": [540, 1221], "opacity": 0}, "time": 8814355200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 103, "layer": 0, "props": {"opacity": 100}, "time": 8903260800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 103, "layer": 0, "props": {"position": [540, 1185]}, "time": 8941363200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 103, "layer": 0, "props": {"opacity": 100}, "time": 9754214400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 103, "layer": 0, "props": {"opacity": 0}, "time": 9901543680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "barracudapps.github.io/PocketPharma", "position": [540, 1330], "size": 44, "font": "Inter", "fontStyle": "SemiBold", "seconds": 4.0, "track": 5, "time": 8890560000000}}
+{"id": "graphics.set", "params": {"clip": 105, "layer": 0, "props": {"align": "center", "fill_color": "#ffffff", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 105, "layer": 0, "props": {"position": [540, 1366], "opacity": 0}, "time": 8890560000000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 105, "layer": 0, "props": {"opacity": 100}, "time": 8979465600000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 105, "layer": 0, "props": {"position": [540, 1330]}, "time": 9017568000000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 105, "layer": 0, "props": {"opacity": 100}, "time": 9754214400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 105, "layer": 0, "props": {"opacity": 0}, "time": 9901543680000, "keyframe": true}}
+{"id": "graphics.newText", "params": {"text": "PocketPharma n'est pas un dispositif médical.", "position": [540, 1440], "size": 30, "font": "Inter", "fontStyle": "Regular", "seconds": 3.8, "track": 6, "time": 8941363200000}}
+{"id": "graphics.set", "params": {"clip": 107, "layer": 0, "props": {"align": "center", "fill_color": "#dff7ee", "shadow": true}}}
+{"id": "graphics.set", "params": {"clip": 107, "layer": 0, "props": {"position": [540, 1440], "opacity": 0}, "time": 8941363200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 107, "layer": 0, "props": {"opacity": 100}, "time": 9030268800000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 107, "layer": 0, "props": {"position": [540, 1440]}, "time": 9068371200000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 107, "layer": 0, "props": {"opacity": 100}, "time": 9754214400000, "keyframe": true}}
+{"id": "graphics.set", "params": {"clip": 107, "layer": 0, "props": {"opacity": 0}, "time": 9901543680000, "keyframe": true}}
+{"id": "timeline.place", "params": {"item": 15, "track": "A1", "seconds": 0, "duration": {"seconds": 39.0}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "timeline.place", "params": {"item": 17, "track": "A2", "seconds": 2.75, "duration": {"seconds": 0.6}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [110], "mode": "set", "db": -6}}
+{"id": "timeline.place", "params": {"item": 18, "track": "A3", "seconds": 3.25, "duration": {"seconds": 0.8}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [111], "mode": "set", "db": -5}}
+{"id": "timeline.place", "params": {"item": 17, "track": "A2", "seconds": 5.95, "duration": {"seconds": 0.6}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [112], "mode": "set", "db": -8}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A3", "seconds": 6.2, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [113], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 6.933333333333334, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [114], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 8.266666666666666, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [115], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 12.333333333333334, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [116], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 13.833333333333334, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [117], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 14.2, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [118], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 15.033333333333333, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [119], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 15.466666666666667, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [120], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 15.833333333333334, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [121], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 18.2, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [122], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 20.866666666666667, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [123], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 24.4, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [124], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 16, "track": "A2", "seconds": 24.933333333333334, "duration": {"seconds": 0.12}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [125], "mode": "set", "db": -9}}
+{"id": "timeline.place", "params": {"item": 17, "track": "A2", "seconds": 30.05, "duration": {"seconds": 0.6}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [126], "mode": "set", "db": -8}}
+{"id": "timeline.place", "params": {"item": 19, "track": "A2", "seconds": 31.566666666666666, "duration": {"seconds": 0.3}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [127], "mode": "set", "db": -4}}
+{"id": "timeline.place", "params": {"item": 20, "track": "A2", "seconds": 34.25, "duration": {"seconds": 2.0}, "sourceIn": {"seconds": 0.0}, "video": false, "audio": true}}
+{"id": "clip.audioGain", "params": {"clips": [128], "mode": "set", "db": -6}}
+{"id": "sequence.settings", "params": {"name": "PocketPharma 9x16"}}
+{"id": "sequence.open", "params": {"item": 52}}
+{"id": "file.saveAs", "params": {"path": "filmcraft/pocketpharma-9x16.fcproj"}}
+{"id": "file.exportMedia", "params": {"path": "pocketpharma-pub-9x16.mp4", "format": "h264", "h264Profile": "high", "bitrateMode": "vbr2Pass", "bitrateKbps": 3200, "fps": 30, "audioCodec": "aac", "loudnessLufs": -16.0, "sequence": 52, "range": "entire", "wait": true}}
