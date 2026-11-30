@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  lint-test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Linux dependencies for the Tauri shell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev
+      - name: Stub UI dist (Tauri embeds frontendDist at compile time)
+        run: mkdir -p crates/pp-ui/dist && echo '<!doctype html><title>ci</title>' > crates/pp-ui/dist/index.html
+      - name: clippy pp-core
+        run: cargo clippy -p pp-core --all-targets -- -D warnings
+      - name: clippy pp-ui (wasm)
+        run: cargo clippy -p pp-ui --target wasm32-unknown-unknown -- -D warnings
+      - name: clippy pocketpharma (Tauri shell)
+        run: cargo clippy -p pocketpharma -- -D warnings
+      - name: Tests (pp-core)
+        run: cargo test -p pp-core
+
+  web-build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: jetli/trunk-action@v0.5.0
+        with:
+          version: v0.21.14
+      - run: trunk build --release --config crates/pp-ui/Trunk.toml
+
+  audit:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}

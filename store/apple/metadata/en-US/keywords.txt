@@ -1,0 +1,1 @@
+medicine,pill,reminder,cabinet,expiry,pharmacy,treatment,barcode,household,private,organiser

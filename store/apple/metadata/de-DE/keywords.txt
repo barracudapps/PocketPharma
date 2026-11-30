@@ -1,0 +1,1 @@
+Medikament,Tablette,Erinnerung,Hausapotheke,Verfall,Apotheke,Behandlung,Barcode,Familie,privat

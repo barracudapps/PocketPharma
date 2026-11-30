@@ -1,0 +1,46 @@
+A PocketPharma ajuda a organizar os medicamentos que guarda em casa: o que há no armário, quando tomar o quê, o que expira em breve e quem são os seus profissionais de saúde.
+
+OS SEUS DADOS FICAM CONSIGO
+• 100% local: sem conta, sem publicidade, sem análise, sem rastreadores
+• Tudo é guardado cifrado no seu dispositivo
+• Bloqueio facultativo com PIN ou palavra-passe, bloqueio automático
+
+FARMÁCIA CASEIRA
+• Leia códigos de barras, QR e GS1 DataMatrix (nome, validade e lote preenchidos)
+• Catálogo integrado a partir de dados abertos oficiais (França, Espanha, Itália)
+• Fotografias da embalagem, quantidades, locais, notas
+
+TRATAMENTOS E LEMBRETES
+• Tomas por dia, horas fixas, dias da semana, de N em N horas ou se necessário
+• Ecrã "Hoje": marcar como tomado ou saltado, anular
+• Notificações no seu dispositivo
+
+ALERTAS
+• Fora de prazo ou a expirar, existências baixas
+• Quantidade máxima diária definida por si
+• Mesma substância ativa em dois tratamentos
+• Toma esquecida
+
+AGREGADO FAMILIAR
+• Um perfil por membro do agregado
+• Partilha com o cônjuge ou companheiro e integração ao seu ritmo
+
+PROFISSIONAIS
+• Contactos do médico, do farmacêutico e de outros, um toque para ligar ou escrever
+• Partilhe um código anonimizado com um profissional; receba a sua atualização
+• Perfil profissional para gerir cópias anonimizadas de doentes
+
+MAPA (FACULTATIVO)
+• Farmácias, hospitais, clínicas e médicos próximos, com lista de texto
+• Consultas em linha apenas com o seu consentimento
+
+MANTENHA O CONTROLO
+• Cópia de segurança cifrada e exportação legível
+• Transferência para um novo dispositivo (o antigo é apagado)
+• Apagar tudo com dois toques
+• Português, francês, neerlandês, inglês, alemão, italiano, espanhol
+
+IMPORTANTE
+A PocketPharma não é um dispositivo médico. Não efetua diagnósticos, não calcula doses individuais e não substitui um médico nem um farmacêutico. Peça sempre aconselhamento a um profissional de saúde. Em caso de emergência, ligue 112.
+
+Os dados dos medicamentos provêm de fontes oficiais (BDPM/ANSM, AEMPS, AIFA) e são fornecidos no estado em que se encontram.

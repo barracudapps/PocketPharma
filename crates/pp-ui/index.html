@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f63">
+  <meta name="description" content="PocketPharma — your home medicine cabinet, organised and private. 100% local.">
+  <meta name="color-scheme" content="light dark">
+  <title>PocketPharma</title>
+  <link data-trunk rel="css" href="styles.css">
+  <link data-trunk rel="copy-dir" href="assets/icons">
+  <link data-trunk rel="copy-dir" href="assets/catalogue">
+  <link data-trunk rel="copy-dir" href="assets/vendor">
+  <link data-trunk rel="copy-file" href="assets/manifest.webmanifest">
+  <link data-trunk rel="copy-file" href="assets/sw.js">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <link data-trunk rel="rust" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue" data-bin="pp-ui">
+</head>
+<body>
+  <noscript>PocketPharma needs JavaScript and WebAssembly.</noscript>
+</body>
+</html>

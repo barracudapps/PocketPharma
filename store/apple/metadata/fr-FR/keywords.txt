@@ -1,0 +1,1 @@
+médicament,pilule,rappel,armoire,péremption,pharmacie,traitement,code-barres,famille,privé

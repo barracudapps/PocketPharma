@@ -1,0 +1,46 @@
+PocketPharma le ayuda a organizar los medicamentos que guarda en casa: qué hay en el botiquín, cuándo tomar cada cosa, qué caduca pronto y quiénes son sus profesionales sanitarios.
+
+SUS DATOS SE QUEDAN CON USTED
+• 100 % local: sin cuenta, sin publicidad, sin analítica, sin rastreadores
+• Todo se guarda cifrado en su dispositivo
+• Bloqueo opcional con PIN o contraseña, bloqueo automático
+
+BOTIQUÍN
+• Escanee códigos de barras, QR y GS1 DataMatrix (nombre, caducidad y lote rellenados)
+• Catálogo integrado de datos abiertos oficiales (Francia, España, Italia)
+• Fotos del envase, cantidades, ubicaciones, notas
+
+TRATAMIENTOS Y RECORDATORIOS
+• Tomas al día, horas concretas, días de la semana, cada N horas o si es necesario
+• Pantalla "Hoy": marcar como tomado u omitido, deshacer
+• Notificaciones en su dispositivo
+
+ALERTAS
+• Caducado o próximo a caducar, existencias bajas
+• Cantidad máxima diaria fijada por usted
+• Mismo principio activo en dos tratamientos
+• Toma olvidada
+
+HOGAR
+• Un perfil por cada miembro del hogar
+• Compartir con su pareja y fusionar a su ritmo
+
+PROFESIONALES
+• Contactos de su médico, farmacéutico y otros, un toque para llamar o escribir
+• Comparta un código anonimizado con un profesional; reciba su actualización
+• Perfil profesional para gestionar copias anonimizadas de pacientes
+
+MAPA (OPCIONAL)
+• Farmacias, hospitales, clínicas y médicos cercanos, con lista de texto
+• Consultas en línea solo con su consentimiento
+
+USTED MANTIENE EL CONTROL
+• Copia de seguridad cifrada y exportación legible
+• Transferencia a un nuevo dispositivo (el antiguo se borra)
+• Borrar todo con dos toques
+• Español, francés, neerlandés, inglés, alemán, italiano, portugués
+
+IMPORTANTE
+PocketPharma no es un producto sanitario. No emite diagnósticos, no calcula dosis individuales y no sustituye a un médico ni a un farmacéutico. Consulte siempre a un profesional sanitario. En caso de urgencia, llame al 112.
+
+Los datos de medicamentos proceden de fuentes oficiales (BDPM/ANSM, AEMPS, AIFA) y se ofrecen tal cual.

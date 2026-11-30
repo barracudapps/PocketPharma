@@ -1,0 +1,13 @@
+pub mod contacts;
+pub mod home;
+pub mod map;
+pub mod merge;
+pub mod more;
+pub mod onboarding;
+pub mod patients;
+pub mod people;
+pub mod pharmacy;
+pub mod settings;
+pub mod share;
+pub mod symptoms;
+pub mod treatments;

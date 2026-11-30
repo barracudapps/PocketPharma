@@ -1,0 +1,46 @@
+PocketPharma helps you organise the medicines you keep at home: what is in the cabinet, when to take what, what expires soon and who your health professionals are.
+
+YOUR DATA STAYS WITH YOU
+• 100% local: no account, no ads, no analytics, no trackers
+• Everything is stored encrypted on your device
+• Optional PIN or password lock, automatic lock
+
+MEDICINE CABINET
+• Scan barcodes, QR and GS1 DataMatrix codes (name, expiry, batch filled in)
+• Bundled catalogue from official open data (France, Spain, Italy)
+• Photos of the box, quantities, locations, notes
+
+TREATMENTS AND REMINDERS
+• Doses per day, specific times, weekdays, every N hours or as needed
+• "Today" screen: mark taken or skipped, undo
+• Notifications on your device
+
+ALERTS
+• Expired or expiring soon, low stock
+• Daily maximum quantity set by you
+• Same active ingredient in two treatments
+• Missed dose
+
+HOUSEHOLD
+• Profiles for each member of the household
+• Share with a partner and merge at your pace
+
+PROFESSIONALS
+• Contacts of your doctor, pharmacist and others, one tap to call or e-mail
+• Share an anonymised code with a professional; receive their update
+• Professional profile to manage patients' anonymised copies
+
+MAP (OPTIONAL)
+• Pharmacies, hospitals, clinics and doctors nearby, with a text list
+• Online lookups only with your consent
+
+YOU STAY IN CONTROL
+• Encrypted backup and readable export
+• Transfer to a new device (the old one is wiped)
+• Erase everything in two taps
+• English, French, Dutch, German, Italian, Portuguese, Spanish
+
+IMPORTANT
+PocketPharma is not a medical device. It does not diagnose, does not calculate individual doses and does not replace a doctor or pharmacist. Always ask a healthcare professional for advice. In an emergency, call 112.
+
+Medicine data comes from official sources (BDPM/ANSM, AEMPS, AIFA) and is provided as is.

@@ -1,0 +1,187 @@
+//! Rust side of `js/bridge.js`.
+#![allow(non_snake_case)]
+
+use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen(module = "/js/bridge.js")]
+extern "C" {
+    pub fn isTauri() -> bool;
+    #[wasm_bindgen(catch)]
+    async fn appInfo() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn vaultRead() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn vaultWrite(blob: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn vaultWipe() -> Result<JsValue, JsValue>;
+    pub fn prefGet(k: &str) -> Option<String>;
+    pub fn prefSet(k: &str, v: &str);
+    #[wasm_bindgen(catch)]
+    async fn saveTextFile(name: &str, content: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn openTextFile() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn pickImage() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn detectBarcodeInImage(data_url: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn scanBarcode(hint: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn openUrl(url: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn copyText(t: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn readClipboard() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn requestNotificationPermission() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn scheduleReminders(json: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn getPosition() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn geocode(q: &str, lang: &str) -> Result<JsValue, JsValue>;
+    pub fn mapInit(el_id: &str, lat: f64, lon: f64) -> bool;
+    pub fn mapDestroy();
+    pub fn mapFocus(lat: f64, lon: f64);
+    #[wasm_bindgen(catch)]
+    async fn mapSearch(
+        categories: &str,
+        lat: f64,
+        lon: f64,
+        radius: u32,
+    ) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn fetchBytes(path: &str) -> Result<JsValue, JsValue>;
+    pub fn browserLanguage() -> String;
+    pub fn lastActivityMs() -> f64;
+    pub fn onUpdateReady(cb: &Closure<dyn FnMut(String)>);
+    #[wasm_bindgen(catch)]
+    async fn restartApp() -> Result<JsValue, JsValue>;
+    pub fn setDocumentLang(l: &str);
+    pub fn setTheme(t: &str);
+    pub fn focusById(id: &str);
+    pub fn scrollTop();
+    pub fn announce(msg: &str);
+    pub fn registerServiceWorker();
+}
+
+fn js_string(v: JsValue) -> Option<String> {
+    v.as_string()
+}
+
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+pub struct AppInfo {
+    pub version: String,
+    pub platform: String,
+}
+
+pub async fn app_info() -> AppInfo {
+    match appInfo().await {
+        Ok(v) => AppInfo {
+            version: js_sys::Reflect::get(&v, &"version".into())
+                .ok()
+                .and_then(js_string)
+                .unwrap_or_default(),
+            platform: js_sys::Reflect::get(&v, &"platform".into())
+                .ok()
+                .and_then(js_string)
+                .unwrap_or_default(),
+        },
+        Err(_) => AppInfo::default(),
+    }
+}
+
+pub async fn vault_read() -> Result<Option<String>, String> {
+    vaultRead()
+        .await
+        .map(js_string)
+        .map_err(|e| format!("{e:?}"))
+}
+pub async fn vault_write(blob: &str) -> Result<(), String> {
+    vaultWrite(blob)
+        .await
+        .map(|_| ())
+        .map_err(|e| format!("{e:?}"))
+}
+pub async fn vault_wipe() -> Result<(), String> {
+    vaultWipe().await.map(|_| ()).map_err(|e| format!("{e:?}"))
+}
+pub async fn save_text_file(name: &str, content: &str) -> bool {
+    saveTextFile(name, content)
+        .await
+        .map(|v| v.is_truthy())
+        .unwrap_or(false)
+}
+pub async fn open_text_file() -> Option<String> {
+    openTextFile().await.ok().and_then(js_string)
+}
+/// JPEG data URL of a photo, downscaled.
+pub async fn pick_image() -> Option<String> {
+    pickImage().await.ok().and_then(js_string)
+}
+pub async fn detect_barcode_in_image(data_url: &str) -> Option<String> {
+    detectBarcodeInImage(data_url)
+        .await
+        .ok()
+        .and_then(js_string)
+}
+pub enum Scan {
+    Code(String),
+    Cancelled,
+    Unsupported,
+}
+pub async fn scan_barcode(hint: &str) -> Scan {
+    match scanBarcode(hint).await.ok().and_then(js_string) {
+        Some(s) if s == "__unsupported__" => Scan::Unsupported,
+        Some(s) => Scan::Code(s),
+        None => Scan::Cancelled,
+    }
+}
+pub fn open_url(url: String) {
+    wasm_bindgen_futures::spawn_local(async move {
+        let _ = openUrl(&url).await;
+    });
+}
+pub async fn copy_text(t: &str) -> bool {
+    copyText(t).await.map(|v| v.is_truthy()).unwrap_or(false)
+}
+pub async fn read_clipboard() -> Option<String> {
+    readClipboard().await.ok().and_then(js_string)
+}
+pub async fn request_notification_permission() -> bool {
+    requestNotificationPermission()
+        .await
+        .map(|v| v.is_truthy())
+        .unwrap_or(false)
+}
+pub async fn schedule_reminders(json: &str) {
+    let _ = scheduleReminders(json).await;
+}
+fn pair(v: JsValue) -> Option<(f64, f64)> {
+    let a: js_sys::Array = v.dyn_into().ok()?;
+    Some((a.get(0).as_f64()?, a.get(1).as_f64()?))
+}
+pub async fn get_position() -> Option<(f64, f64)> {
+    getPosition().await.ok().and_then(pair)
+}
+pub async fn geocode_address(q: &str, lang: &str) -> Option<(f64, f64)> {
+    geocode(q, lang).await.ok().and_then(pair)
+}
+pub async fn map_search(categories: &str, lat: f64, lon: f64, radius: u32) -> Option<String> {
+    mapSearch(categories, lat, lon, radius)
+        .await
+        .ok()
+        .and_then(js_string)
+}
+pub async fn fetch_bytes(path: &str) -> Option<Vec<u8>> {
+    let v = fetchBytes(path).await.ok()?;
+    if v.is_null() || v.is_undefined() {
+        return None;
+    }
+    Some(js_sys::Uint8Array::new(&v).to_vec())
+}
+pub fn restart_app() {
+    wasm_bindgen_futures::spawn_local(async {
+        let _ = restartApp().await;
+    });
+}

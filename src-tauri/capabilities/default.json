@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Core permissions for every platform",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "notification:default",
+    "dialog:default",
+    "opener:allow-default-urls",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "tel:*" },
+        { "url": "mailto:*" },
+        { "url": "sms:*" },
+        { "url": "https://*" },
+        { "url": "geo:*" }
+      ]
+    }
+  ]
+}

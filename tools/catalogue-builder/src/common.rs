@@ -1,0 +1,185 @@
+//! Shared row type, TSV writer and text helpers.
+
+use pp_core::catalogue::{form_code, guess_form, parse_strength_mg};
+use std::collections::HashSet;
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Row {
+    /// 14-digit GTIN (or zero-padded national code, see the Italian source).
+    pub gtin14: String,
+    pub name: String,
+    pub ingredients: Vec<String>,
+    pub strength: String,
+    /// Free-text pharmaceutical form; mapped through `guess_form`.
+    pub form_text: String,
+    pub rx: bool,
+}
+
+#[derive(Debug, Default)]
+pub struct Stats {
+    pub read: usize,
+    pub kept: usize,
+    pub rx: usize,
+    pub with_strength_mg: usize,
+}
+
+pub struct Built {
+    pub tsv: String,
+    pub stats: Stats,
+}
+
+/// Remove tabs/newlines and collapse whitespace.
+pub fn clean(s: &str) -> String {
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Normalise the leading number of a strength: "1,00 mg" -> "1 mg", "2,50 mg" -> "2,5 mg".
+pub fn norm_strength(s: &str) -> String {
+    let s = clean(s);
+    let end = s
+        .find(|c: char| !(c.is_ascii_digit() || c == ',' || c == '.'))
+        .unwrap_or(s.len());
+    let (num, rest) = s.split_at(end);
+    if num.is_empty() || !(num.contains(',') || num.contains('.')) {
+        return s;
+    }
+    let sep = if num.contains(',') { ',' } else { '.' };
+    let trimmed = num.trim_end_matches('0').trim_end_matches(sep);
+    let trimmed = if trimmed.is_empty() { "0" } else { trimmed };
+    format!("{trimmed}{rest}")
+}
+
+/// Build the TSV text (header + one line per unique-GTIN row).
+pub fn build_tsv(rows: Vec<Row>, read: usize, source: &str, licence: &str, date: &str) -> Built {
+    let mut seen = HashSet::new();
+    let mut body = String::new();
+    let mut stats = Stats {
+        read,
+        ..Default::default()
+    };
+    for r in rows {
+        if r.gtin14.len() != 14
+            || !r.gtin14.bytes().all(|b| b.is_ascii_digit())
+            || !seen.insert(r.gtin14.clone())
+        {
+            continue;
+        }
+        let ingredients: Vec<String> = r
+            .ingredients
+            .iter()
+            .map(|i| clean(&i.replace(';', ",")))
+            .filter(|i| !i.is_empty())
+            .collect();
+        let mg = parse_strength_mg(&r.strength);
+        let mg_s = mg.map(|v| format!("{v}")).unwrap_or_default();
+        body.push_str(&format!(
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+            r.gtin14,
+            clean(&r.name),
+            ingredients.join(";"),
+            clean(&r.strength),
+            form_code(guess_form(&r.form_text)),
+            if r.rx { 1 } else { 0 },
+            mg_s
+        ));
+        stats.kept += 1;
+        stats.rx += r.rx as usize;
+        stats.with_strength_mg += mg.is_some() as usize;
+    }
+    let tsv = format!(
+        "# {source} | {licence} | generated {date} | {} products\n{body}",
+        stats.kept
+    );
+    Built { tsv, stats }
+}
+
+pub fn deflate(tsv: &str) -> Vec<u8> {
+    miniz_oxide::deflate::compress_to_vec(tsv.as_bytes(), 9)
+}
+
+/// Decode bytes as UTF-8 if valid (BOM stripped), otherwise Windows-1252.
+pub fn decode_text(bytes: &[u8]) -> String {
+    match std::str::from_utf8(bytes) {
+        Ok(s) => s.trim_start_matches('\u{feff}').to_string(),
+        Err(_) => encoding_rs::WINDOWS_1252.decode(bytes).0.into_owned(),
+    }
+}
+
+/// GS1 mod-10 check digit for a body without check digit.
+pub fn gs1_check_digit(body: &str) -> u32 {
+    let sum: u32 = body
+        .bytes()
+        .rev()
+        .enumerate()
+        .map(|(i, b)| (b - b'0') as u32 * if i % 2 == 0 { 3 } else { 1 })
+        .sum();
+    (10 - sum % 10) % 10
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pp_core::catalogue::Catalogue;
+    use pp_core::gs1::gtin_checksum_ok;
+
+    #[test]
+    fn strength_normalisation() {
+        assert_eq!(norm_strength("1,00 mg"), "1 mg");
+        assert_eq!(norm_strength("2,50 mg"), "2,5 mg");
+        assert_eq!(norm_strength("500 mg"), "500 mg");
+        assert_eq!(norm_strength("100 mg"), "100 mg");
+    }
+
+    #[test]
+    fn check_digit() {
+        assert!(gtin_checksum_ok(&format!(
+            "847000{}{}",
+            "127296",
+            gs1_check_digit("847000127296")
+        )));
+    }
+
+    #[test]
+    fn roundtrip_through_core() {
+        let rows = vec![
+            Row {
+                gtin14: "03400930000019".into(),
+                name: "DOLIPRANE 1000 mg, comprimé".into(),
+                ingredients: vec!["paracétamol".into()],
+                strength: "1000 mg".into(),
+                form_text: "comprimé".into(),
+                rx: false,
+            },
+            Row {
+                gtin14: "03400930000019".into(),
+                name: "dup".into(),
+                ingredients: vec![],
+                strength: "".into(),
+                form_text: "".into(),
+                rx: false,
+            },
+            Row {
+                gtin14: "08470007127296".into(),
+                name: "IBUPROFENO\t400".into(),
+                ingredients: vec!["ibuprofeno".into(), "x;y".into()],
+                strength: "400 mg + 5 mg".into(),
+                form_text: "COMPRIMIDO".into(),
+                rx: true,
+            },
+        ];
+        let b = build_tsv(rows, 3, "Src", "Lic", "2026-01-01");
+        assert_eq!(b.stats.kept, 2);
+        let c = Catalogue::from_deflated(&deflate(&b.tsv)).unwrap();
+        assert_eq!(c.len(), 2);
+        assert!(c
+            .header
+            .starts_with("Src | Lic | generated 2026-01-01 | 2 products"));
+        let p = c.by_code("3400930000019").unwrap();
+        assert_eq!(p.strength_mg, Some(1000.0));
+        assert_eq!(p.name, "DOLIPRANE 1000 mg, comprimé");
+        let q = c.by_code("08470007127296").unwrap();
+        assert!(q.prescription_only);
+        assert_eq!(q.ingredients, vec!["ibuprofeno", "x,y"]);
+        assert_eq!(q.strength_mg, Some(400.0));
+    }
+}

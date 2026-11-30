@@ -1,0 +1,233 @@
+//! catalogue-builder: downloads official open medicine datasets and writes the compact
+//! per-country catalogue files shipped with PocketPharma. See README.md.
+
+mod common;
+mod es;
+mod fr;
+mod it;
+
+use common::{build_tsv, deflate, Built};
+use std::fs;
+use std::io::{BufReader, Read};
+use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime};
+
+const UA: &str =
+    "PocketPharma-catalogue-builder/1.0 (+https://github.com/barracudapps/PocketPharma)";
+
+struct Args {
+    only: Vec<String>,
+    out: PathBuf,
+    cache: PathBuf,
+}
+
+fn parse_args() -> Result<Args, String> {
+    let mut a = Args {
+        only: vec!["fr".into(), "es".into(), "it".into()],
+        out: "crates/pp-ui/assets/catalogue".into(),
+        cache: "tools/catalogue-builder/cache".into(),
+    };
+    let mut it = std::env::args().skip(1);
+    while let Some(arg) = it.next() {
+        match arg.as_str() {
+            "--only" => {
+                a.only = it
+                    .next()
+                    .ok_or("--only needs a value")?
+                    .split(',')
+                    .map(|s| s.trim().to_lowercase())
+                    .collect()
+            }
+            "--out" => a.out = it.next().ok_or("--out needs a value")?.into(),
+            "--cache" => a.cache = it.next().ok_or("--cache needs a value")?.into(),
+            "--with-be" => {
+                eprintln!(
+                    "not implemented: reuse terms of SAM v2 must be confirmed with FAMHP/Smals"
+                );
+                std::process::exit(2);
+            }
+            "-h" | "--help" => {
+                println!("usage: catalogue-builder [--only fr,es,it] [--out DIR] [--cache DIR]");
+                std::process::exit(0);
+            }
+            other => return Err(format!("unknown argument {other}")),
+        }
+    }
+    Ok(a)
+}
+
+/// Download `url` into the cache (reusing files younger than one day) and return its path.
+fn fetch(url: &str, cache: &Path, name: &str) -> Result<PathBuf, String> {
+    fs::create_dir_all(cache).map_err(|e| e.to_string())?;
+    let path = cache.join(name);
+    let fresh = fs::metadata(&path)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| SystemTime::now().duration_since(t).ok())
+        .is_some_and(|age| age < Duration::from_secs(86_400));
+    if fresh {
+        println!("  cached  {name}");
+        return Ok(path);
+    }
+    println!("  fetch   {url}");
+    let agent = ureq::AgentBuilder::new()
+        .user_agent(UA)
+        .timeout_connect(Duration::from_secs(30))
+        .timeout_read(Duration::from_secs(120))
+        .build();
+    let resp = agent.get(url).call().map_err(|e| format!("{url}: {e}"))?;
+    let tmp = cache.join(format!("{name}.part"));
+    let mut f = fs::File::create(&tmp).map_err(|e| e.to_string())?;
+    std::io::copy(&mut resp.into_reader(), &mut f).map_err(|e| format!("{url}: {e}"))?;
+    drop(f);
+    fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
+    Ok(path)
+}
+
+struct Output {
+    country: &'static str,
+    built: Built,
+    source: String,
+    licence: &'static str,
+    licence_url: &'static str,
+}
+
+fn build_fr(cache: &Path, date: &str) -> Result<Output, String> {
+    let mut data = Vec::new();
+    for f in fr::FILES {
+        let p = fetch(&format!("{}{f}", fr::BASE), cache, &format!("fr_{f}"))?;
+        data.push(fs::read(p).map_err(|e| e.to_string())?);
+    }
+    let (rows, read) = fr::parse(&data[0], &data[1], &data[2], &data[3]);
+    if rows.is_empty() {
+        return Err("no rows parsed (format changed?)".into());
+    }
+    Ok(Output {
+        country: "FR",
+        built: build_tsv(rows, read, fr::SOURCE, fr::LICENCE, date),
+        source: fr::SOURCE.into(),
+        licence: fr::LICENCE,
+        licence_url: fr::LICENCE_URL,
+    })
+}
+
+fn build_es(cache: &Path, date: &str) -> Result<Output, String> {
+    let p = fetch(es::ZIP_URL, cache, "es_prescripcion.zip")?;
+    let mut zip = zip::ZipArchive::new(BufReader::new(
+        fs::File::open(p).map_err(|e| e.to_string())?,
+    ))
+    .map_err(|e| e.to_string())?;
+    let mut dict = |file: &str, k: &str, v: &str| -> Result<_, String> {
+        let z = zip.by_name(file).map_err(|e| format!("{file}: {e}"))?;
+        es::parse_dict(BufReader::new(z), k, v)
+    };
+    let pas = dict(
+        "DICCIONARIO_PRINCIPIOS_ACTIVOS.xml",
+        "nroprincipioactivo",
+        "principioactivo",
+    )?;
+    let forms = dict(
+        "DICCIONARIO_FORMA_FARMACEUTICA_SIMPLIFICADAS.xml",
+        "codigoformafarmaceuticasimplificada",
+        "formafarmaceuticasimplificada",
+    )?;
+    let z = zip
+        .by_name("Prescripcion.xml")
+        .map_err(|e| format!("Prescripcion.xml: {e}"))?;
+    let (rows, read, listing) = es::parse(BufReader::with_capacity(1 << 20, z), &pas, &forms)?;
+    if rows.is_empty() {
+        return Err("no rows parsed (format changed?)".into());
+    }
+    let listing = if listing.is_empty() {
+        date.to_string()
+    } else {
+        listing
+    };
+    let source = format!("{} (datos a fecha {listing})", es::SOURCE_PREFIX);
+    Ok(Output {
+        country: "ES",
+        built: build_tsv(rows, read, &source, es::LICENCE, date),
+        source,
+        licence: es::LICENCE,
+        licence_url: es::LICENCE_URL,
+    })
+}
+
+fn build_it(cache: &Path, date: &str) -> Result<Output, String> {
+    let p = fetch(it::URL, cache, "it_confezioni.csv")?;
+    let mut bytes = Vec::new();
+    fs::File::open(p)
+        .and_then(|mut f| f.read_to_end(&mut bytes))
+        .map_err(|e| e.to_string())?;
+    let (rows, read) = it::parse(&bytes)?;
+    if rows.is_empty() {
+        return Err("no rows parsed (format changed?)".into());
+    }
+    Ok(Output {
+        country: "IT",
+        built: build_tsv(rows, read, it::SOURCE, it::LICENCE, date),
+        source: it::SOURCE.into(),
+        licence: it::LICENCE,
+        licence_url: it::LICENCE_URL,
+    })
+}
+
+fn main() {
+    let args = match parse_args() {
+        Ok(a) => a,
+        Err(e) => {
+            eprintln!("error: {e}");
+            std::process::exit(2);
+        }
+    };
+    let date = chrono::Local::now().format("%Y-%m-%d").to_string();
+    fs::create_dir_all(&args.out).expect("cannot create output dir");
+    let mut index = Vec::new();
+    let mut failed = false;
+    for cc in &args.only {
+        println!("[{}]", cc.to_uppercase());
+        let res = match cc.as_str() {
+            "fr" => build_fr(&args.cache, &date),
+            "es" => build_es(&args.cache, &date),
+            "it" => build_it(&args.cache, &date),
+            other => Err(format!("unknown country {other}")),
+        };
+        match res {
+            Ok(o) => {
+                let z = deflate(&o.built.tsv);
+                let file = format!("{}.tsv.z", cc);
+                fs::write(args.out.join(&file), &z).expect("cannot write catalogue");
+                let s = &o.built.stats;
+                println!(
+                    "  packs read {} | kept {} | rx {} | with strength_mg {} | {} -> {} bytes",
+                    s.read,
+                    s.kept,
+                    s.rx,
+                    s.with_strength_mg,
+                    o.built.tsv.len(),
+                    z.len()
+                );
+                index.push(serde_json::json!({
+                    "country": o.country, "file": file, "products": s.kept, "source": o.source,
+                    "licence": o.licence, "licence_url": o.licence_url, "generated": date,
+                }));
+            }
+            Err(e) => {
+                failed = true;
+                eprintln!("  SKIPPED {cc}: {e}");
+            }
+        }
+    }
+    if !index.is_empty() {
+        let json = serde_json::to_string_pretty(&index).unwrap();
+        fs::write(args.out.join("index.json"), json + "\n").expect("cannot write index.json");
+        println!(
+            "wrote {} ({} countries)",
+            args.out.join("index.json").display(),
+            index.len()
+        );
+    }
+    if failed {
+        std::process::exit(1);
+    }
+}

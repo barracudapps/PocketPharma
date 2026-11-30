@@ -1,0 +1,43 @@
+# PocketPharma — store publication kit
+
+Publisher: **BarracudApps** (Belgium). Android package: `com.barracudapps.pocket_pharma`. Languages: fr, nl, en, de, it, pt (pt-PT), es. Scope source of truth: `docs/PRODUCT_SPEC.md`. Documents are version 1.0, dated 30 November 2026.
+
+## TODO before publishing
+- Replace every `[TODO] privacy@<your-domain>` with a real, monitored address (all legal files, `apple/app-privacy.md`, `play/content-rating.md`). Also complete the `[TODO]` company number / registered address, the accessibility contact, and the competent Belgian accessibility authority.
+- Legal texts were prepared carefully but not reviewed by a lawyer: have them checked before production.
+- Update the accessibility statement after an accessibility audit.
+- Check `play/permissions-justification.md` against the final `AndroidManifest.xml`.
+
+## What is where
+| Path | Content |
+|---|---|
+| `legal/index.html` | Static index of all legal pages (publish under `/legal/` on GitHub Pages) |
+| `legal/privacy-policy.<lang>.{md,html}` | Privacy policy, 7 languages |
+| `legal/terms.<lang>.{md,html}` | Terms of use incl. medical disclaimer |
+| `legal/accessibility-statement.<lang>.{md,html}` | Accessibility statement (EAA / EN 301 549, WCAG 2.2 AA target) |
+| `play/listing/<locale>/` | `title.txt` (<=30), `short_description.txt` (<=80), `full_description.txt` (<=4000) for fr-FR, nl-NL, en-US, de-DE, it-IT, pt-PT, es-ES |
+| `play/whatsnew/whatsnew-<locale>` | Release notes 1.0.0 (<=500) |
+| `play/data-safety.md`, `health-apps-declaration.md`, `content-rating.md`, `permissions-justification.md`, `graphics-checklist.md` | Answers for the Play Console forms |
+| `apple/app-privacy.md`, `apple/metadata/<locale>/` | App Store privacy label, review notes, name/subtitle/description/keywords |
+
+## URLs to enter in the stores (GitHub Pages)
+Base: `https://barracudapps.github.io/PocketPharma/legal/`
+- **Privacy policy (Play Console > App content; App Store Connect)**: `https://barracudapps.github.io/PocketPharma/legal/privacy-policy.en.html` (other languages: `privacy-policy.fr.html`, `.nl`, `.de`, `.it`, `.pt`, `.es`)
+- **Terms of use**: `https://barracudapps.github.io/PocketPharma/legal/terms.en.html` (same pattern)
+- **Accessibility statement**: `https://barracudapps.github.io/PocketPharma/legal/accessibility-statement.en.html` (the Pages job must copy `store/legal/` to the site's `legal/` folder)
+- **Index of all documents**: `https://barracudapps.github.io/PocketPharma/legal/`
+Play Console accepts a single privacy-policy URL: use the English page.
+
+## Checklist: Google Play (internal -> closed -> production)
+1. Developer account verified (organisation account recommended; personal accounts created after Nov 2023 must run a closed test with at least 12 testers for 14 days before production).
+2. Create the app in Play Console: name, default language (en-US or fr-FR), App, Free; package `com.barracudapps.pocket_pharma` is fixed by the first upload. Enrol in **Play App Signing**.
+3. App content: privacy policy URL; ads = No; app access = no restrictions; target audience 18+; content rating (`play/content-rating.md`); data safety (`play/data-safety.md`); health apps (`play/health-apps-declaration.md`); government/financial/news = No; exact-alarm declaration (`play/permissions-justification.md`).
+4. Store listing, per language: title, short and full description from `play/listing/`, plus graphics (`play/graphics-checklist.md`); category Medical; contact email, website.
+5. **Internal testing**: first AAB (versionCode unique and increasing), add testers, release notes from `play/whatsnew/`. The CI does this automatically from the second release (see below); if the API refuses the very first upload, upload the first AAB manually in the console.
+6. Check pre-launch report, target API level requirement, permissions warnings.
+7. **Closed testing** (alpha): promote the same AAB, invite testers (see item 1), collect feedback for the required period.
+8. **Production**: apply for access if required, add countries (EU first), staged rollout (e.g. 10 % -> 50 % -> 100 %), then monitor Android vitals.
+9. Keep policy pages online at the URLs above for as long as the app is listed.
+
+## What the CI uploads automatically
+On a `vX.Y.Z` tag, GitHub Actions builds the web app (GitHub Pages), desktop installers with the signed updater manifest, and the Android **AAB**. When the repository secret **`PLAY_SERVICE_ACCOUNT_JSON`** exists, the AAB is uploaded to the Google Play **internal** track. Everything else is manual: store listing text and graphics, declarations, release-notes upload (copy from `play/whatsnew/`), promotion to closed/production, and all Apple App Store steps. The service account must be invited in Play Console with release permissions.

@@ -1,0 +1,46 @@
+PocketPharma helpt u de medicijnen te organiseren die u thuis bewaart: wat er in het kastje zit, wanneer u wat moet innemen, wat binnenkort vervalt en wie uw zorgverleners zijn.
+
+UW GEGEVENS BLIJVEN BIJ U
+• 100% lokaal: geen account, geen reclame, geen analyse, geen trackers
+• Alles wordt versleuteld op uw toestel bewaard
+• Optionele vergrendeling met pincode of wachtwoord, automatische vergrendeling
+
+MEDICIJNKASTJE
+• Scan streepjescodes, QR en GS1 DataMatrix (naam, vervaldatum, batch worden ingevuld)
+• Ingebouwde catalogus uit officiële open data (Frankrijk, Spanje, Italië)
+• Foto's van de verpakking, hoeveelheden, locaties, notities
+
+BEHANDELINGEN EN HERINNERINGEN
+• Innames per dag, vaste uren, weekdagen, om de N uur of nodig
+• Scherm "Vandaag": markeer als ingenomen of overgeslagen, ongedaan maken
+• Meldingen op uw toestel
+
+WAARSCHUWINGEN
+• Vervallen of binnenkort vervallen, lage voorraad
+• Door u ingestelde maximale hoeveelheid per dag
+• Dezelfde werkzame stof in twee behandelingen
+• Gemiste inname
+
+HUISHOUDEN
+• Een profiel per huishoudlid
+• Delen met een partner en samenvoegen in uw eigen tempo
+
+ZORGVERLENERS
+• Contacten van uw arts, apotheker en anderen, één tik om te bellen of te mailen
+• Deel een geanonimiseerde code met een zorgverlener; ontvang zijn update
+• Professioneel profiel om geanonimiseerde kopieën van patiënten te beheren
+
+KAART (OPTIONEEL)
+• Apotheken, ziekenhuizen, klinieken en artsen in de buurt, met tekstlijst
+• Online opzoekingen alleen met uw toestemming
+
+U BLIJFT IN CONTROLE
+• Versleutelde back-up en leesbare export
+• Overdracht naar een nieuw toestel (het oude wordt gewist)
+• Alles wissen met twee tikken
+• Nederlands, Frans, Engels, Duits, Italiaans, Portugees, Spaans
+
+BELANGRIJK
+PocketPharma is geen medisch hulpmiddel. De app stelt geen diagnoses, berekent geen individuele doseringen en vervangt geen arts of apotheker. Vraag altijd advies aan een zorgverlener. Bel bij nood 112.
+
+De geneesmiddelengegevens komen uit officiële bronnen (BDPM/ANSM, AEMPS, AIFA) en worden aangeboden zoals ze zijn.

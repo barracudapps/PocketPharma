@@ -1,0 +1,46 @@
+PocketPharma hilft Ihnen, die Arzneimittel zu organisieren, die Sie zu Hause aufbewahren: was in der Hausapotheke ist, wann Sie was einnehmen, was bald abläuft und wer Ihre Gesundheitsfachkräfte sind.
+
+IHRE DATEN BLEIBEN BEI IHNEN
+• 100 % lokal: kein Konto, keine Werbung, keine Analyse, keine Tracker
+• Alles wird verschlüsselt auf Ihrem Gerät gespeichert
+• Optionale Sperre per PIN oder Passwort, automatische Sperre
+
+HAUSAPOTHEKE
+• Barcodes, QR- und GS1-DataMatrix-Codes scannen (Name, Verfall, Charge werden ausgefüllt)
+• Integrierter Katalog aus offiziellen offenen Daten (Frankreich, Spanien, Italien)
+• Fotos der Packung, Mengen, Aufbewahrungsorte, Notizen
+
+BEHANDLUNGEN UND ERINNERUNGEN
+• Einnahmen pro Tag, feste Uhrzeiten, Wochentage, alle N Stunden oder bei Bedarf
+• Ansicht „Heute“: als eingenommen oder übersprungen markieren, rückgängig machen
+• Benachrichtigungen auf Ihrem Gerät
+
+WARNUNGEN
+• Abgelaufen oder bald ablaufend, niedriger Bestand
+• Von Ihnen festgelegte maximale Tagesmenge
+• Gleicher Wirkstoff in zwei Behandlungen
+• Verpasste Einnahme
+
+HAUSHALT
+• Ein Profil pro Haushaltsmitglied
+• Mit Partner teilen und in Ihrem Tempo zusammenführen
+
+FACHKRÄFTE
+• Kontakte Ihrer Ärztin, Ihres Apothekers und weiterer, ein Tipp zum Anrufen oder Mailen
+• Anonymisierten Code mit einer Fachkraft teilen; deren Aktualisierung empfangen
+• Profil für Fachkräfte zur Verwaltung anonymisierter Patientenkopien
+
+KARTE (OPTIONAL)
+• Apotheken, Krankenhäuser, Kliniken und Ärzte in der Nähe, mit Textliste
+• Online-Abfragen nur mit Ihrer Einwilligung
+
+SIE BEHALTEN DIE KONTROLLE
+• Verschlüsselte Sicherung und lesbarer Export
+• Übertragung auf ein neues Gerät (das alte wird gelöscht)
+• Alles löschen mit zwei Tipps
+• Deutsch, Französisch, Niederländisch, Englisch, Italienisch, Portugiesisch, Spanisch
+
+WICHTIG
+PocketPharma ist kein Medizinprodukt. Die App stellt keine Diagnosen, berechnet keine individuellen Dosierungen und ersetzt weder Arzt noch Apotheker. Fragen Sie stets eine Gesundheitsfachkraft um Rat. Im Notfall rufen Sie die 112 an.
+
+Die Arzneimitteldaten stammen aus offiziellen Quellen (BDPM/ANSM, AEMPS, AIFA) und werden wie besehen bereitgestellt.

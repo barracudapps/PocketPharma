@@ -1,0 +1,15 @@
+{
+  "name": "pocketpharma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PocketPharma - offline medicine cabinet (Tauri shell tooling)",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "android:build": "tauri android build --aab"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

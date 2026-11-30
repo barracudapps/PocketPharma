@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["crates/pp-core", "crates/pp-ui", "src-tauri", "tools/catalogue-builder"]
+default-members = ["crates/pp-core"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "LicenseRef-Proprietary"
+publish = false
+repository = "https://github.com/barracudapps/PocketPharma"
+authors = ["PocketPharma contributors"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["serde", "std", "clock"] }
+uuid = { version = "1", features = ["v4", "serde", "js"] }
+getrandom = { version = "0.2", features = ["js"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
+panic = "abort"
+
+[profile.release.package.pp-core]
+opt-level = 3
+
+# Key derivation is intentionally expensive: keep it fast in debug builds/tests.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
