@@ -69,7 +69,12 @@ jobs:
           IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
           IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}
         # the run number keeps CFBundleVersion increasing across uploads
-        run: npx tauri ios build --ci --build-number ${{ github.run_number }} ${{ steps.sign.outputs.args }}
+        run: |
+          # missing secrets arrive as empty strings; Tauri treats a set variable as "use it"
+          for v in APPLE_API_KEY APPLE_API_ISSUER IOS_CERTIFICATE IOS_CERTIFICATE_PASSWORD IOS_MOBILE_PROVISION; do
+            if [ -z "${!v}" ]; then unset "$v"; fi
+          done
+          npx tauri ios build --ci --build-number ${{ github.run_number }} ${{ steps.sign.outputs.args }}
       - name: Locate IPA
         id: ipa
         run: |
