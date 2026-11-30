@@ -25,10 +25,11 @@ Dans la version web (PWA installable), ces données sont conservées dans le sto
 - aucune vente ni partage de données. Nous ne disposons d’aucune donnée à vendre ou à partager.
 
 ## 5. Services en ligne facultatifs
-L’application fonctionne entièrement hors ligne. Seules les fonctions suivantes contactent Internet, et uniquement lorsque vous les utilisez. Avant la première recherche cartographique en ligne, l’application demande votre consentement.
+L’application fonctionne entièrement hors ligne. Seules les fonctions suivantes contactent Internet, et uniquement lorsque vous les utilisez. Avant la première recherche cartographique en ligne, et avant la première recherche de photo officielle de boîte, l’application demande votre consentement.
 - **Serveurs de tuiles OpenStreetMap** (affichage de la carte) : reçoivent votre adresse IP et la zone de carte affichée (requêtes de tuiles).
 - **API Overpass** (pharmacies, hôpitaux, médecins, etc. à proximité) : reçoit les coordonnées de la zone recherchée.
 - **Nominatim** (recherche d’adresse) : reçoit l’adresse ou le lieu que vous saisissez.
+- **Photos officielles de boîtes AEMPS – CIMA (Espagne, facultatif)**: pour les boîtes espagnoles (code-barres 847000…), vous pouvez récupérer la photo officielle de la boîte. Uniquement après votre accord (demandé la première fois, retirable dans Réglages > Services en ligne), l’application envoie le code national espagnol à 6 chiffres (CN) du produit, ainsi que votre adresse IP inhérente à toute requête HTTPS, à cima.aemps.es (AEMPS, autorité publique espagnole, dans l’UE). L’image est stockée chiffrée dans votre coffre avec la mention « AEMPS – CIMA ». Rien d’autre n’est envoyé et l’éditeur ne reçoit rien. Sans accord, une illustration intégrée de la forme galénique s’affiche (aucun réseau).
 - **GitHub Releases** (versions pour ordinateur uniquement, vérification des mises à jour) : reçoit votre adresse IP et la version installée. Les mises à jour sont signées cryptographiquement.
 - **Version web** : les pages sont servies par GitHub Pages, qui reçoit votre adresse IP lorsque vous chargez l’application, conformément à la déclaration de confidentialité de GitHub.
 - **Google Play** (Android) et l’**App Store d’Apple** (iOS) gèrent l’installation et les mises à jour selon leurs propres politiques de confidentialité. Nous ne recevons aucune donnée personnelle de leur part par le biais de l’application.

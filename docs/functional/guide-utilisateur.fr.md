@@ -68,6 +68,8 @@ Visez la boîte. Pour les boîtes européennes avec un **DataMatrix** (la plupar
 
 Photographiez le **recto** et le **verso**. Les photos sont stockées (chiffrées) avec la fiche et l'application cherche aussi un code-barres dedans.
 
+Pour les boîtes espagnoles (code-barres 847000...), vous pouvez récupérer en option la **photo officielle de la boîte** publiée par l'AEMPS (CIMA). Une fenêtre d'accord apparaît la première fois ; seuls le code national à 6 chiffres du produit et votre adresse IP sont envoyés à cima.aemps.es. Vous pouvez retirer votre accord dans Réglages > Services en ligne. Sans accord, une illustration intégrée de la forme galénique s'affiche.
+
 ### Recherche dans le catalogue
 
 Tapez quelques lettres du nom ou de la substance. Le catalogue officiel fourni avec l'application propose les produits correspondants.
@@ -159,7 +161,7 @@ Choisissez ou tapez un ou plusieurs **symptômes** (mal de tête, fièvre, toux 
 
 Hôpitaux, pharmacies, cliniques, médecins et dentistes **autour de vous ou d'une adresse**, avec boutons **Appeler** et **Itinéraire**. Une liste des résultats accompagne la carte.
 
-La carte est la seule fonction qui utilise Internet : elle interroge OpenStreetMap (fonds de carte), Overpass (lieux) et Nominatim (recherche d'adresse) avec votre position approximative ou l'adresse tapée. **Votre accord est demandé avant la première recherche** et peut être retiré dans les réglages. Ces services reçoivent votre adresse IP.
+La carte et la photo officielle de boîte (voir « Photos ») sont les seules fonctions qui utilisent Internet. La carte interroge OpenStreetMap (fonds de carte), Overpass (lieux) et Nominatim (recherche d'adresse) avec votre position approximative ou l'adresse tapée. **Votre accord est demandé avant la première recherche** et peut être retiré dans les réglages. Ces services reçoivent votre adresse IP.
 
 ## 9. Mes professionnels
 

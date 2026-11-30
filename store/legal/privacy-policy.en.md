@@ -25,10 +25,11 @@ On the web version (installable PWA) this data is kept in your browser's Indexed
 - no sale or sharing of data. We do not have any data to sell or share.
 
 ## 5. Optional online services
-The app works fully offline. Only the following features contact the Internet, and only when you use them. Before the first online map look-up the app asks for your consent.
+The app works fully offline. Only the following features contact the Internet, and only when you use them. Before the first online map look-up, and before the first official pack-photo look-up, the app asks for your consent.
 - **OpenStreetMap tile servers** (map display): receive your IP address and the map area you view (tile requests).
 - **Overpass API** (pharmacies, hospitals, doctors, etc. nearby): receives the coordinates of the area being searched.
 - **Nominatim** (address search): receives the address or place name you type.
+- **AEMPS – CIMA official pack photos (Spain, optional)**: for Spanish packs (barcode 847000…) you may fetch the official photo of the box. Only after your consent (asked the first time, withdrawable in Settings > Online services), the app sends the 6-digit Spanish national code (CN) of the product, plus your IP address inherent to any HTTPS request, to cima.aemps.es (AEMPS, a Spanish public authority, inside the EU). The image is stored encrypted in your vault with the credit “AEMPS – CIMA”. Nothing else is sent and the publisher receives nothing. Without consent, a built-in illustration of the dosage form is shown (no network).
 - **GitHub Releases** (desktop versions only, update check): receives your IP address and the installed app version. Updates are cryptographically signed.
 - **Web version**: the web pages are served from GitHub Pages, which receives your IP address when you load the app, under GitHub's own privacy statement.
 - **Google Play** (Android) and the **Apple App Store** (iOS) handle installation and updates under Google's and Apple's own privacy policies. We do not receive personal data from them through the app.

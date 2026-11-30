@@ -25,10 +25,11 @@ In der Webversion (installierbare PWA) werden diese Daten im IndexedDB-Speicher 
 - kein Verkauf und keine Weitergabe von Daten. Wir verfügen über keine Daten, die wir verkaufen oder weitergeben könnten.
 
 ## 5. Optionale Online-Dienste
-Die App funktioniert vollständig offline. Nur die folgenden Funktionen nehmen Verbindung zum Internet auf, und zwar nur, wenn Sie sie nutzen. Vor der ersten Online-Kartenabfrage holt die App Ihre Einwilligung ein.
+Die App funktioniert vollständig offline. Nur die folgenden Funktionen nehmen Verbindung zum Internet auf, und zwar nur, wenn Sie sie nutzen. Vor der ersten Online-Kartenabfrage und vor der ersten Abfrage eines offiziellen Packungsfotos holt die App Ihre Einwilligung ein.
 - **OpenStreetMap-Kachelserver** (Kartenanzeige): erhalten Ihre IP-Adresse und den angezeigten Kartenausschnitt (Kachelanfragen).
 - **Overpass API** (Apotheken, Krankenhäuser, Ärzte usw. in der Nähe): erhält die Koordinaten des durchsuchten Gebiets.
 - **Nominatim** (Adresssuche): erhält die Adresse oder den Ortsnamen, die Sie eingeben.
+- **Offizielle Packungsfotos AEMPS – CIMA (Spanien, optional)**: für spanische Packungen (Barcode 847000…) können Sie das offizielle Foto der Schachtel abrufen. Nur nach Ihrer Einwilligung (beim ersten Mal abgefragt, widerrufbar unter Einstellungen > Online-Dienste) sendet die App den 6-stelligen spanischen Nationalcode (CN) des Produkts sowie Ihre bei jeder HTTPS-Anfrage übliche IP-Adresse an cima.aemps.es (AEMPS, spanische Behörde, innerhalb der EU). Das Bild wird verschlüsselt in Ihrem Tresor mit dem Vermerk „AEMPS – CIMA“ gespeichert. Es wird nichts anderes gesendet und der Herausgeber erhält nichts. Ohne Einwilligung wird eine integrierte Illustration der Darreichungsform angezeigt (kein Netzwerk).
 - **GitHub Releases** (nur Desktop-Versionen, Update-Prüfung): erhält Ihre IP-Adresse und die installierte App-Version. Updates sind kryptografisch signiert.
 - **Webversion**: Die Webseiten werden über GitHub Pages ausgeliefert, das beim Laden der App Ihre IP-Adresse erhält, gemäß der eigenen Datenschutzerklärung von GitHub.
 - **Google Play** (Android) und der **Apple App Store** (iOS) übernehmen Installation und Updates nach den eigenen Datenschutzbestimmungen von Google und Apple. Wir erhalten über die App keine personenbezogenen Daten von diesen.

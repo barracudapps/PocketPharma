@@ -25,10 +25,11 @@ Nella versione web (PWA installabile) questi dati sono conservati nell’archivi
 - nessuna vendita né condivisione di dati. Non disponiamo di dati da vendere o condividere.
 
 ## 5. Servizi online facoltativi
-L’app funziona interamente offline. Solo le funzioni seguenti si collegano a Internet, e soltanto quando le utilizza. Prima della prima ricerca online sulla mappa, l’app chiede il Suo consenso.
+L’app funziona interamente offline. Solo le funzioni seguenti si collegano a Internet, e soltanto quando le utilizza. Prima della prima ricerca online sulla mappa e prima della prima ricerca di una foto ufficiale della confezione, l’app chiede il Suo consenso.
 - **Server di tessere OpenStreetMap** (visualizzazione della mappa): ricevono il Suo indirizzo IP e l’area di mappa visualizzata (richieste di tessere).
 - **API Overpass** (farmacie, ospedali, medici ecc. nelle vicinanze): riceve le coordinate dell’area cercata.
 - **Nominatim** (ricerca di indirizzi): riceve l’indirizzo o il luogo che digita.
+- **Foto ufficiali delle confezioni AEMPS – CIMA (Spagna, facoltativo)**: per le confezioni spagnole (codice a barre 847000…) può scaricare la foto ufficiale della scatola. Solo dopo il suo consenso (richiesto la prima volta, revocabile in Impostazioni > Servizi online), l’app invia il codice nazionale spagnolo a 6 cifre (CN) del prodotto, più il suo indirizzo IP, inerente a qualsiasi richiesta HTTPS, a cima.aemps.es (AEMPS, autorità pubblica spagnola, all’interno dell’UE). L’immagine è memorizzata cifrata nella sua cassaforte con il credito «AEMPS – CIMA». Non viene inviato altro e l’editore non riceve nulla. Senza consenso viene mostrata un’illustrazione integrata della forma farmaceutica (nessuna rete).
 - **GitHub Releases** (solo versioni desktop, verifica degli aggiornamenti): riceve il Suo indirizzo IP e la versione installata. Gli aggiornamenti sono firmati crittograficamente.
 - **Versione web**: le pagine sono fornite da GitHub Pages, che riceve il Suo indirizzo IP quando carica l’app, secondo l’informativa sulla privacy di GitHub.
 - **Google Play** (Android) e **Apple App Store** (iOS) gestiscono installazione e aggiornamenti secondo le rispettive informative sulla privacy. Tramite l’app non riceviamo da essi alcun dato personale.

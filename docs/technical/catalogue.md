@@ -72,3 +72,12 @@ Privacy note: the serial number identifies a single pack; it is stored locally, 
 2. `Vault::learned_product` (user's earlier entries).
 3. Bundled catalogue for `Settings.country` (and other shipped countries).
 4. Manual form, optionally filled from `Catalogue::search`. On save, `Vault::learn_product` remembers the mapping.
+
+## Official pack photos (Spain)
+
+Optional, opt-in (consent in Settings > Online services), only for Spanish GTINs (`847000...`).
+
+- Endpoint: `GET https://cima.aemps.es/cima/rest/medicamento?cn=<CN>` (6-digit national code); CORS is allowed.
+- The response lists `fotos[]` with `tipo` `materialas` (pack) or `formafarmac` (dosage form). The app prefers `materialas`, downloads the `full` image and downscales it to an 800 px JPEG, stored encrypted in the vault.
+- The attribution "AEMPS – CIMA" is shown under the photo.
+- Other countries have no official open image source: medicines without user photos show a built-in dosage-form illustration (no network).

@@ -68,6 +68,8 @@ Point the camera at the box. For European boxes with a **DataMatrix** (most pres
 
 Take a photo of the **front** and **back**. Photos are stored (encrypted) with the item, and the app also looks for a barcode in them.
 
+For Spanish packs (barcode 847000...), you can optionally fetch the **official pack photo** published by AEMPS (CIMA). A consent dialog appears the first time; only the product's 6-digit national code and your IP address are sent to cima.aemps.es. You can withdraw consent in Settings > Online services. Without it, a built-in illustration of the dosage form is shown.
+
 ### Catalogue search
 
 Type a few letters of the name or ingredient. The official catalogue bundled with the app suggests matching products.
@@ -159,7 +161,7 @@ Pick or type one or more **symptoms** (headache, fever, dry cough, heartburn...)
 
 Hospitals, pharmacies, clinics, doctors and dentists **around you or an address**, with **Call** and **Route** buttons. A results list accompanies the map.
 
-The map is the only feature that uses the internet: it queries OpenStreetMap (map tiles), Overpass (places) and Nominatim (address search) with your approximate position or the typed address. **Your consent is asked before the first look-up** and can be withdrawn in settings. These services receive your IP address.
+The map and the official pack photo (see "Photos") are the only features that use the internet. The map queries OpenStreetMap (map tiles), Overpass (places) and Nominatim (address search) with your approximate position or the typed address. **Your consent is asked before the first look-up** and can be withdrawn in settings. These services receive your IP address.
 
 ## 9. My professionals
 

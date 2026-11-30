@@ -25,10 +25,11 @@ En la versión web (PWA instalable), estos datos se conservan en el almacenamien
 - ninguna venta ni cesión de datos. No disponemos de datos que vender o ceder.
 
 ## 5. Servicios en línea opcionales
-La aplicación funciona totalmente sin conexión. Solo las funciones siguientes se conectan a Internet, y únicamente cuando usted las utiliza. Antes de la primera consulta en línea del mapa, la aplicación solicita su consentimiento.
+La aplicación funciona totalmente sin conexión. Solo las funciones siguientes se conectan a Internet, y únicamente cuando usted las utiliza. Antes de la primera consulta en línea del mapa y antes de la primera búsqueda de una foto oficial del envase, la aplicación solicita su consentimiento.
 - **Servidores de teselas de OpenStreetMap** (visualización del mapa): reciben su dirección IP y la zona del mapa mostrada (solicitudes de teselas).
 - **API Overpass** (farmacias, hospitales, médicos, etc. cercanos): recibe las coordenadas de la zona buscada.
 - **Nominatim** (búsqueda de direcciones): recibe la dirección o el lugar que usted escribe.
+- **Fotos oficiales de envases AEMPS – CIMA (España, opcional)**: para envases españoles (código de barras 847000…), puede obtener la foto oficial de la caja. Solo tras su consentimiento (se pide la primera vez, revocable en Ajustes > Servicios en línea), la aplicación envía el código nacional español de 6 dígitos (CN) del producto, además de su dirección IP inherente a cualquier solicitud HTTPS, a cima.aemps.es (AEMPS, autoridad pública española, dentro de la UE). La imagen se guarda cifrada en su cofre con el crédito «AEMPS – CIMA». No se envía nada más y el editor no recibe nada. Sin consentimiento se muestra una ilustración integrada de la forma farmacéutica (sin red).
 - **GitHub Releases** (solo versiones de escritorio, comprobación de actualizaciones): recibe su dirección IP y la versión instalada. Las actualizaciones están firmadas criptográficamente.
 - **Versión web**: las páginas se sirven desde GitHub Pages, que recibe su dirección IP cuando usted carga la aplicación, conforme a la declaración de privacidad de GitHub.
 - **Google Play** (Android) y **Apple App Store** (iOS) gestionan la instalación y las actualizaciones según sus propias políticas de privacidad. A través de la aplicación no recibimos de ellos ningún dato personal.

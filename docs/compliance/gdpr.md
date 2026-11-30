@@ -9,6 +9,7 @@ Regulation (EU) 2016/679. This is an engineering analysis to support the privacy
 | Cabinet, treatments, intakes, household members (names, birth dates, weight), contacts, photos, settings | One encrypted vault on the user's device (web: IndexedDB) | No |
 | Share codes (`PPA1`, `PPU1`, `PPH1`), transfer files, backups, JSON exports | Created on request, sent by the user over their own channels | No |
 | Approximate position or typed address (map, after consent) | Sent to OpenStreetMap tile servers, Overpass API, Nominatim | No (third parties, see section 5) |
+| Spanish national code (CN) of a product (official pack photo, after consent) | Sent to cima.aemps.es (AEMPS) | No (third party, see section 5) |
 | Update check (desktop) | Request to GitHub Releases | No (GitHub receives the IP address) |
 | Web build download | GitHub Pages / hosting logs | Hosting provider only |
 | Store installs | Google Play / App Store | Store operators only |
@@ -54,6 +55,7 @@ The map is the only feature that sends data to third parties, **only after conse
 | OpenStreetMap tile servers | OpenStreetMap Foundation (UK) | IP address, tile coordinates (reveal the viewed area), user agent | Display the map |
 | Overpass API (public instance used by the app) | Instance operator | IP address, a bounding box or radius around the approximate position, query for points of interest | Find pharmacies, hospitals, doctors... |
 | Nominatim | OpenStreetMap Foundation | IP address, the address text typed by the user | Address search |
+| AEMPS CIMA (cima.aemps.es) | AEMPS, Spanish public authority (EU) | IP address, 6-digit Spanish national code (CN) of the product; opt-in consent, withdrawable in Settings > Online services | Official pack photo (Spanish packs only) |
 
 Measures: approximate (not exact) coordinates, explicit consent before the first look-up (`Settings.map_consent`), withdrawal in settings, no identifiers or vault content in requests, no request when the map is not opened. Usage policies of OSM services (identifying user agent, rate limits, attribution "(c) OpenStreetMap contributors") must be respected. Consider self-hosting or a commercial tile provider with a DPA if volume grows. Check the current status of EU adequacy for the UK and the hosting country of the Overpass instance when finalising the policy (Chapter V).
 

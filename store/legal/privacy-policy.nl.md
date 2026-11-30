@@ -25,10 +25,11 @@ In de webversie (installeerbare PWA) worden deze gegevens bewaard in de IndexedD
 - geen verkoop of doorgifte van gegevens. Wij beschikken over geen enkel gegeven om te verkopen of door te geven.
 
 ## 5. Optionele onlinediensten
-De app werkt volledig offline. Alleen de volgende functies maken verbinding met internet, en alleen wanneer u ze gebruikt. Vóór de eerste online kaartopzoeking vraagt de app uw toestemming.
+De app werkt volledig offline. Alleen de volgende functies maken verbinding met internet, en alleen wanneer u ze gebruikt. Vóór de eerste online kaartopzoeking en vóór de eerste opzoeking van een officiële verpakkingsfoto vraagt de app uw toestemming.
 - **OpenStreetMap-tegelservers** (kaartweergave): ontvangen uw IP-adres en het weergegeven kaartgebied (tegelverzoeken).
 - **Overpass API** (apotheken, ziekenhuizen, artsen enz. in de buurt): ontvangt de coördinaten van het doorzochte gebied.
 - **Nominatim** (adres zoeken): ontvangt het adres of de plaatsnaam die u typt.
+- **Officiële verpakkingsfoto’s AEMPS – CIMA (Spanje, optioneel)**: voor Spaanse verpakkingen (streepjescode 847000…) kunt u de officiële foto van de doos ophalen. Alleen na uw toestemming (de eerste keer gevraagd, intrekbaar via Instellingen > Onlinediensten) stuurt de app de 6-cijferige Spaanse nationale code (CN) van het product, plus uw IP-adres dat bij elk HTTPS-verzoek hoort, naar cima.aemps.es (AEMPS, een Spaanse overheidsinstantie, binnen de EU). De afbeelding wordt versleuteld in uw kluis opgeslagen met de vermelding “AEMPS – CIMA”. Er wordt niets anders verzonden en de uitgever ontvangt niets. Zonder toestemming wordt een ingebouwde illustratie van de toedieningsvorm getoond (geen netwerk).
 - **GitHub Releases** (alleen desktopversies, controle op updates): ontvangt uw IP-adres en de geïnstalleerde appversie. Updates zijn cryptografisch ondertekend.
 - **Webversie**: de webpagina's worden aangeboden via GitHub Pages, dat uw IP-adres ontvangt wanneer u de app laadt, volgens de eigen privacyverklaring van GitHub.
 - **Google Play** (Android) en de **Apple App Store** (iOS) verzorgen installatie en updates volgens het eigen privacybeleid van Google en Apple. Via de app ontvangen wij hiervan geen persoonsgegevens.
