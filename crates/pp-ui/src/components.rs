@@ -302,3 +302,78 @@ pub fn parse_f64(s: &str) -> Option<f64> {
         s.parse().ok().filter(|x: &f64| x.is_finite())
     }
 }
+
+/// Illustration of a dosage form (shown when a medicine has no photo).
+/// 48×48 flat drawings, readable in light and dark themes. Decorative.
+pub fn form_art_svg(form: pp_core::model::DosageForm) -> (&'static str, &'static str) {
+    use pp_core::model::DosageForm as F;
+    // (background tint, drawing)
+    match form {
+        F::Tablet => (
+            "#dff3ee",
+            r##"<g transform="rotate(-25 19 21)"><ellipse cx="19" cy="21" rx="12" ry="8" fill="#fff" stroke="#1f6f63" stroke-width="2"/><path d="M19 13.5v15" stroke="#1f6f63" stroke-width="1.6"/></g><circle cx="33" cy="33" r="7.5" fill="#9fd9c9" stroke="#1f6f63" stroke-width="2"/><path d="M29.5 31.5a4.5 4.5 0 014.5-3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>"##,
+        ),
+        F::Capsule => (
+            "#fde9e4",
+            r##"<g transform="rotate(-35 24 24)"><rect x="9" y="17" width="30" height="14" rx="7" fill="#fff" stroke="#b5452f" stroke-width="2"/><path d="M24 17v14" stroke="#b5452f" stroke-width="2"/><path d="M16 17h8v14h-8a7 7 0 010-14z" fill="#f08a72"/></g>"##,
+        ),
+        F::Syrup => (
+            "#fff1d6",
+            r##"<rect x="18" y="7" width="12" height="6" rx="1.5" fill="#8a5a00"/><path d="M16 15h16l2 5v19a3 3 0 01-3 3H17a3 3 0 01-3-3V20z" fill="#fff" stroke="#8a5a00" stroke-width="2"/><path d="M15 27h18v12a2 2 0 01-2 2H17a2 2 0 01-2-2z" fill="#f3c25b"/>"##,
+        ),
+        F::Drops | F::EyeDrops => (
+            "#e1ecfa",
+            r##"<rect x="20" y="6" width="8" height="8" rx="2" fill="#1f4f8a"/><path d="M17 16h14l2 4v18a3 3 0 01-3 3H18a3 3 0 01-3-3V20z" fill="#fff" stroke="#1f4f8a" stroke-width="2"/><path d="M24 24c3 4 4 6 4 8a4 4 0 01-8 0c0-2 1-4 4-8z" fill="#7fb0ec"/>"##,
+        ),
+        F::Sachet => (
+            "#efe6fb",
+            r##"<path d="M12 10h24v28l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2z" fill="#fff" stroke="#6b3fa0" stroke-width="2"/><path d="M12 15h24" stroke="#6b3fa0" stroke-width="2" stroke-dasharray="3 2"/><circle cx="24" cy="26" r="5" fill="#c8a8ef"/>"##,
+        ),
+        F::Spray => (
+            "#e1ecfa",
+            r##"<rect x="17" y="18" width="14" height="23" rx="3" fill="#fff" stroke="#1f4f8a" stroke-width="2"/><rect x="21" y="9" width="6" height="9" rx="1.5" fill="#1f4f8a"/><path d="M30 11h3M31 7l2-1M31 15l2 1" stroke="#7fb0ec" stroke-width="2" stroke-linecap="round"/><rect x="17" y="26" width="14" height="7" fill="#7fb0ec"/>"##,
+        ),
+        F::Cream | F::Ointment | F::Gel => (
+            "#fdeef4",
+            r##"<g transform="rotate(-30 24 24)"><path d="M10 18h22l4 3v6l-4 3H10z" fill="#fff" stroke="#a63a6b" stroke-width="2"/><rect x="36" y="21" width="5" height="6" rx="1" fill="#a63a6b"/><path d="M10 18v12" stroke="#a63a6b" stroke-width="3"/><rect x="16" y="21" width="10" height="6" rx="1" fill="#f2a9c8"/></g>"##,
+        ),
+        F::Suppository => (
+            "#fff1d6",
+            r##"<path d="M24 8c5 4 7 10 7 16v14a2 2 0 01-2 2H19a2 2 0 01-2-2V24c0-6 2-12 7-16z" fill="#fff" stroke="#8a5a00" stroke-width="2"/><path d="M17 31h14" stroke="#f3c25b" stroke-width="5"/>"##,
+        ),
+        F::Injection => (
+            "#fde9e4",
+            r##"<g transform="rotate(-45 24 24)"><rect x="18" y="12" width="12" height="22" rx="2" fill="#fff" stroke="#b5452f" stroke-width="2"/><rect x="18" y="22" width="12" height="12" fill="#f08a72"/><path d="M24 34v8M24 4v8M19 4h10" stroke="#b5452f" stroke-width="2" stroke-linecap="round"/></g>"##,
+        ),
+        F::Inhaler => (
+            "#e1ecfa",
+            r##"<path d="M20 8h10a2 2 0 012 2v20H18V10a2 2 0 012-2z" fill="#7fb0ec" stroke="#1f4f8a" stroke-width="2"/><path d="M14 28h20a2 2 0 012 2v6a2 2 0 01-2 2H14z" fill="#fff" stroke="#1f4f8a" stroke-width="2"/><rect x="9" y="30" width="5" height="6" rx="1" fill="#1f4f8a"/>"##,
+        ),
+        F::Patch => (
+            "#dff3ee",
+            r##"<rect x="9" y="14" width="30" height="20" rx="6" fill="#fff" stroke="#1f6f63" stroke-width="2"/><rect x="17" y="18" width="14" height="12" rx="2" fill="#9fd9c9"/><circle cx="13" cy="20" r="1" fill="#1f6f63"/><circle cx="13" cy="28" r="1" fill="#1f6f63"/><circle cx="35" cy="20" r="1" fill="#1f6f63"/><circle cx="35" cy="28" r="1" fill="#1f6f63"/>"##,
+        ),
+        F::Lozenge => (
+            "#fdeef4",
+            r##"<path d="M24 9l13 15-13 15-13-15z" fill="#f2a9c8" stroke="#a63a6b" stroke-width="2"/><path d="M19 24h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>"##,
+        ),
+        F::Other => (
+            "#eaf1ef",
+            r##"<rect x="9" y="14" width="30" height="24" rx="3" fill="#fff" stroke="#1f6f63" stroke-width="2"/><path d="M9 20h30" stroke="#1f6f63" stroke-width="2"/><path d="M24 25v8M20 29h8" stroke="#1f6f63" stroke-width="2.5" stroke-linecap="round"/>"##,
+        ),
+    }
+}
+
+#[component]
+pub fn FormArt(
+    form: pp_core::model::DosageForm,
+    #[prop(optional)] size: Option<u32>,
+) -> impl IntoView {
+    let (bg, art) = form_art_svg(form);
+    let s = size.unwrap_or(52);
+    view! {
+        <span class="form-art" style:background=bg style:width=format!("{s}px") style:height=format!("{s}px") aria-hidden="true">
+            <svg viewBox="0 0 48 48" width=s height=s inner_html=art></svg>
+        </span>
+    }
+}

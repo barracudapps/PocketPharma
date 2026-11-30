@@ -52,6 +52,8 @@ extern "C" {
     ) -> Result<JsValue, JsValue>;
     #[wasm_bindgen(catch)]
     async fn fetchBytes(path: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn cimaPhoto(cn: &str) -> Result<JsValue, JsValue>;
     pub fn browserLanguage() -> String;
     pub fn lastActivityMs() -> f64;
     pub fn onUpdateReady(cb: &Closure<dyn FnMut(String)>);
@@ -184,4 +186,9 @@ pub fn restart_app() {
     wasm_bindgen_futures::spawn_local(async {
         let _ = restartApp().await;
     });
+}
+
+/// Official pack photo from AEMPS CIMA (Spanish national code), as a JPEG data URL.
+pub async fn cima_photo(cn: &str) -> Option<String> {
+    cimaPhoto(cn).await.ok().and_then(js_string)
 }

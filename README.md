@@ -34,6 +34,7 @@ PocketPharma aide à **organiser les médicaments gardés à la maison** : ce qu
 **Pharmacie**
 - Fiches : nom, substances, dosage, forme, quantité, péremption, lot, code-barres, emplacement, seuil de stock, photos recto/verso.
 - Saisie rapide : scan code-barres / QR / **DataMatrix GS1** (GTIN, péremption, lot, série), catalogues officiels (FR, ES, IT), produits mémorisés, saisie manuelle.
+- Images des fiches : vos photos recto/verso, **photo officielle de la boîte** publiée par l'agence espagnole du médicament (AEMPS – CIMA, sur demande et avec consentement), sinon une **illustration de la forme** (comprimé, sirop, spray, tube…) sans aucun accès réseau.
 
 **Traitements & rappels**
 - Foyer (« Moi », « Emma »...), ajout rapide : N fois par jour, heures précises, jours de la semaine, toutes les N heures, si besoin.
@@ -109,6 +110,7 @@ Le même cœur `pp-core` tourne en WebAssembly dans l'interface et en natif dans
 |---|---|
 | France : ANSM BDPM | Licence Ouverte (Etalab) |
 | Espagne : AEMPS Nomenclátor | Réutilisation avec citation de la source |
+| Espagne : photos des boîtes AEMPS – CIMA | Réutilisation avec citation de la source (crédit affiché sous chaque photo) |
 | Italie : AIFA | CC BY 4.0 |
 | Carte : © contributeurs OpenStreetMap | ODbL |
 | Leaflet | BSD-2-Clause |

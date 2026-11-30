@@ -635,5 +635,15 @@
   "people.color_green": "Groen",
   "people.err_name": "Naam is verplicht.",
   "people.err_weight": "Geef een geldig gewicht in kg in.",
-  "common.skip_to_content": "Naar de inhoud"
+  "common.skip_to_content": "Naar de inhoud",
+  "item.official_photo": "Officiële verpakkingsfoto",
+  "item.official_photo_none": "Er is geen officiële foto gepubliceerd voor deze verpakking.",
+  "item.official_photo_consent_title": "Officiële foto opzoeken?",
+  "item.official_photo_consent_body": "De nationale code van dit geneesmiddel wordt naar het Spaanse geneesmiddelenagentschap (AEMPS, dienst CIMA) gestuurd om de gepubliceerde foto te downloaden. Verder verlaat niets uw toestel; de foto wordt daarna versleuteld in de app bewaard. U kunt deze toestemming intrekken in Instellingen.",
+  "item.official_photo_accept": "Accepteren en zoeken",
+  "item.photo_credit": "Foto: {source}",
+  "settings.online": "Onlinediensten",
+  "settings.online_desc": "Optioneel. Alleen gebruikt wanneer u de kaart opent of een foto opzoekt.",
+  "settings.map_consent": "Kaart (OpenStreetMap)",
+  "settings.images_consent": "Officiële verpakkingsfoto’s (AEMPS, Spanje)"
 }

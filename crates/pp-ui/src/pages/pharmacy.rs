@@ -6,7 +6,9 @@ use leptos::task::spawn_local;
 use pp_core::model::{new_id, Attachment, DosageForm, StockItem};
 
 use crate::bridge::{self, Scan};
-use crate::components::{parse_f64, Confirm, Empty, Icon, PageHeader, TextArea, TextField, Toggle};
+use crate::components::{
+    parse_f64, Confirm, Empty, FormArt, Icon, Modal, PageHeader, TextArea, TextField, Toggle,
+};
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, trf_now, Page};
 
 #[derive(Clone, Copy, PartialEq)]
@@ -125,7 +127,7 @@ fn ItemRow(item: StockItem) -> impl IntoView {
             <button class="list-btn" type="button" on:click=move |_| st.go(Page::ItemEdit { id: Some(id.clone()), scan: None })>
                 {match thumb {
                     Some(src) => view! { <img class="thumb" src=src alt=""/> }.into_any(),
-                    None => view! { <span class="thumb placeholder"><Icon name="pill"/></span> }.into_any(),
+                    None => view! { <FormArt form=item.form/> }.into_any(),
                 }}
                 <span class="grow">
                     <strong>{item.name.clone()}</strong>
@@ -364,6 +366,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 id: new_id(),
                 mime,
                 data_b64: b64.to_string(),
+                source: None,
             };
             target.set(Some(att.id.clone()));
             new_photos.update_value(|p| p.push(att));
@@ -379,6 +382,68 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
             }
         });
     };
+
+    // ---- official pack photo (AEMPS CIMA, Spanish packs only, opt-in)
+    let ask_photo_consent = RwSignal::new(false);
+    let photo_busy = RwSignal::new(false);
+    let tried_cn = StoredValue::new(String::new());
+    let photo_source = move |id: Option<String>| -> Option<String> {
+        let id = id?;
+        if let Some(a) = new_photos.with_value(|p| p.iter().find(|a| a.id == id).cloned()) {
+            return a.source;
+        }
+        st.vault.with_untracked(|v| {
+            v.as_ref()
+                .and_then(|v| v.attachment(&id).and_then(|a| a.source.clone()))
+        })
+    };
+    let fetch_official = move |cn: String, manual: bool| {
+        tried_cn.set_value(cn.clone());
+        photo_busy.set(true);
+        spawn_local(async move {
+            match bridge::cima_photo(&cn).await {
+                Some(data_url) => {
+                    if let Some((_, b64)) = data_url.split_once(',') {
+                        let att = Attachment {
+                            id: new_id(),
+                            mime: "image/jpeg".into(),
+                            data_b64: b64.to_string(),
+                            source: Some("AEMPS – CIMA".into()),
+                        };
+                        f.photo_front.set(Some(att.id.clone()));
+                        new_photos.update_value(|p| p.push(att));
+                    }
+                }
+                None if manual => info.set(tr_now("item.official_photo_none")),
+                None => {}
+            }
+            photo_busy.set(false);
+        });
+    };
+    let official_cn = move || pp_core::gs1::spanish_cn(&f.gtin.get());
+    let request_official = move || {
+        let Some(cn) = pp_core::gs1::spanish_cn(&f.gtin.get_untracked()) else {
+            return;
+        };
+        let consent = st
+            .vault
+            .with_untracked(|v| v.as_ref().is_some_and(|v| v.settings.images_consent));
+        if consent {
+            fetch_official(cn, true);
+        } else {
+            ask_photo_consent.set(true);
+        }
+    };
+    // Automatic look-up once consent was given, when a Spanish pack is identified.
+    Effect::new(move |_| {
+        let Some(cn) = official_cn() else { return };
+        let consent = st
+            .vault
+            .with_untracked(|v| v.as_ref().is_some_and(|v| v.settings.images_consent));
+        if consent && f.photo_front.get_untracked().is_none() && tried_cn.get_value() != cn {
+            fetch_official(cn, false);
+        }
+    });
 
     let save = move || {
         if f.name.get_untracked().trim().is_empty() {
@@ -452,13 +517,22 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                     <p class="info-box" role="status">{move || info.get()}</p>
                 </Show>
 
+                <Show when=move || official_cn().is_some()>
+                    <button class="btn btn-small" type="button" disabled=move || photo_busy.get() on:click=move |_| request_official()>
+                        <Icon name="camera"/>" "{move || if photo_busy.get() { tr("common.loading") } else { tr("item.official_photo") }}
+                    </button>
+                </Show>
                 <div class="grid-2 photos">
                     {[(f.photo_front, "item.photo_front", false), (f.photo_back, "item.photo_back", true)].into_iter().map(|(sig, label, back)| view! {
                         <div class="photo-slot">
                             {move || match photo_src(sig.get()) {
                                 Some(src) => view! { <img src=src alt=move || tr(label)/> }.into_any(),
+                                None if !back => view! { <span class="photo-empty"><FormArt form=f.form.get() size=72/></span> }.into_any(),
                                 None => view! { <span class="photo-empty"><Icon name="camera" size=32/></span> }.into_any(),
                             }}
+                            {move || photo_source(sig.get()).map(|src| view! {
+                                <span class="photo-credit">{trf("item.photo_credit", &[("source", &src)])}</span>
+                            })}
                             <button class="btn btn-small" type="button" on:click=move |_| take_photo(sig, back)>{move || tr(label)}</button>
                             <Show when=move || sig.get().is_some()>
                                 <button class="btn btn-small btn-ghost" type="button" on:click=move |_| sig.set(None)>{move || tr("item.remove_photo")}</button>
@@ -549,6 +623,17 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                     <button class="btn btn-primary" type="submit">{move || tr("common.save")}</button>
                 </div>
             </form>
+            <Modal open=ask_photo_consent title=Signal::derive(move || tr("item.official_photo_consent_title"))>
+                <p>{move || tr("item.official_photo_consent_body")}</p>
+                <div class="row end gap">
+                    <button class="btn" type="button" on:click=move |_| ask_photo_consent.set(false)>{move || tr("common.cancel")}</button>
+                    <button class="btn btn-primary" type="button" on:click=move |_| {
+                        ask_photo_consent.set(false);
+                        st.mutate(|v| v.settings.images_consent = true);
+                        if let Some(cn) = official_cn() { fetch_official(cn, true); }
+                    }>{move || tr("item.official_photo_accept")}</button>
+                </div>
+            </Modal>
             <Confirm open=ask_delete danger=true
                 message=Signal::derive(move || trf("pharmacy.delete_confirm", &[("name", &f.name.get())]))
                 confirm_label=Signal::derive(move || tr("common.delete"))

@@ -635,5 +635,15 @@
   "people.color_green": "Verde",
   "people.err_name": "El nombre es obligatorio.",
   "people.err_weight": "Introduce un peso válido en kg.",
-  "common.skip_to_content": "Ir al contenido"
+  "common.skip_to_content": "Ir al contenido",
+  "item.official_photo": "Foto oficial del envase",
+  "item.official_photo_none": "No hay ninguna foto oficial publicada para este envase.",
+  "item.official_photo_consent_title": "¿Buscar la foto oficial?",
+  "item.official_photo_consent_body": "El código nacional de este medicamento se envía a la agencia española del medicamento (AEMPS, servicio CIMA) para descargar la foto que publica. Nada más sale de su dispositivo; la foto se guarda después cifrada en la aplicación. Puede retirar este consentimiento en Ajustes.",
+  "item.official_photo_accept": "Aceptar y buscar",
+  "item.photo_credit": "Foto: {source}",
+  "settings.online": "Servicios en línea",
+  "settings.online_desc": "Opcionales. Solo se usan al abrir el mapa o buscar una foto.",
+  "settings.map_consent": "Mapa (OpenStreetMap)",
+  "settings.images_consent": "Fotos oficiales de los envases (AEMPS, España)"
 }

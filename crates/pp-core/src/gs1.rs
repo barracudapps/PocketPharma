@@ -58,6 +58,14 @@ pub fn gtin_checksum_ok(code: &str) -> bool {
     (10 - sum % 10) % 10 == check[0]
 }
 
+/// Spanish national code (CN, 6 digits) from a Spanish pack GTIN
+/// (EAN-13 "847000" + CN + check digit). Used for the AEMPS CIMA photo look-up.
+pub fn spanish_cn(gtin: &str) -> Option<String> {
+    let g = to_gtin14(gtin)?;
+    let e = &g[1..];
+    (e.starts_with("847000") && gtin_checksum_ok(e)).then(|| e[6..12].to_string())
+}
+
 /// French CIP13 codes are GTINs starting with 3400.
 pub fn cip13_from_gtin(gtin: &str) -> Option<String> {
     let g = to_gtin14(gtin)?;
@@ -227,6 +235,15 @@ mod tests {
         assert!(same_product_code("5412345678908", "05412345678908"));
         assert!(gtin_checksum_ok("4006381333931"));
         assert!(!gtin_checksum_ok("4006381333932"));
+    }
+
+    #[test]
+    fn spanish_national_code() {
+        // ASPIRINA C 400/240 mg, CN 712729 -> EAN 8470007127291
+        assert_eq!(spanish_cn("08470007127291").as_deref(), Some("712729"));
+        assert_eq!(spanish_cn("8470007127291").as_deref(), Some("712729"));
+        assert_eq!(spanish_cn("03400930000019"), None);
+        assert_eq!(spanish_cn("8470007127297"), None, "bad check digit");
     }
 
     #[test]

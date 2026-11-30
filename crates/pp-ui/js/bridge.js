@@ -357,3 +357,36 @@ export function registerServiceWorker() {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 }
+
+// ------------------------------------------------------------------ official pack photos
+// Spain (AEMPS CIMA) publishes photos of packs and dosage forms for many
+// authorised medicines. Only called after explicit user consent: the national
+// code of the product is sent to cima.aemps.es. Returns a downscaled JPEG
+// data URL, or null.
+async function fetchJson(url, ms) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal, headers: { Accept: "application/json" } }); return r.ok ? await r.json() : null; }
+  catch (_) { return null; } finally { clearTimeout(t); }
+}
+async function imageToJpeg(url, max) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) return null;
+    const bmp = await createImageBitmap(await r.blob());
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.8);
+  } catch (_) { return null; } finally { clearTimeout(t); }
+}
+export async function cimaPhoto(cn) {
+  if (!/^\d{6}$/.test(cn)) return null;
+  const j = await fetchJson("https://cima.aemps.es/cima/rest/medicamento?cn=" + cn, 12000);
+  const fotos = (j && j.fotos) || [];
+  const pick = fotos.find((f) => f.tipo === "materialas") || fotos.find((f) => f.tipo === "formafarmac");
+  if (!pick || !/^https:\/\/cima\.aemps\.es\//.test(pick.url)) return null;
+  const full = pick.url.replace("/fotos/thumbnails/", "/fotos/full/");
+  return (await imageToJpeg(full, 800)) || (await imageToJpeg(pick.url, 800));
+}

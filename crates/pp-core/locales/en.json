@@ -635,5 +635,15 @@
   "people.color_green": "Green",
   "people.err_name": "Name is required.",
   "people.err_weight": "Enter a valid weight in kg.",
-  "common.skip_to_content": "Skip to content"
+  "common.skip_to_content": "Skip to content",
+  "item.official_photo": "Official pack photo",
+  "item.official_photo_none": "No official photo is published for this pack.",
+  "item.official_photo_consent_title": "Look up the official photo?",
+  "item.official_photo_consent_body": "The national code of this medicine is sent to the Spanish medicines agency (AEMPS, CIMA service) to download the photo it publishes. Nothing else leaves your device; the photo is then stored encrypted in the app. You can withdraw this consent in Settings.",
+  "item.official_photo_accept": "Accept and search",
+  "item.photo_credit": "Photo: {source}",
+  "settings.online": "Online services",
+  "settings.online_desc": "Optional. Only used when you open the map or look up a photo.",
+  "settings.map_consent": "Map (OpenStreetMap)",
+  "settings.images_consent": "Official pack photos (AEMPS, Spain)"
 }

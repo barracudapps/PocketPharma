@@ -635,5 +635,15 @@
   "people.color_green": "Vert",
   "people.err_name": "Le nom est obligatoire.",
   "people.err_weight": "Saisissez un poids valide en kg.",
-  "common.skip_to_content": "Aller au contenu"
+  "common.skip_to_content": "Aller au contenu",
+  "item.official_photo": "Photo officielle de la boîte",
+  "item.official_photo_none": "Aucune photo officielle n’est publiée pour cette boîte.",
+  "item.official_photo_consent_title": "Rechercher la photo officielle ?",
+  "item.official_photo_consent_body": "Le code national de ce médicament est envoyé à l’agence espagnole du médicament (AEMPS, service CIMA) pour télécharger la photo qu’elle publie. Rien d’autre ne quitte votre appareil ; la photo est ensuite stockée chiffrée dans l’application. Vous pouvez retirer ce consentement dans les Réglages.",
+  "item.official_photo_accept": "Accepter et rechercher",
+  "item.photo_credit": "Photo : {source}",
+  "settings.online": "Services en ligne",
+  "settings.online_desc": "Facultatifs. Utilisés uniquement quand vous ouvrez la carte ou recherchez une photo.",
+  "settings.map_consent": "Carte (OpenStreetMap)",
+  "settings.images_consent": "Photos officielles des boîtes (AEMPS, Espagne)"
 }

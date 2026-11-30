@@ -256,3 +256,7 @@ body:has(.onboarding) { padding-bottom: 0; }
 .list-item > .list-btn { flex: 1; width: auto; min-width: 0; }
 .list-item:has(> .list-btn) > .icon-btn { margin-right: 6px; flex: none; }
 .list-btn > .icon { color: var(--primary); flex: none; }
+.form-art { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; flex: none; overflow: hidden; }
+.photo-credit { font-size: .75rem; color: var(--muted); }
+.thumb { background: #fff; object-fit: contain; }
+.photo-slot img { object-fit: contain; background: #fff; }

@@ -44,6 +44,9 @@ pub struct Settings {
     pub disclaimer_accepted: bool,
     /// User consented to online map look-ups (OpenStreetMap / Overpass).
     pub map_consent: bool,
+    /// User consented to look up official pack photos online (AEMPS CIMA).
+    #[serde(default)]
+    pub images_consent: bool,
     pub country: String,
     pub theme: Theme,
 }
@@ -57,6 +60,7 @@ impl Default for Settings {
             notifications: true,
             disclaimer_accepted: false,
             map_consent: false,
+            images_consent: false,
             country: "BE".into(),
             theme: Theme::System,
         }
@@ -407,6 +411,9 @@ pub struct Attachment {
     pub id: String,
     pub mime: String,
     pub data_b64: String,
+    /// Credit for images obtained from an official source (e.g. "AEMPS – CIMA").
+    #[serde(default)]
+    pub source: Option<String>,
 }
 
 /// Pending device transfer: the old device waits for the confirmation code

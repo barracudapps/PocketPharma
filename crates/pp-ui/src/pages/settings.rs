@@ -293,6 +293,13 @@ pub fn SettingsPage() -> impl IntoView {
             </section>
 
             <section class="section stack">
+                <h2 class="section-title">{move || tr("settings.online")}</h2>
+                <p class="small muted">{move || tr("settings.online_desc")}</p>
+                <OnlineToggle label="settings.map_consent" get=|v: &Vault| v.settings.map_consent set=|v: &mut Vault, b| v.settings.map_consent = b/>
+                <OnlineToggle label="settings.images_consent" get=|v: &Vault| v.settings.images_consent set=|v: &mut Vault, b| v.settings.images_consent = b/>
+            </section>
+
+            <section class="section stack">
                 <h2 class="section-title">{move || tr("settings.security")}</h2>
                 <p>{move || trf("settings.lock_current", &[("kind", &lock_label(lock()))])}</p>
                 {move || (lock() == LockKind::None).then(|| view! { <p class="disclaimer" role="note">{move || tr("lock.none_warning")}</p> })}
@@ -407,6 +414,25 @@ pub fn SettingsPage() -> impl IntoView {
                 <p class="small">{move || tr("settings.sources_body")}</p>
                 <p class="disclaimer" role="note">{move || tr("settings.not_medical")}</p>
             </section>
+        </div>
+    }
+}
+
+/// A consent switch persisted in the vault settings.
+#[component]
+fn OnlineToggle(
+    label: &'static str,
+    get: fn(&Vault) -> bool,
+    set: fn(&mut Vault, bool),
+) -> impl IntoView {
+    let st = state();
+    let id = format!("online-{}", label.replace('.', "-"));
+    view! {
+        <div class="field toggle">
+            <input id=id.clone() type="checkbox" role="switch"
+                prop:checked=move || st.vault.with(|v| v.as_ref().is_some_and(get))
+                on:change=move |ev| { let b = event_target_checked(&ev); st.mutate(move |v| set(v, b)); }/>
+            <label for=id>{move || tr(label)}</label>
         </div>
     }
 }

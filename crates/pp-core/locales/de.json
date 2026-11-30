@@ -635,5 +635,15 @@
   "people.color_green": "Grün",
   "people.err_name": "Der Name ist erforderlich.",
   "people.err_weight": "Geben Sie ein gültiges Gewicht in kg ein.",
-  "common.skip_to_content": "Zum Inhalt springen"
+  "common.skip_to_content": "Zum Inhalt springen",
+  "item.official_photo": "Offizielles Packungsfoto",
+  "item.official_photo_none": "Für diese Packung ist kein offizielles Foto veröffentlicht.",
+  "item.official_photo_consent_title": "Offizielles Foto suchen?",
+  "item.official_photo_consent_body": "Die nationale Nummer dieses Arzneimittels wird an die spanische Arzneimittelbehörde (AEMPS, Dienst CIMA) gesendet, um das dort veröffentlichte Foto herunterzuladen. Sonst verlässt nichts Ihr Gerät; das Foto wird anschließend verschlüsselt in der App gespeichert. Sie können diese Einwilligung in den Einstellungen widerrufen.",
+  "item.official_photo_accept": "Zustimmen und suchen",
+  "item.photo_credit": "Foto: {source}",
+  "settings.online": "Online-Dienste",
+  "settings.online_desc": "Optional. Nur verwendet, wenn Sie die Karte öffnen oder ein Foto suchen.",
+  "settings.map_consent": "Karte (OpenStreetMap)",
+  "settings.images_consent": "Offizielle Packungsfotos (AEMPS, Spanien)"
 }
