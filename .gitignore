@@ -1,0 +1,11 @@
+**/target*/
+**/dist/
+node_modules/
+.DS_Store
+*.keystore
+*.jks
+key.properties
+.env
+/scratch/
+src-tauri/gen/schemas/
+tools/catalogue-builder/cache/

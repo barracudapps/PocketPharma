@@ -1,0 +1,82 @@
+# Política de privacidade — PocketPharma
+
+*Versão 1.0 — 30 de novembro de 2026*
+
+## 1. Quem somos
+A PocketPharma (a «aplicação») é publicada pela **BarracudApps**, Bélgica ([TODO] número de empresa e morada da sede). Contacto: [TODO] privacy@<your-domain>.
+
+## 2. Princípio essencial: os seus dados ficam no seu dispositivo
+Todos os dados que introduz na aplicação, incluindo os dados relativos à saúde (categoria especial de dados, artigo 9.º do RGPD), são armazenados **exclusivamente no seu dispositivo**, num ficheiro cifrado. **O editor nunca recebe, vê ou trata estes dados.** Não temos qualquer servidor com os seus dados nem forma de os ler.
+
+## 3. O que a aplicação guarda no seu dispositivo
+- a sua farmácia caseira (nomes, substâncias ativas, dosagens, quantidades, prazos de validade, números de lote, códigos de barras, notas, fotografias das embalagens);
+- os membros do agregado familiar que criar (nome próprio ou designação, data de nascimento, peso, condições declaradas utilizadas pelo auxiliar de automedicação);
+- tratamentos, prescrições, lembretes e histórico de tomas;
+- os contactos dos seus profissionais de saúde;
+- as definições da aplicação (idioma, limiares de alerta, bloqueio).
+
+Na versão web (PWA instalável), estes dados são guardados no armazenamento IndexedDB do seu navegador, no seu dispositivo.
+
+## 4. O que não fazemos
+- sem conta nem registo;
+- sem ferramentas de análise, estatísticas de utilização ou serviços de relatório de falhas;
+- sem publicidade e sem SDK publicitário;
+- sem cookies, rastreio, impressão digital do dispositivo ou rastreadores de terceiros;
+- sem venda nem partilha de dados. Não dispomos de quaisquer dados para vender ou partilhar.
+
+## 5. Serviços em linha facultativos
+A aplicação funciona totalmente sem ligação à Internet. Apenas as funcionalidades seguintes contactam a Internet, e só quando as utiliza. Antes da primeira consulta em linha do mapa, a aplicação pede o seu consentimento.
+- **Servidores de mosaicos do OpenStreetMap** (apresentação do mapa): recebem o seu endereço IP e a área do mapa visualizada (pedidos de mosaicos).
+- **API Overpass** (farmácias, hospitais, médicos, etc. nas proximidades): recebe as coordenadas da área pesquisada.
+- **Nominatim** (pesquisa de moradas): recebe a morada ou o local que escreve.
+- **GitHub Releases** (apenas versões para computador, verificação de atualizações): recebe o seu endereço IP e a versão instalada. As atualizações são assinadas criptograficamente.
+- **Versão web**: as páginas são servidas pelo GitHub Pages, que recebe o seu endereço IP quando carrega a aplicação, nos termos da declaração de privacidade do GitHub.
+- **Google Play** (Android) e **Apple App Store** (iOS) tratam da instalação e das atualizações segundo as suas próprias políticas de privacidade. Não recebemos deles, através da aplicação, quaisquer dados pessoais.
+
+Estes serviços são explorados por terceiros, que atuam segundo as suas próprias políticas de privacidade. Não recebemos nenhuma destas informações. O mapa pode permanecer por utilizar; o resto da aplicação não depende dele.
+
+## 6. Funcionalidades de partilha (sempre iniciadas por si)
+Nada é enviado sem que inicie uma ação de partilha, e o canal (SMS, e-mail, código QR, ficheiro ou copiar e colar) é escolhido por si. A aplicação apenas produz um código ou um ficheiro; não o transmite por si própria.
+- **Código anonimizado para um profissional (PPA1)**: contém medicamentos, quantidades, prazos de validade, tratamentos e, para cada pessoa, uma letra anónima («A», «B») com a idade. **Exclui** nomes, notas, números de série e fotografias.
+- **Atualização de um profissional (PPU1)**: um código que recebe e decide integrar na sua farmácia caseira.
+- **Partilha no agregado familiar (PPH1)**: um código para outra pessoa do seu agregado, que escolhe como o integrar. Destina-se a pessoas de confiança; trate-o como confidencial, porque pode conter mais do que o código anonimizado.
+- **Cópia de segurança e exportação**: um ficheiro de cópia de segurança cifrado e uma exportação JSON legível, guardados onde decidir. A exportação legível não é cifrada: guarde-a com cuidado.
+
+Quem receber um código ou ficheiro seu passa a ser responsável por ele. Escolha um canal seguro (o SMS e o e-mail não têm cifragem de ponta a ponta).
+
+## 7. Transferência para outro dispositivo
+O ficheiro de transferência cifrado (PPT1) é protegido por um código de utilização única. Quando o novo dispositivo confirma a transferência com um código de 6 dígitos introduzido no dispositivo antigo, **o dispositivo antigo é totalmente apagado**. Os seus dados existem, assim, num único dispositivo.
+
+## 8. Permissões e motivos
+- **Câmara**: ler códigos de barras, códigos QR e GS1 DataMatrix; fotografar a embalagem. As imagens ficam no dispositivo.
+- **Notificações**: mostrar lembretes de tomas e alertas.
+- **Alarmes exatos** (Android): disparar os lembretes à hora pedida. Sem esta permissão, os lembretes podem atrasar-se.
+- **Localização** (aproximada ou precisa, apenas com a aplicação aberta): centrar o mapa na sua posição e encontrar serviços próximos. Facultativa; pode escrever uma morada.
+- **Ficheiros**: os ficheiros são escolhidos através do seletor do sistema para importar ou guardar cópias de segurança; a aplicação não pede acesso a todos os seus ficheiros.
+
+Pode recusar ou retirar qualquer permissão nas definições do dispositivo; as funcionalidades em causa ficarão limitadas.
+
+## 9. Conservação
+Os dados ficam no seu dispositivo até os eliminar ou desinstalar a aplicação. O histórico de tomas é eliminado automaticamente após 400 dias. A função «Apagar tudo» da aplicação elimina imediatamente todos os dados, após dupla confirmação. No Android, a cópia de segurança na nuvem está desativada para a aplicação (allowBackup=false): nada sai do dispositivo através das cópias de segurança do sistema.
+
+## 10. Os seus direitos
+O acesso, a portabilidade e o apagamento estão disponíveis diretamente na aplicação: exportação JSON legível (artigo 20.º do RGPD) e «Apagar tudo» (artigo 17.º do RGPD); pode retificar os dados a qualquer momento. Como não detemos dados a seu respeito, os pedidos dirigidos a nós só podem dizer respeito à nossa própria correspondência (por exemplo, os e-mails que nos enviar). Pode escrever para [TODO] privacy@<your-domain>.
+
+Os profissionais que utilizam o perfil profissional continuam a ser responsáveis, enquanto responsáveis pelo tratamento, pelos dados dos seus doentes (incluindo informação, fundamento de licitude e conservação).
+
+## 11. Crianças
+Os membros do agregado familiar podem ser crianças. Os seus dados permanecem no dispositivo do pai, mãe ou tutor, sob a responsabilidade desse adulto. A aplicação **não se destina a crianças com menos de 16 anos como utilizadores**; não recolhemos intencionalmente dados de crianças.
+
+## 12. Segurança
+- cifragem em repouso com **Argon2id** (derivação de chave) e **XChaCha20-Poly1305**;
+- bloqueio facultativo da aplicação com PIN de 6 dígitos ou palavra-passe de, pelo menos, 10 caracteres, bloqueio automático após inatividade e atrasos crescentes após 5 tentativas falhadas;
+- **um PIN ou uma palavra-passe esquecidos não podem ser recuperados**: os seus dados ficariam ilegíveis. Faça cópias de segurança.
+
+## 13. Autoridade de controlo
+Pode apresentar reclamação à Autoridade belga de Proteção de Dados (Autorité de protection des données / Gegevensbeschermingsautoriteit, www.dataprotectionauthority.be) ou à autoridade do seu país de residência (em Portugal, a Comissão Nacional de Proteção de Dados).
+
+## 14. Alterações
+Podemos atualizar esta política, por exemplo quando uma funcionalidade muda. A versão e a data constam no início. As alterações relevantes serão referidas nas notas de versão.
+
+## 15. Contacto
+BarracudApps, Bélgica — [TODO] privacy@<your-domain>

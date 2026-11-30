@@ -1,0 +1,1 @@
+medicamento,pastilla,recordatorio,botiquín,caducidad,farmacia,tratamiento,código de barras,familia

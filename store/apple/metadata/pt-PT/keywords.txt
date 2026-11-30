@@ -1,0 +1,1 @@
+medicamento,comprimido,lembrete,armário,validade,farmácia,tratamento,código de barras,família

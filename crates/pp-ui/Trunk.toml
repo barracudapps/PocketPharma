@@ -1,0 +1,12 @@
+[build]
+target = "index.html"
+dist = "dist"
+filehash = true
+
+[serve]
+port = 1420
+open = false
+
+[watch]
+# Watch only sources (avoids rebuild loops triggered by build outputs).
+watch = ["src", "js", "styles.css", "index.html", "assets", "../pp-core/src", "../pp-core/locales", "../pp-core/data"]

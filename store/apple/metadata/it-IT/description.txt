@@ -1,0 +1,46 @@
+PocketPharma Le permette di organizzare i medicinali che conserva in casa: che cosa c'è nell'armadietto, quando assumere che cosa, che cosa scade presto e chi sono i Suoi professionisti sanitari.
+
+I SUOI DATI RESTANO CON LEI
+• 100% locale: nessun account, nessuna pubblicità, nessuna analisi, nessun tracker
+• Tutto è memorizzato cifrato sul Suo dispositivo
+• Blocco facoltativo con PIN o password, blocco automatico
+
+ARMADIETTO DEI MEDICINALI
+• Scansione di codici a barre, QR e GS1 DataMatrix (nome, scadenza, lotto compilati)
+• Catalogo integrato da dati aperti ufficiali (Francia, Spagna, Italia)
+• Foto della confezione, quantità, posizioni, note
+
+TERAPIE E PROMEMORIA
+• Assunzioni al giorno, orari precisi, giorni della settimana, ogni N ore o al bisogno
+• Schermata "Oggi": segni come assunto o saltato, annulli
+• Notifiche sul Suo dispositivo
+
+AVVISI
+• Scaduti o in scadenza, scorte basse
+• Quantità massima giornaliera impostata da Lei
+• Stesso principio attivo in due terapie
+• Assunzione dimenticata
+
+NUCLEO FAMILIARE
+• Un profilo per ogni membro del nucleo
+• Condivisione con il partner e unione secondo i Suoi tempi
+
+PROFESSIONISTI
+• Recapiti di medico, farmacista e altri, un tocco per chiamare o scrivere
+• Condivida un codice anonimizzato con un professionista; riceva il suo aggiornamento
+• Profilo professionale per gestire copie anonimizzate dei pazienti
+
+MAPPA (FACOLTATIVA)
+• Farmacie, ospedali, cliniche e medici vicini, con elenco testuale
+• Ricerche online solo con il Suo consenso
+
+LEI HA IL CONTROLLO
+• Backup cifrato ed esportazione leggibile
+• Trasferimento su un nuovo dispositivo (il vecchio viene cancellato)
+• Cancella tutto con due tocchi
+• Italiano, francese, olandese, inglese, tedesco, portoghese, spagnolo
+
+IMPORTANTE
+PocketPharma non è un dispositivo medico. Non formula diagnosi, non calcola dosi individuali e non sostituisce un medico o un farmacista. Chieda sempre consiglio a un professionista sanitario. In caso di emergenza chiami il 112.
+
+I dati sui medicinali provengono da fonti ufficiali (BDPM/ANSM, AEMPS, AIFA) e sono forniti così come sono.

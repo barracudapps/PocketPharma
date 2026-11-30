@@ -1,0 +1,1 @@
+medicinale,pillola,promemoria,armadietto,scadenza,farmacia,terapia,codice a barre,famiglia,privato

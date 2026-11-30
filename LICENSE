@@ -1,0 +1,25 @@
+PocketPharma - Proprietary licence
+
+All rights reserved - (c) 2026 BarracudApps
+
+This repository is private. Access is granted only to persons authorised in
+writing by BarracudApps, for the sole purpose of developing, testing and
+reviewing PocketPharma on behalf of BarracudApps.
+
+Without prior written permission from BarracudApps you may not copy, modify,
+merge, publish, distribute, sublicense, sell, reverse engineer or otherwise
+use the source code, documentation, data files, graphics or any other content
+of this repository, in whole or in part, except as expressly allowed above.
+
+Third-party components and data included in or used by PocketPharma remain
+under their own licences; see THIRD_PARTY_NOTICES.md. Nothing in this notice
+restricts rights that those licences grant to you.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT, TO THE EXTENT PERMITTED
+BY APPLICABLE LAW. PocketPharma is not a medical device and does not replace
+the advice of a doctor or pharmacist.
+
+If you received this repository by mistake, please notify BarracudApps and
+delete all copies.

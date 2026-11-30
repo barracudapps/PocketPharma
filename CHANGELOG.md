@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). Each release is tagged `vX.Y.Z` ([docs/technical/git-workflow.md](docs/technical/git-workflow.md)).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-30
+
+Complete rewrite in Rust, replacing the former Flutter prototype. One code base (`pp-core` domain + `pp-ui` Leptos/WebAssembly) hosted by Tauri 2 on Android, iOS, Windows, macOS and Linux, and served as an installable PWA.
+
+### Added
+
+- **Privacy and security**: 100 % local data, no account, no analytics, no tracker. Single encrypted vault (Argon2id 19 MiB, t=2, p=1 then XChaCha20-Poly1305), atomic writes, optional 6-digit PIN or password (10+ characters), auto-lock, growing delay after 5 wrong attempts, Android `allowBackup=false`.
+- **Profiles**: personal and professional, chosen at first launch.
+- **Cabinet**: items with ingredients, strength, form, quantity, expiry, batch, barcode, location, notes, low-stock threshold, maximum units per 24 h, Rx flag, front/back photos.
+- **Fast entry**: barcode, QR and GS1 DataMatrix scan (GTIN, expiry, batch, serial), bundled official catalogues for France (BDPM), Spain (AEMPS) and Italy (AIFA), learned products, photo scan, manual entry with catalogue search.
+- **Household members** with birth date and weight.
+- **Treatments**: quick add with daily times, specific times, weekdays, every N hours and as-needed (minimum interval, maximum per 24 h); start and end dates; instructions; prescriber.
+- **Today's doses**: taken, skipped, undo, stock decrement.
+- **Reminders**: OS notifications, scheduled 48 h ahead on mobile.
+- **Alerts**: expired, expiring soon, low and out of stock, maximum daily dose (units per item, mg per ingredient across brands), duplicate active ingredient, missed dose, treatment without stock.
+- **Self-medication helper**: symptoms to leaflet-mentioned ingredients, filtered by age and declared conditions, warnings, adult daily maximum, "in your cabinet" badge, red flags, emergency path to 112.
+- **Map**: hospitals, pharmacies, clinics, doctors, dentists (OpenStreetMap, Overpass, Nominatim) after explicit consent; call and route buttons.
+- **My professionals** address book.
+- **Sharing**: anonymised code for professionals (`PPA1`), professional update (`PPU1`), household share (`PPH1`) with keep / overwrite / manual merge, by SMS, e-mail, QR or copy and paste.
+- **Device transfer** (`PPT1`) with one-time code and confirmation-code wipe of the old device.
+- **Backup and export**: encrypted backup, readable JSON export; erase everything with double confirmation.
+- **Professional profile**: patient list, import and update from codes, edit patient copy, send update, delete patient with double validation.
+- **Languages**: French, Dutch, English, German, Italian, Portuguese, Spanish.
+- **Releases**: GitHub Actions for web (GitHub Pages), desktop installers with signed updater, Android AAB for Google Play; monthly catalogue refresh.
+- **Documentation**: functional guides (FR/EN), technical and compliance documentation versioned in `docs/`.
+
+### Removed
+
+- The Flutter prototype. Data from the prototype is not migrated.
+
+[Unreleased]: https://github.com/barracudapps/PocketPharma/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/barracudapps/PocketPharma/releases/tag/v1.0.0

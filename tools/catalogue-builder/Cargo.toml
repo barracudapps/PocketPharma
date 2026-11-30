@@ -1,0 +1,17 @@
+[package]
+name = "catalogue-builder"
+description = "Builds the per-country medicine catalogues shipped with PocketPharma from official open datasets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+pp-core = { path = "../../crates/pp-core" }
+serde_json.workspace = true
+chrono.workspace = true
+miniz_oxide = "0.8"
+ureq = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+encoding_rs = "0.8"

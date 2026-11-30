@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<title>Politique de confidentialité — PocketPharma</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--link:#0b4fa8;--bd:#d0d0d0}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#ececec;--mut:#b0b0b0;--link:#8ab4ff;--bd:#444}}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2rem;border-bottom:1px solid var(--bd);padding-bottom:.25rem}
+a{color:var(--link)}a:focus-visible,.skip:focus{outline:3px solid currentColor;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem}
+nav{margin:1rem 0}ul{padding-left:1.4rem}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<main id="main">
+<nav><a href="index.html">&larr; Retour à la liste</a></nav>
+<h1>Politique de confidentialité — PocketPharma</h1>
+<p><em>Version 1.0 — 30 novembre 2026</em></p>
+<h2>1. Qui sommes-nous</h2>
+<p>PocketPharma (l’« application ») est éditée par <strong>BarracudApps</strong>, Belgique ([TODO] numéro d’entreprise et adresse du siège). Contact : [TODO] privacy@&lt;your-domain&gt;.</p>
+<h2>2. Principe essentiel : vos données restent sur votre appareil</h2>
+<p>Toutes les données que vous saisissez dans l’application, y compris les données concernant la santé (catégorie particulière de données, article 9 du RGPD), sont stockées <strong>uniquement sur votre appareil</strong>, dans un fichier chiffré. <strong>L’éditeur ne reçoit, ne voit et ne traite jamais ces données.</strong> Nous n’avons aucun serveur contenant vos données et aucun moyen de les lire.</p>
+<h2>3. Ce que l’application enregistre sur votre appareil</h2>
+<ul>
+<li>votre armoire à pharmacie (noms, substances actives, dosages, quantités, dates de péremption, numéros de lot, codes-barres, notes, photos des boîtes) ;</li>
+<li>les membres du foyer que vous créez (prénom ou libellé, date de naissance, poids, conditions déclarées utilisées par l’aide à l’automédication) ;</li>
+<li>les traitements, ordonnances, rappels et l’historique des prises ;</li>
+<li>les coordonnées de vos professionnels de santé ;</li>
+<li>les réglages de l’application (langue, seuils d’alerte, verrouillage).</li>
+</ul>
+<p>Dans la version web (PWA installable), ces données sont conservées dans le stockage IndexedDB de votre navigateur, sur votre appareil.</p>
+<h2>4. Ce que nous ne faisons pas</h2>
+<ul>
+<li>aucun compte ni inscription ;</li>
+<li>aucun outil d’analyse, aucune statistique d’usage, aucun service de rapport de plantage ;</li>
+<li>aucune publicité et aucun SDK publicitaire ;</li>
+<li>aucun cookie, aucun traçage, aucune empreinte numérique, aucun traceur tiers ;</li>
+<li>aucune vente ni partage de données. Nous ne disposons d’aucune donnée à vendre ou à partager.</li>
+</ul>
+<h2>5. Services en ligne facultatifs</h2>
+<p>L’application fonctionne entièrement hors ligne. Seules les fonctions suivantes contactent Internet, et uniquement lorsque vous les utilisez. Avant la première recherche cartographique en ligne, l’application demande votre consentement.</p>
+<ul>
+<li><strong>Serveurs de tuiles OpenStreetMap</strong> (affichage de la carte) : reçoivent votre adresse IP et la zone de carte affichée (requêtes de tuiles).</li>
+<li><strong>API Overpass</strong> (pharmacies, hôpitaux, médecins, etc. à proximité) : reçoit les coordonnées de la zone recherchée.</li>
+<li><strong>Nominatim</strong> (recherche d’adresse) : reçoit l’adresse ou le lieu que vous saisissez.</li>
+<li><strong>GitHub Releases</strong> (versions pour ordinateur uniquement, vérification des mises à jour) : reçoit votre adresse IP et la version installée. Les mises à jour sont signées cryptographiquement.</li>
+<li><strong>Version web</strong> : les pages sont servies par GitHub Pages, qui reçoit votre adresse IP lorsque vous chargez l’application, conformément à la déclaration de confidentialité de GitHub.</li>
+<li><strong>Google Play</strong> (Android) et l’<strong>App Store d’Apple</strong> (iOS) gèrent l’installation et les mises à jour selon leurs propres politiques de confidentialité. Nous ne recevons aucune donnée personnelle de leur part par le biais de l’application.</li>
+</ul>
+<p>Ces services sont exploités par des tiers, qui agissent selon leurs propres politiques de confidentialité. Nous ne recevons aucune de ces informations. La carte peut rester inutilisée ; le reste de l’application n’en dépend pas.</p>
+<h2>6. Fonctions de partage (toujours déclenchées par vous)</h2>
+<p>Rien n’est envoyé tant que vous ne lancez pas une action de partage, et vous choisissez le canal (SMS, e-mail, QR code, fichier ou copier-coller). L’application produit seulement un code ou un fichier ; elle ne le transmet pas elle-même.</p>
+<ul>
+<li><strong>Code anonymisé pour un professionnel (PPA1)</strong> : contient les médicaments, quantités, dates de péremption, traitements et, pour chaque personne, une lettre anonyme (« A », « B ») avec son âge. Il <strong>exclut</strong> les noms, notes, numéros de série et photos.</li>
+<li><strong>Mise à jour d’un professionnel (PPU1)</strong> : un code que vous recevez et décidez de fusionner dans votre armoire.</li>
+<li><strong>Partage au sein du foyer (PPH1)</strong> : un code destiné à une autre personne de votre foyer, qui choisit comment le fusionner. Il est destiné à des personnes de confiance ; traitez-le comme confidentiel, car il peut contenir davantage que le code anonymisé.</li>
+<li><strong>Sauvegarde et export</strong> : un fichier de sauvegarde chiffré et un export JSON lisible, enregistrés à l’endroit que vous choisissez. L’export lisible n’est pas chiffré : conservez-le avec soin.</li>
+</ul>
+<p>Toute personne qui reçoit un code ou un fichier de votre part en devient responsable. Choisissez un canal sûr (le SMS et l’e-mail ne sont pas chiffrés de bout en bout).</p>
+<h2>7. Transfert vers un autre appareil</h2>
+<p>Le fichier de transfert chiffré (PPT1) est protégé par un code à usage unique. Lorsque le nouvel appareil confirme le transfert par un code à 6 chiffres saisi sur l’ancien appareil, <strong>l’ancien appareil est entièrement effacé</strong>. Vos données n’existent donc que sur un seul appareil.</p>
+<h2>8. Autorisations et raisons</h2>
+<ul>
+<li><strong>Appareil photo</strong> : scanner les codes-barres, QR codes et GS1 DataMatrix ; photographier la boîte. Les images restent sur l’appareil.</li>
+<li><strong>Notifications</strong> : afficher les rappels de prise et les alertes.</li>
+<li><strong>Alarmes exactes</strong> (Android) : déclencher les rappels à l’heure demandée. Sans cette autorisation, les rappels peuvent être retardés.</li>
+<li><strong>Localisation</strong> (approximative ou précise, uniquement lorsque l’application est ouverte) : centrer la carte sur vous et trouver les services proches. Facultatif ; vous pouvez saisir une adresse à la place.</li>
+<li><strong>Fichiers</strong> : vous choisissez les fichiers avec le sélecteur du système pour importer ou enregistrer des sauvegardes ; l’application ne demande pas l’accès à tous vos fichiers.</li>
+</ul>
+<p>Vous pouvez refuser ou retirer toute autorisation dans les réglages de votre appareil ; les fonctions concernées seront alors limitées.</p>
+<h2>9. Conservation</h2>
+<p>Les données sont conservées sur votre appareil jusqu’à ce que vous les supprimiez ou désinstalliez l’application. L’historique des prises est automatiquement purgé après 400 jours. La fonction « Tout effacer » de l’application supprime immédiatement toutes les données, après une double confirmation. Sur Android, la sauvegarde dans le cloud est désactivée pour l’application (allowBackup=false) : rien ne quitte l’appareil via les sauvegardes du système.</p>
+<h2>10. Vos droits</h2>
+<p>L’accès, la portabilité et l’effacement sont disponibles directement dans l’application : export JSON lisible (article 20 du RGPD) et « Tout effacer » (article 17 du RGPD) ; vous pouvez corriger vos données à tout moment. Comme nous ne détenons aucune donnée vous concernant, les demandes qui nous sont adressées ne peuvent porter que sur notre propre correspondance (par exemple, les e-mails que vous nous envoyez). Vous pouvez écrire à [TODO] privacy@&lt;your-domain&gt;.</p>
+<p>Les professionnels qui utilisent le profil professionnel restent responsables, en tant que responsables du traitement, des données de leurs patients (y compris information, base légale et durée de conservation).</p>
+<h2>11. Enfants</h2>
+<p>Les membres du foyer peuvent être des enfants. Leurs données restent sur l’appareil du parent ou du tuteur, sous la responsabilité de cet adulte. L’application <strong>ne s’adresse pas aux enfants de moins de 16 ans en tant qu’utilisateurs</strong> ; nous ne collectons pas sciemment de données d’enfants.</p>
+<h2>12. Sécurité</h2>
+<ul>
+<li>chiffrement au repos avec <strong>Argon2id</strong> (dérivation de clé) et <strong>XChaCha20-Poly1305</strong> ;</li>
+<li>verrouillage facultatif de l’application par code PIN à 6 chiffres ou mot de passe d’au moins 10 caractères, verrouillage automatique après inactivité et délais croissants après 5 tentatives erronées ;</li>
+<li><strong>un code PIN ou un mot de passe oublié ne peut pas être récupéré</strong> : vos données seraient illisibles. Faites des sauvegardes.</li>
+</ul>
+<h2>13. Autorité de contrôle</h2>
+<p>Vous pouvez introduire une réclamation auprès de l’Autorité de protection des données belge (Autorité de protection des données / Gegevensbeschermingsautoriteit, <a href="https://www.dataprotectionauthority.be">www.dataprotectionauthority.be</a>) ou auprès de l’autorité de votre pays de résidence.</p>
+<h2>14. Modifications</h2>
+<p>Nous pouvons mettre à jour cette politique, par exemple lorsqu’une fonction change. La version et la date figurent en haut du document. Les modifications importantes seront mentionnées dans les notes de version.</p>
+<h2>15. Contact</h2>
+<p>BarracudApps, Belgique — [TODO] privacy@&lt;your-domain&gt;</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+PocketPharma vous aide à organiser les médicaments que vous gardez à la maison : ce qu’il y a dans l’armoire, quand prendre quoi, ce qui périme bientôt et qui sont vos professionnels de santé.
+
+VOS DONNÉES RESTENT CHEZ VOUS
+• 100 % local : pas de compte, pas de publicité, pas d’analyse, pas de traceurs
+• Tout est stocké chiffré sur votre appareil
+• Verrouillage facultatif par code PIN ou mot de passe, verrouillage automatique
+
+ARMOIRE À PHARMACIE
+• Scannez codes-barres, QR et GS1 DataMatrix (nom, péremption, lot remplis)
+• Catalogue intégré issu de données ouvertes officielles (France, Espagne, Italie)
+• Photos de la boîte, quantités, emplacements, notes
+
+TRAITEMENTS ET RAPPELS
+• Prises par jour, horaires précis, jours de la semaine, toutes les N heures ou si besoin
+• Écran « Aujourd’hui » : marquer pris ou sauté, annuler
+• Notifications sur votre appareil
+
+ALERTES
+• Périmé ou bientôt périmé, stock bas
+• Quantité maximale par jour définie par vous
+• Même substance active dans deux traitements
+• Prise oubliée
+
+FOYER
+• Un profil par membre du foyer
+• Partage avec un conjoint et fusion à votre rythme
+
+PROFESSIONNELS
+• Coordonnées de votre médecin, pharmacien et autres, un appui pour appeler ou écrire
+• Partagez un code anonymisé avec un professionnel ; recevez sa mise à jour
+• Profil professionnel pour gérer des copies anonymisées de patients
+
+CARTE (FACULTATIVE)
+• Pharmacies, hôpitaux, cliniques et médecins proches, avec liste textuelle
+• Recherches en ligne uniquement avec votre accord
+
+VOUS GARDEZ LE CONTRÔLE
+• Sauvegarde chiffrée et export lisible
+• Transfert vers un nouvel appareil (l’ancien est effacé)
+• Tout effacer en deux appuis
+• Français, néerlandais, anglais, allemand, italien, portugais, espagnol
+
+IMPORTANT
+PocketPharma n’est pas un dispositif médical. Elle ne pose aucun diagnostic, ne calcule pas de doses individuelles et ne remplace ni un médecin ni un pharmacien. Demandez toujours conseil à un professionnel de santé. En cas d’urgence, appelez le 112.
+
+Les données sur les médicaments proviennent de sources officielles (BDPM/ANSM, AEMPS, AIFA) et sont fournies en l’état.

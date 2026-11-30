@@ -1,0 +1,29 @@
+[
+  {
+    "country": "FR",
+    "file": "fr.tsv.z",
+    "generated": "2026-11-30",
+    "licence": "Licence Ouverte / Open Licence (Etalab 1.0)",
+    "licence_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+    "products": 17179,
+    "source": "ANSM – Base de données publique des médicaments"
+  },
+  {
+    "country": "ES",
+    "file": "es.tsv.z",
+    "generated": "2026-11-30",
+    "licence": "Reutilización con cita de la fuente (Aviso legal AEMPS)",
+    "licence_url": "https://www.aemps.gob.es/aviso-legal/",
+    "products": 20741,
+    "source": "AEMPS – Nomenclátor de prescripción / CIMA (datos a fecha 2026-11-30)"
+  },
+  {
+    "country": "IT",
+    "file": "it.tsv.z",
+    "generated": "2026-11-30",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "products": 160086,
+    "source": "AIFA – Agenzia Italiana del Farmaco, open data"
+  }
+]
