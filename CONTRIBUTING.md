@@ -1,6 +1,6 @@
 # Contributing to PocketPharma
 
-This repository is private. These rules apply to everyone with access. Scope is defined by [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md): a change that adds a feature outside it needs a specification change first.
+The source is publicly visible but proprietary (see LICENSE). Contributions are accepted only from people authorised by BarracudApps; by contributing you assign the rights on your contribution to BarracudApps. Scope is defined by [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md): a change that adds a feature outside it needs a specification change first.
 
 ## Setup
 

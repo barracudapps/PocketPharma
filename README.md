@@ -128,7 +128,7 @@ Branches stables `1.0`, `1.1`... et `main`, commits `[TAG] scope: résumé` à l
 
 ## Licence
 
-Propriétaire, tous droits réservés © 2026 BarracudApps. Dépôt privé. Voir [LICENSE](LICENSE).
+Propriétaire, tous droits réservés © 2026 BarracudApps. Code source visible publiquement par transparence, sans licence d’utilisation. Voir [LICENSE](LICENSE).
 
 ---
 
