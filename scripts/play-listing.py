@@ -24,6 +24,11 @@ from google.oauth2 import service_account
 
 PACKAGE = "com.barracudapps.pocket_pharma"
 DEFAULT_LANGUAGE = "fr-FR"
+# Public store contact details (same publisher details as store/legal)
+CONTACT = {
+    "contactEmail": "barracudapps@gmail.com",
+    "contactWebsite": "https://barracudapps.github.io/PocketPharma/",
+}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LISTING = ROOT / "store/play/listing"
 GRAPHICS = ROOT / "store/play/graphics"
@@ -83,7 +88,7 @@ def main() -> None:
 
     edit = ok(s.post(f"{API}/edits")).json()["id"]
     e = f"{API}/edits/{edit}"
-    ok(s.patch(f"{e}/details", json={"defaultLanguage": DEFAULT_LANGUAGE}))
+    ok(s.patch(f"{e}/details", json={"defaultLanguage": DEFAULT_LANGUAGE, **CONTACT}))
 
     def upload(loc, kind, path):
         with open(path, "rb") as f:
