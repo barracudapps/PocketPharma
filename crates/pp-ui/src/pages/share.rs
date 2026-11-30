@@ -365,7 +365,15 @@ pub fn TransferImport(on_cancel: Callback<()>) -> impl IntoView {
                     <div class="stack">
                         <p class="muted">{move || tr("transfer.import_desc")}</p>
                         <CodeInput on_code=on_code/>
-                        {move || (!content.get().trim().is_empty()).then(|| view! { <span class="badge badge-ok">"PPT1 ✓"</span> })}
+                        {move || {
+                            let c = content.get();
+                            let c = c.trim();
+                            (!c.is_empty()).then(|| if c.starts_with("PPT1.") {
+                                view! { <span class="badge badge-ok">"PPT1 ✓"</span> }.into_any()
+                            } else {
+                                view! { <span class="badge badge-danger" role="alert">{tr("error.format")}</span> }.into_any()
+                            })
+                        }}
                         <div class="field">
                             <label for="transfer-secret">{move || tr("transfer.secret")}</label>
                             <input id="transfer-secret" type="text" autocomplete="off" autocapitalize="characters"
@@ -373,7 +381,7 @@ pub fn TransferImport(on_cancel: Callback<()>) -> impl IntoView {
                         </div>
                         <div class="row gap wrap">
                             <button class="btn btn-primary" type="button"
-                                disabled=move || content.get().trim().is_empty() || secret.get().trim().is_empty()
+                                disabled=move || !content.get().trim().starts_with("PPT1.") || secret.get().trim().is_empty()
                                 on:click=import>{move || tr("common.import")}</button>
                             <button class="btn btn-ghost" type="button" on:click=move |_| on_cancel.run(())>{move || tr("common.cancel")}</button>
                         </div>
