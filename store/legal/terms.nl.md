@@ -44,4 +44,4 @@ Wij kunnen deze voorwaarden bijwerken. De versie en datum staan bovenaan. Indien
 Op deze voorwaarden is Belgisch recht van toepassing. Bent u consument, dan ontneemt dit u niet de dwingende consumentenbeschermende bepalingen van het land waar u woont, en kunt u een procedure starten bij de rechter van uw land van verblijf. In andere gevallen zijn de Belgische rechtbanken bevoegd.
 
 ## 12. Contact
-BarracudApps, België — [TODO] privacy@<your-domain>
+BarracudApps, België — barracudapps@gmail.com

@@ -44,4 +44,4 @@ Podemos atualizar estes termos. A versão e a data constam no início. Se contin
 Os presentes termos regem-se pela lei belga. Se for consumidor, tal não o priva das disposições imperativas de proteção do consumidor do país em que reside, podendo recorrer aos tribunais do seu país de residência. Nos restantes casos, são competentes os tribunais belgas.
 
 ## 12. Contacto
-BarracudApps, Bélgica — [TODO] privacy@<your-domain>
+BarracudApps, Bélgica — barracudapps@gmail.com

@@ -2,11 +2,11 @@
 
 Publisher: **BarracudApps** (Belgium). Android package: `com.barracudapps.pocket_pharma`. Languages: fr, nl, en, de, it, pt (pt-PT), es. Scope source of truth: `docs/PRODUCT_SPEC.md`. Documents are version 1.0, dated 30 November 2026.
 
-## TODO before publishing
-- Replace every `[TODO] privacy@<your-domain>` with a real, monitored address (all legal files, `apple/app-privacy.md`, `play/content-rating.md`). Also complete the `[TODO]` company number / registered address, the accessibility contact, and the competent Belgian accessibility authority.
+## Before publishing
 - Legal texts were prepared carefully but not reviewed by a lawyer: have them checked before production.
-- Update the accessibility statement after an accessibility audit.
+- The accessibility statement is based on the publisher's self-assessment of 30 November 2026 (no third-party audit yet); review it at each major release.
 - Check `play/permissions-justification.md` against the final `AndroidManifest.xml`.
+- Publisher contact used everywhere: barracudapps@gmail.com; legal pages are hosted at https://barracudapps.github.io/PocketPharma/legal/<file>.html.
 
 ## What is where
 | Path | Content |

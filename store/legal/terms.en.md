@@ -44,4 +44,4 @@ We may update these terms. The version and date are shown at the top. If you kee
 Belgian law governs these terms. If you are a consumer, this does not deprive you of the mandatory consumer protection provisions of the country where you live, and you may bring proceedings before the courts of your country of residence. Otherwise, the courts of Belgium have jurisdiction.
 
 ## 12. Contact
-BarracudApps, Belgium — [TODO] privacy@<your-domain>
+BarracudApps, Belgium — barracudapps@gmail.com

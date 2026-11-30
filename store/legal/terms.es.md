@@ -44,4 +44,4 @@ Podemos actualizar estas condiciones. La versión y la fecha figuran al principi
 Estas condiciones se rigen por el derecho belga. Si usted es consumidor, ello no le priva de las disposiciones imperativas de protección de los consumidores del país en el que reside, y puede acudir a los tribunales de su país de residencia. En los demás casos son competentes los tribunales de Bélgica.
 
 ## 12. Contacto
-BarracudApps, Bélgica — [TODO] privacy@<your-domain>
+BarracudApps, Bélgica — barracudapps@gmail.com

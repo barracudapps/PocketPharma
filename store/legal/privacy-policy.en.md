@@ -3,7 +3,7 @@
 *Version 1.0 — 30 November 2026*
 
 ## 1. Who we are
-PocketPharma (the "app") is published by **BarracudApps**, Belgium ([TODO] company number and registered address). Contact: [TODO] privacy@<your-domain>.
+PocketPharma (the "app") is published by **BarracudApps**, Belgium (enterprise number BE0786897157; registered address: Rue de la Station 290, 5621 Morialmé, Belgium). Contact: barracudapps@gmail.com.
 
 ## 2. Key principle: your data stays on your device
 All the data you enter in the app, including data concerning health (special category data under Article 9 GDPR), is stored **only on your device**, in an encrypted file. **The publisher never receives, sees or processes this data.** We have no server holding your data and no way to read it.
@@ -60,7 +60,7 @@ You can refuse or withdraw any permission in your device settings; the features 
 Data is kept on your device until you delete it or uninstall the app. The intake history is automatically pruned after 400 days. "Erase everything" in the app deletes all data immediately, after a double confirmation. On Android, cloud backup is disabled for the app (allowBackup=false), so nothing leaves the device through system backups.
 
 ## 10. Your rights
-Access, portability and erasure are available directly in the app: readable JSON export (Article 20 GDPR) and "Erase everything" (Article 17 GDPR); you can correct data at any time. Since we hold no data about you, requests addressed to us can only concern our own correspondence (for example, e-mails you send us). You can write to [TODO] privacy@<your-domain>.
+Access, portability and erasure are available directly in the app: readable JSON export (Article 20 GDPR) and "Erase everything" (Article 17 GDPR); you can correct data at any time. Since we hold no data about you, requests addressed to us can only concern our own correspondence (for example, e-mails you send us). You can write to barracudapps@gmail.com.
 
 Professionals using the professional profile remain responsible, as controllers, for their patients' data (including information, lawful basis and retention).
 
@@ -79,4 +79,4 @@ You may lodge a complaint with the Belgian Data Protection Authority (Autorité 
 We may update this policy, for example when a feature changes. The version and date are shown at the top. Material changes will be mentioned in the release notes.
 
 ## 15. Contact
-BarracudApps, Belgium — [TODO] privacy@<your-domain>
+BarracudApps, Belgium — barracudapps@gmail.com

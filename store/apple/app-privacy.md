@@ -37,11 +37,11 @@ Answer the questionnaire truthfully: no violence, no mature content, no gambling
 > - Data is local and encrypted (Argon2id + XChaCha20-Poly1305). A forgotten PIN cannot be recovered, by design; the app offers encrypted backups and "Erase everything".
 > - Sharing creates codes/files that the **user** sends by SMS/e-mail/QR; the app does not transmit anything itself.
 >
-> Support / contact: [TODO] privacy@<your-domain>
+> Support / contact: barracudapps@gmail.com
 
 ## Other App Store Connect items
 - Category: Medical (primary) or Health & Fitness; secondary: Productivity.
-- Support URL / Marketing URL: [TODO] (a page of the GitHub Pages site is enough).
+- Support URL / Marketing URL: https://barracudapps.github.io/PocketPharma/legal/index.html
 - Copyright: "(c) 2026 BarracudApps".
 - Export compliance: the app uses standard encryption (Argon2id, XChaCha20-Poly1305) for local data; answer the encryption questions accordingly (exempt as data-at-rest only / `ITSAppUsesNonExemptEncryption` per your legal assessment).
 - Metadata files per locale: `store/apple/metadata/<locale>/{name,subtitle,description,keywords}.txt` (locale `it-IT` should be entered as "Italian" in App Store Connect). Promotional text and "What's New" can reuse `store/play/whatsnew/`.

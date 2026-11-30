@@ -3,7 +3,7 @@
 *Versão 1.0 — 30 de novembro de 2026*
 
 ## 1. Quem somos
-A PocketPharma (a «aplicação») é publicada pela **BarracudApps**, Bélgica ([TODO] número de empresa e morada da sede). Contacto: [TODO] privacy@<your-domain>.
+A PocketPharma (a «aplicação») é publicada pela **BarracudApps**, Bélgica (número de empresa BE0786897157; sede: Rue de la Station 290, 5621 Morialmé, Bélgica). Contacto: barracudapps@gmail.com.
 
 ## 2. Princípio essencial: os seus dados ficam no seu dispositivo
 Todos os dados que introduz na aplicação, incluindo os dados relativos à saúde (categoria especial de dados, artigo 9.º do RGPD), são armazenados **exclusivamente no seu dispositivo**, num ficheiro cifrado. **O editor nunca recebe, vê ou trata estes dados.** Não temos qualquer servidor com os seus dados nem forma de os ler.
@@ -60,7 +60,7 @@ Pode recusar ou retirar qualquer permissão nas definições do dispositivo; as 
 Os dados ficam no seu dispositivo até os eliminar ou desinstalar a aplicação. O histórico de tomas é eliminado automaticamente após 400 dias. A função «Apagar tudo» da aplicação elimina imediatamente todos os dados, após dupla confirmação. No Android, a cópia de segurança na nuvem está desativada para a aplicação (allowBackup=false): nada sai do dispositivo através das cópias de segurança do sistema.
 
 ## 10. Os seus direitos
-O acesso, a portabilidade e o apagamento estão disponíveis diretamente na aplicação: exportação JSON legível (artigo 20.º do RGPD) e «Apagar tudo» (artigo 17.º do RGPD); pode retificar os dados a qualquer momento. Como não detemos dados a seu respeito, os pedidos dirigidos a nós só podem dizer respeito à nossa própria correspondência (por exemplo, os e-mails que nos enviar). Pode escrever para [TODO] privacy@<your-domain>.
+O acesso, a portabilidade e o apagamento estão disponíveis diretamente na aplicação: exportação JSON legível (artigo 20.º do RGPD) e «Apagar tudo» (artigo 17.º do RGPD); pode retificar os dados a qualquer momento. Como não detemos dados a seu respeito, os pedidos dirigidos a nós só podem dizer respeito à nossa própria correspondência (por exemplo, os e-mails que nos enviar). Pode escrever para barracudapps@gmail.com.
 
 Os profissionais que utilizam o perfil profissional continuam a ser responsáveis, enquanto responsáveis pelo tratamento, pelos dados dos seus doentes (incluindo informação, fundamento de licitude e conservação).
 
@@ -79,4 +79,4 @@ Pode apresentar reclamação à Autoridade belga de Proteção de Dados (Autorit
 Podemos atualizar esta política, por exemplo quando uma funcionalidade muda. A versão e a data constam no início. As alterações relevantes serão referidas nas notas de versão.
 
 ## 15. Contacto
-BarracudApps, Bélgica — [TODO] privacy@<your-domain>
+BarracudApps, Bélgica — barracudapps@gmail.com

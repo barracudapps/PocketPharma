@@ -44,4 +44,4 @@ Wir können diese Bedingungen aktualisieren. Version und Datum stehen oben. Wenn
 Es gilt belgisches Recht. Sind Sie Verbraucher, so werden Ihnen dadurch die zwingenden Verbraucherschutzvorschriften des Landes, in dem Sie wohnen, nicht entzogen, und Sie können Klage bei den Gerichten Ihres Wohnsitzlandes erheben. Im Übrigen sind die belgischen Gerichte zuständig.
 
 ## 12. Kontakt
-BarracudApps, Belgien — [TODO] privacy@<your-domain>
+BarracudApps, Belgien — barracudapps@gmail.com

@@ -44,4 +44,4 @@ Nous pouvons mettre à jour ces conditions. La version et la date figurent en ha
 Le droit belge régit les présentes conditions. Si vous êtes un consommateur, cela ne vous prive pas des dispositions impératives de protection des consommateurs du pays où vous résidez, et vous pouvez saisir les juridictions de votre pays de résidence. À défaut, les tribunaux belges sont compétents.
 
 ## 12. Contact
-BarracudApps, Belgique — [TODO] privacy@<your-domain>
+BarracudApps, Belgique — barracudapps@gmail.com

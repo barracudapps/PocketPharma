@@ -3,7 +3,7 @@
 *Versie 1.0 — 30 november 2026*
 
 ## 1. Wie zijn wij
-PocketPharma (de "app") wordt uitgegeven door **BarracudApps**, België ([TODO] ondernemingsnummer en maatschappelijke zetel). Contact: [TODO] privacy@<your-domain>.
+PocketPharma (de "app") wordt uitgegeven door **BarracudApps**, België (ondernemingsnummer BE0786897157; maatschappelijke zetel: Rue de la Station 290, 5621 Morialmé, België). Contact: barracudapps@gmail.com.
 
 ## 2. Basisprincipe: uw gegevens blijven op uw toestel
 Alle gegevens die u in de app invoert, inclusief gezondheidsgegevens (bijzondere categorie van persoonsgegevens, artikel 9 AVG), worden **uitsluitend op uw toestel** bewaard, in een versleuteld bestand. **De uitgever ontvangt, ziet of verwerkt deze gegevens nooit.** Wij beschikken niet over een server met uw gegevens en kunnen ze niet lezen.
@@ -60,7 +60,7 @@ U kunt elke toestemming weigeren of intrekken in de instellingen van uw toestel;
 Gegevens blijven op uw toestel tot u ze verwijdert of de app verwijdert. De inname-historiek wordt na 400 dagen automatisch opgeschoond. "Alles wissen" in de app verwijdert onmiddellijk alle gegevens, na een dubbele bevestiging. Op Android is de cloudback-up voor de app uitgeschakeld (allowBackup=false), zodat niets het toestel verlaat via systeemback-ups.
 
 ## 10. Uw rechten
-Inzage, overdraagbaarheid en wissing zijn rechtstreeks in de app beschikbaar: leesbare JSON-export (artikel 20 AVG) en "Alles wissen" (artikel 17 AVG); u kunt gegevens op elk moment verbeteren. Aangezien wij geen gegevens over u bewaren, kunnen verzoeken aan ons enkel onze eigen correspondentie betreffen (bijvoorbeeld e-mails die u ons stuurt). U kunt schrijven naar [TODO] privacy@<your-domain>.
+Inzage, overdraagbaarheid en wissing zijn rechtstreeks in de app beschikbaar: leesbare JSON-export (artikel 20 AVG) en "Alles wissen" (artikel 17 AVG); u kunt gegevens op elk moment verbeteren. Aangezien wij geen gegevens over u bewaren, kunnen verzoeken aan ons enkel onze eigen correspondentie betreffen (bijvoorbeeld e-mails die u ons stuurt). U kunt schrijven naar barracudapps@gmail.com.
 
 Zorgverleners die het professionele profiel gebruiken, blijven als verwerkingsverantwoordelijken zelf verantwoordelijk voor de gegevens van hun patiënten (inclusief informatieplicht, rechtsgrond en bewaartermijn).
 
@@ -79,4 +79,4 @@ U kunt een klacht indienen bij de Belgische Gegevensbeschermingsautoriteit (Auto
 Wij kunnen dit beleid bijwerken, bijvoorbeeld wanneer een functie verandert. De versie en datum staan bovenaan. Belangrijke wijzigingen worden vermeld in de release-opmerkingen.
 
 ## 15. Contact
-BarracudApps, België — [TODO] privacy@<your-domain>
+BarracudApps, België — barracudapps@gmail.com

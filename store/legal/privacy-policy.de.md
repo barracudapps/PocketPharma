@@ -3,7 +3,7 @@
 *Version 1.0 — 30. November 2026*
 
 ## 1. Wer wir sind
-PocketPharma (die „App“) wird herausgegeben von **BarracudApps**, Belgien ([TODO] Unternehmensnummer und Anschrift des Sitzes). Kontakt: [TODO] privacy@<your-domain>.
+PocketPharma (die „App“) wird herausgegeben von **BarracudApps**, Belgien (Unternehmensnummer BE0786897157; Sitz: Rue de la Station 290, 5621 Morialmé, Belgien). Kontakt: barracudapps@gmail.com.
 
 ## 2. Grundprinzip: Ihre Daten bleiben auf Ihrem Gerät
 Alle Daten, die Sie in die App eingeben, einschließlich Gesundheitsdaten (besondere Kategorie personenbezogener Daten, Art. 9 DSGVO), werden **ausschließlich auf Ihrem Gerät** in einer verschlüsselten Datei gespeichert. **Der Herausgeber erhält, sieht oder verarbeitet diese Daten niemals.** Wir betreiben keinen Server mit Ihren Daten und haben keine Möglichkeit, sie zu lesen.
@@ -60,7 +60,7 @@ Sie können jede Berechtigung in den Geräteeinstellungen verweigern oder widerr
 Die Daten bleiben auf Ihrem Gerät, bis Sie sie löschen oder die App deinstallieren. Der Einnahmeverlauf wird nach 400 Tagen automatisch bereinigt. „Alles löschen“ in der App entfernt nach doppelter Bestätigung sofort alle Daten. Unter Android ist die Cloud-Sicherung für die App deaktiviert (allowBackup=false), sodass nichts über System-Backups das Gerät verlässt.
 
 ## 10. Ihre Rechte
-Auskunft, Übertragbarkeit und Löschung stehen direkt in der App zur Verfügung: lesbarer JSON-Export (Art. 20 DSGVO) und „Alles löschen“ (Art. 17 DSGVO); Sie können Daten jederzeit berichtigen. Da wir keine Daten über Sie speichern, können sich Anfragen an uns nur auf unsere eigene Korrespondenz beziehen (zum Beispiel E-Mails, die Sie uns senden). Sie können an [TODO] privacy@<your-domain> schreiben.
+Auskunft, Übertragbarkeit und Löschung stehen direkt in der App zur Verfügung: lesbarer JSON-Export (Art. 20 DSGVO) und „Alles löschen“ (Art. 17 DSGVO); Sie können Daten jederzeit berichtigen. Da wir keine Daten über Sie speichern, können sich Anfragen an uns nur auf unsere eigene Korrespondenz beziehen (zum Beispiel E-Mails, die Sie uns senden). Sie können an barracudapps@gmail.com schreiben.
 
 Fachkräfte, die das Profil für Fachkräfte nutzen, bleiben als Verantwortliche selbst für die Daten ihrer Patientinnen und Patienten verantwortlich (einschließlich Information, Rechtsgrundlage und Speicherdauer).
 
@@ -79,4 +79,4 @@ Sie können Beschwerde bei der belgischen Datenschutzbehörde (Autorité de prot
 Wir können diese Erklärung aktualisieren, zum Beispiel wenn sich eine Funktion ändert. Version und Datum stehen oben. Wesentliche Änderungen werden in den Versionshinweisen erwähnt.
 
 ## 15. Kontakt
-BarracudApps, Belgien — [TODO] privacy@<your-domain>
+BarracudApps, Belgien — barracudapps@gmail.com

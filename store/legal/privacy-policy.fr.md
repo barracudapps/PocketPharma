@@ -3,7 +3,7 @@
 *Version 1.0 — 30 novembre 2026*
 
 ## 1. Qui sommes-nous
-PocketPharma (l’« application ») est éditée par **BarracudApps**, Belgique ([TODO] numéro d’entreprise et adresse du siège). Contact : [TODO] privacy@<your-domain>.
+PocketPharma (l’« application ») est éditée par **BarracudApps**, Belgique (numéro d’entreprise BCE : BE0786897157 ; siège : Rue de la Station 290, 5621 Morialmé, Belgique). Contact : barracudapps@gmail.com.
 
 ## 2. Principe essentiel : vos données restent sur votre appareil
 Toutes les données que vous saisissez dans l’application, y compris les données concernant la santé (catégorie particulière de données, article 9 du RGPD), sont stockées **uniquement sur votre appareil**, dans un fichier chiffré. **L’éditeur ne reçoit, ne voit et ne traite jamais ces données.** Nous n’avons aucun serveur contenant vos données et aucun moyen de les lire.
@@ -60,7 +60,7 @@ Vous pouvez refuser ou retirer toute autorisation dans les réglages de votre ap
 Les données sont conservées sur votre appareil jusqu’à ce que vous les supprimiez ou désinstalliez l’application. L’historique des prises est automatiquement purgé après 400 jours. La fonction « Tout effacer » de l’application supprime immédiatement toutes les données, après une double confirmation. Sur Android, la sauvegarde dans le cloud est désactivée pour l’application (allowBackup=false) : rien ne quitte l’appareil via les sauvegardes du système.
 
 ## 10. Vos droits
-L’accès, la portabilité et l’effacement sont disponibles directement dans l’application : export JSON lisible (article 20 du RGPD) et « Tout effacer » (article 17 du RGPD) ; vous pouvez corriger vos données à tout moment. Comme nous ne détenons aucune donnée vous concernant, les demandes qui nous sont adressées ne peuvent porter que sur notre propre correspondance (par exemple, les e-mails que vous nous envoyez). Vous pouvez écrire à [TODO] privacy@<your-domain>.
+L’accès, la portabilité et l’effacement sont disponibles directement dans l’application : export JSON lisible (article 20 du RGPD) et « Tout effacer » (article 17 du RGPD) ; vous pouvez corriger vos données à tout moment. Comme nous ne détenons aucune donnée vous concernant, les demandes qui nous sont adressées ne peuvent porter que sur notre propre correspondance (par exemple, les e-mails que vous nous envoyez). Vous pouvez écrire à barracudapps@gmail.com.
 
 Les professionnels qui utilisent le profil professionnel restent responsables, en tant que responsables du traitement, des données de leurs patients (y compris information, base légale et durée de conservation).
 
@@ -79,4 +79,4 @@ Vous pouvez introduire une réclamation auprès de l’Autorité de protection d
 Nous pouvons mettre à jour cette politique, par exemple lorsqu’une fonction change. La version et la date figurent en haut du document. Les modifications importantes seront mentionnées dans les notes de version.
 
 ## 15. Contact
-BarracudApps, Belgique — [TODO] privacy@<your-domain>
+BarracudApps, Belgique — barracudapps@gmail.com

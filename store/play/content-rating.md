@@ -1,6 +1,6 @@
 # Google Play — Content rating (IARC questionnaire)
 
-Email for the questionnaire: use the publisher address ([TODO] same address as in the privacy policy).
+Email for the questionnaire: use the publisher address (barracudapps@gmail.com, same address as in the privacy policy).
 Category: **Utility, Productivity, Communication or Other** (alternatively "Reference, News or Educational"; both give the same result here).
 
 | Question | Answer |
