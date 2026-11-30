@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>PocketPharma promo</title>
+<!--
+  Single template for every promotional image. generate.mjs opens this file with
+  ?kind=...&w=...&h=... and injects window.PROMO = { ... } before load.
+  Kinds: screen (store screenshot), feature (Play feature graphic),
+         banner (README hero), showcase (README strip).
+-->
+<style>
+  :root {
+    --teal-900: rgb(22, 84, 75);
+    --teal-700: rgb(32, 115, 102);
+    --teal-500: rgb(46, 153, 134);
+    --mint: #9ed9c9;
+    --mint-soft: #d9efe9;
+    --ink: #0c1c19;
+    --frame: #101b19;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    color: #fff; -webkit-font-smoothing: antialiased;
+    background: linear-gradient(160deg, var(--teal-700) 0%, var(--teal-500) 100%);
+    position: relative;
+  }
+  /* Soft background shapes */
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .b1 { background: radial-gradient(circle at 30% 30%, rgba(158,217,201,.55), rgba(158,217,201,0) 70%); }
+  .b2 { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.22), rgba(255,255,255,0) 68%); }
+  .b3 { border: solid rgba(255,255,255,.10); background: transparent; }
+  .b4 { background: rgba(10, 60, 52, .18); }
+
+  /* Generic phone frame drawn in CSS (no device trademark) */
+  .phone {
+    position: absolute; background: var(--frame);
+    box-shadow: 0 calc(var(--u) * 40px) calc(var(--u) * 90px) rgba(4, 40, 34, .45),
+                0 0 0 calc(var(--u) * 3px) rgba(255,255,255,.18);
+  }
+  .phone .screen { position: absolute; overflow: hidden; background: #f4f7f6; }
+  .phone .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone .cam { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; background: #050a09;
+    box-shadow: inset 0 0 0 2px #1d2a28; }
+
+  .headline { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+  .subline { font-weight: 500; line-height: 1.3; color: rgba(255,255,255,.9); text-wrap: balance; }
+  .accent { color: var(--mint); }
+  .center { text-align: center; }
+  .badges { display: flex; gap: calc(var(--u) * 14px); flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.35); color: #fff;
+    border-radius: 999px; font-weight: 700; white-space: nowrap; }
+  .badge::before { content: "✓ "; color: var(--mint); }
+  .icon { position: absolute; border-radius: 22%; box-shadow: 0 10px 30px rgba(0,0,0,.25), 0 0 0 3px rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  const P = window.PROMO || {};
+  const W = P.w, H = P.h;
+  document.documentElement.style.width = W + 'px';
+  document.documentElement.style.height = H + 'px';
+  const u = Math.min(W / 1080, H / 1920);
+  document.documentElement.style.setProperty('--u', u);
+  const body = document.body;
+  const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); if (html != null) e.innerHTML = html; body.appendChild(e); return e; };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const blob = (cls, x, y, d, extra) => el('div', 'blob ' + cls, Object.assign({ left: x + 'px', top: y + 'px', width: d + 'px', height: d + 'px' }, extra || {}));
+
+  // Phone of given screen width; returns element. Screen ratio = capture ratio (412 x 915).
+  // Screen = status strip (camera) + capture + home-indicator strip, so that rounded
+  // corners never clip app content.
+  const ST = 0.085, SB = 0.06, BZ = 0.035;
+  function phone(src, x, y, sw, rot) {
+    const sh = sw * 915 / 412 + sw * (ST + SB);
+    const bez = sw * BZ, r = sw * 0.11;
+    const fw = sw + 2 * bez, fh = sh + 2 * bez;
+    const f = el('div', 'phone', { left: x + 'px', top: y + 'px', width: fw + 'px', height: fh + 'px', borderRadius: (r + bez) + 'px',
+      transform: rot ? `rotate(${rot}deg)` : '', transformOrigin: '50% 60%' });
+    const s = document.createElement('div'); s.className = 'screen';
+    Object.assign(s.style, { left: bez + 'px', top: bez + 'px', width: sw + 'px', height: sh + 'px', borderRadius: r + 'px',
+      paddingTop: sw * ST + 'px', paddingBottom: sw * SB + 'px', background: 'linear-gradient(#f4f7f6 50%, #ffffff 50%)' });
+    const img = document.createElement('img'); img.src = src;
+    Object.assign(img.style, { height: sw * 915 / 412 + 'px', background: '#f4f7f6' });
+    s.appendChild(img); f.appendChild(s);
+    const cam = document.createElement('div'); cam.className = 'cam';
+    const cd = sw * 0.032; Object.assign(cam.style, { width: cd + 'px', height: cd + 'px', top: (bez + sw * ST / 2 - cd / 2) + 'px' });
+    f.appendChild(cam);
+    const bar = document.createElement('div');
+    Object.assign(bar.style, { position: 'absolute', left: '50%', transform: 'translateX(-50%)', width: sw * 0.32 + 'px', height: sw * 0.012 + 'px',
+      borderRadius: '99px', background: '#1b2624', bottom: (bez + sw * SB / 2 - sw * 0.006) + 'px' });
+    f.appendChild(bar);
+    return { el: f, w: fw, h: fh };
+  }
+  const phoneH = sw => sw * (915 / 412 + ST + SB + 2 * BZ);
+  const swForH = h => h / (915 / 412 + ST + SB + 2 * BZ);
+
+  if (P.kind === 'screen') {
+    // background shapes
+    blob('b1', -0.25 * W, H * 0.30, W * 0.9);
+    blob('b2', W * 0.55, -H * 0.08, W * 0.75);
+    blob('b3', W * 0.62, H * 0.62, W * 0.7, { borderWidth: (u * 46) + 'px' });
+    blob('b4', -W * 0.2, -W * 0.25, W * 0.6);
+    const pad = 80 * u;
+    const top = 110 * u;
+    const t = el('div', 'headline center', { position: 'absolute', left: pad + 'px', right: pad + 'px', top: top + 'px', fontSize: (P.titleSize || 86) * u + 'px' }, esc(P.title));
+    const s = el('div', 'subline center', { position: 'absolute', left: (pad * 1.3) + 'px', right: (pad * 1.3) + 'px', fontSize: 44 * u + 'px' }, esc(P.subtitle));
+    // Auto-fit: at most 2 lines each, so every screenshot of a set has the same phone size.
+    const fit = (e, size, min, lh) => {
+      let f = size;
+      while (e.getBoundingClientRect().height > 2 * f * u * lh + 2 && f > min) { f -= 2; e.style.fontSize = f * u + 'px'; }
+      return e.getBoundingClientRect().height <= 2 * f * u * lh + 2;
+    };
+    const okT = fit(t, P.titleSize || 86, 62, 1.08);
+    const th = t.getBoundingClientRect().height;
+    s.style.top = (top + th + 26 * u) + 'px';
+    const okS = fit(s, 44, 34, 1.3);
+    const phoneTop = top + 2 * 86 * 1.08 * u + 26 * u + 2 * 44 * 1.3 * u + 64 * u;
+    const avail = H - phoneTop - 90 * u;
+    const sw = Math.min(swForH(avail), W * 0.74);
+    phone(P.src, (W - (sw * 1.07)) / 2, phoneTop, sw);
+    const textBottom = s.getBoundingClientRect().bottom;
+    window.__overflow = (!okT || !okS || textBottom > phoneTop - 20 * u) ? 'text does not fit in 2 lines' : '';
+  }
+
+  if (P.kind === 'feature') {
+    const fu = H / 500;
+    blob('b1', -W * 0.1, H * 0.35, W * 0.55);
+    blob('b2', W * 0.55, -H * 0.5, W * 0.6);
+    blob('b3', W * 0.66, H * 0.2, W * 0.5, { borderWidth: (fu * 26) + 'px' });
+    const ic = el('img', 'icon', { left: 56 * fu + 'px', top: 92 * fu + 'px', width: 104 * fu + 'px', height: 104 * fu + 'px' });
+    ic.src = P.icon;
+    el('div', 'headline', { position: 'absolute', left: 182 * fu + 'px', top: 112 * fu + 'px', fontSize: 58 * fu + 'px' }, 'PocketPharma');
+    el('div', 'subline', { position: 'absolute', left: 56 * fu + 'px', top: 232 * fu + 'px', width: 520 * fu + 'px', fontSize: 33 * fu + 'px', fontWeight: 600, color: '#fff' }, esc(P.tagline));
+    const b = el('div', 'badges', { position: 'absolute', left: 56 * fu + 'px', top: 360 * fu + 'px', width: 560 * fu + 'px' });
+    b.style.setProperty('--u', 1);
+    b.innerHTML = P.badges.map(x => `<span class="badge" style="font-size:${20 * fu}px;padding:${8 * fu}px ${16 * fu}px">${esc(x)}</span>`).join('');
+    const sw = 250 * fu;
+    phone(P.src, W - 330 * fu, 64 * fu, sw, 8);
+  }
+
+  if (P.kind === 'banner') {
+    const bu = H / 640;
+    blob('b1', -W * 0.08, H * 0.3, W * 0.45);
+    blob('b2', W * 0.55, -H * 0.4, W * 0.55);
+    blob('b3', W * 0.70, H * 0.35, W * 0.4, { borderWidth: (bu * 30) + 'px' });
+    const ic = el('img', 'icon', { left: 90 * bu + 'px', top: 120 * bu + 'px', width: 120 * bu + 'px', height: 120 * bu + 'px' });
+    ic.src = P.icon;
+    el('div', 'headline', { position: 'absolute', left: 236 * bu + 'px', top: 142 * bu + 'px', fontSize: 72 * bu + 'px' }, 'PocketPharma');
+    el('div', 'subline', { position: 'absolute', left: 90 * bu + 'px', top: 290 * bu + 'px', width: 660 * bu + 'px', fontSize: 38 * bu + 'px', fontWeight: 650, color: '#fff' }, esc(P.tagline));
+    const b = el('div', 'badges', { position: 'absolute', left: 90 * bu + 'px', top: 440 * bu + 'px', width: 700 * bu + 'px' });
+    b.innerHTML = P.badges.map(x => `<span class="badge" style="font-size:${22 * bu}px;padding:${9 * bu}px ${18 * bu}px">${esc(x)}</span>`).join('');
+    const sw = 230 * bu;
+    const cx = W - 430 * bu;
+    phone(P.srcs[0], cx - 250 * bu, 120 * bu, sw * 0.92, -9);
+    phone(P.srcs[2], cx + 120 * bu, 120 * bu, sw * 0.92, 9);
+    phone(P.srcs[1], cx - 75 * bu, 60 * bu, sw, 0);
+  }
+
+  if (P.kind === 'showcase') {
+    const n = P.items.length;
+    const su = W / 2000;
+    blob('b1', -W * 0.05, H * 0.35, W * 0.4);
+    blob('b2', W * 0.6, -H * 0.5, W * 0.5);
+    const colW = W / n;
+    const sw = colW * 0.72;
+    P.items.forEach((it, i) => {
+      const x = i * colW;
+      el('div', 'headline center', { position: 'absolute', left: (x + colW * 0.06) + 'px', width: (colW * 0.88) + 'px', top: 50 * su + 'px', fontSize: 34 * su + 'px' }, esc(it.title));
+      phone(it.src, x + (colW - sw * 1.07) / 2, 170 * su, sw);
+    });
+  }
+  window.__ready = Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
+})();
+</script>
+</body>
+</html>

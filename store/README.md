@@ -19,6 +19,9 @@ Publisher: **BarracudApps** (Belgium). Android package: `com.barracudapps.pocket
 | `play/whatsnew/whatsnew-<locale>` | Release notes 1.0.0 (<=500) |
 | `play/data-safety.md`, `health-apps-declaration.md`, `content-rating.md`, `permissions-justification.md`, `graphics-checklist.md` | Answers for the Play Console forms |
 | `apple/app-privacy.md`, `apple/metadata/<locale>/` | App Store privacy label, review notes, name/subtitle/description/keywords |
+| `play/graphics/<locale>/phone-1..7.jpg`, `feature-graphic.jpg`, `play/graphics/icon-512.png` | Google Play screenshots (1080 x 1920), feature graphic (1024 x 500) and icon (512 x 512) |
+| `apple/screenshots/<locale>/iphone-6.9-1..7.jpg`, `ipad-13-1..7.jpg` | App Store screenshots: iPhone 6.9" (1320 x 2868) and iPad 13" (2064 x 2752) |
+| `promo/` | Generator of all the graphics above and of the README visuals (`captions.json` for the texts; see `promo/README.md` to regenerate) |
 
 ## URLs to enter in the stores (GitHub Pages)
 Base: `https://barracudapps.github.io/PocketPharma/legal/`
@@ -32,7 +35,7 @@ Play Console accepts a single privacy-policy URL: use the English page.
 1. Developer account verified (organisation account recommended; personal accounts created after Nov 2023 must run a closed test with at least 12 testers for 14 days before production).
 2. Create the app in Play Console: name, default language (en-US or fr-FR), App, Free; package `com.barracudapps.pocket_pharma` is fixed by the first upload. Enrol in **Play App Signing**.
 3. App content: privacy policy URL; ads = No; app access = no restrictions; target audience 18+; content rating (`play/content-rating.md`); data safety (`play/data-safety.md`); health apps (`play/health-apps-declaration.md`); government/financial/news = No; exact-alarm declaration (`play/permissions-justification.md`).
-4. Store listing, per language: title, short and full description from `play/listing/`, plus graphics (`play/graphics-checklist.md`); category Medical; contact email, website.
+4. Store listing, per language: title, short and full description from `play/listing/`, plus graphics from `play/graphics/<locale>/` (`play/graphics-checklist.md`); category Medical; contact email, website.
 5. **Internal testing**: first AAB (versionCode unique and increasing), add testers, release notes from `play/whatsnew/`. The CI does this automatically from the second release (see below); if the API refuses the very first upload, upload the first AAB manually in the console.
 6. Check pre-launch report, target API level requirement, permissions warnings.
 7. **Closed testing** (alpha): promote the same AAB, invite testers (see item 1), collect feedback for the required period.

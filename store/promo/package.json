@@ -1,0 +1,14 @@
+{
+  "name": "pocketpharma-store-promo",
+  "private": true,
+  "type": "module",
+  "description": "Generates PocketPharma store screenshots, feature graphic and README promo images",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "render": "node generate.mjs",
+    "all": "node capture.mjs && node generate.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

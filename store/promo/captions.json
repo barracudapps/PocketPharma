@@ -1,0 +1,94 @@
+{
+  "_comment": "Store captions. Headline <= 6 words, subline <= 10 words. Screens follow the capture order of capture.mjs: 1 Today, 2 Cabinet, 3 Medicine card, 4 Quick-add treatment, 5 Symptom helper, 6 Share with a professional, 7 Privacy. Wording must stay within docs/PRODUCT_SPEC.md: not a medical device, 100 % local, no account.",
+  "fr-FR": {
+    "tagline": "Votre armoire à pharmacie, rangée et privée",
+    "badges": ["100 % local", "Chiffré", "Sans compte"],
+    "screens": [
+      { "title": "Chaque prise, au bon moment", "subtitle": "Les rappels de toute la famille, cochés d’un geste." },
+      { "title": "Votre armoire, enfin rangée", "subtitle": "Péremptions et stocks bas signalés d’un coup d’œil." },
+      { "title": "Chaque médicament bien identifié", "subtitle": "Forme, dosage, péremption et emplacement sur une fiche." },
+      { "title": "Un traitement en quelques secondes", "subtitle": "« 2 fois par jour pour Emma », c’est noté." },
+      { "title": "Des repères, pas un diagnostic", "subtitle": "Signes d’alerte et ce que vous avez déjà chez vous." },
+      { "title": "Partagez avec votre soignant", "subtitle": "Un code anonymisé ou un QR, sans compte ni serveur." },
+      { "title": "100 % local, chiffré, sans compte", "subtitle": "Vos données restent sur votre appareil, protégées par PIN." }
+    ]
+  },
+  "en-US": {
+    "tagline": "Your home medicine cabinet, organized and private",
+    "badges": ["100% local", "Encrypted", "No account"],
+    "screens": [
+      { "title": "Every dose, right on time", "subtitle": "Reminders for the whole family, ticked off in one tap." },
+      { "title": "Your cabinet, finally organized", "subtitle": "Expiry dates and low stock flagged at a glance." },
+      { "title": "Every medicine, clearly identified", "subtitle": "Form, strength, expiry and location on one card." },
+      { "title": "Add a treatment in seconds", "subtitle": "“Twice a day for Emma” – done." },
+      { "title": "Guidance, not a diagnosis", "subtitle": "Warning signs, plus what you already have at home." },
+      { "title": "Share with your care provider", "subtitle": "An anonymized code or QR code – no account, no server." },
+      { "title": "100% local, encrypted, no account", "subtitle": "Your data stays on your device, protected by a PIN." }
+    ]
+  },
+  "nl-NL": {
+    "tagline": "Uw medicijnkastje thuis, overzichtelijk en privé",
+    "badges": ["100% lokaal", "Versleuteld", "Geen account"],
+    "screens": [
+      { "title": "Elke inname op tijd", "subtitle": "Herinneringen voor het hele gezin, met één tik afgevinkt." },
+      { "title": "Uw medicijnkastje, eindelijk op orde", "subtitle": "Vervaldatums en lage voorraad in één oogopslag." },
+      { "title": "Elk medicijn duidelijk in beeld", "subtitle": "Vorm, sterkte, vervaldatum en plaats op één kaart." },
+      { "title": "Een behandeling in enkele seconden", "subtitle": "„2× per dag voor Emma”, genoteerd." },
+      { "title": "Houvast, geen diagnose", "subtitle": "Alarmsignalen en wat u al in huis hebt." },
+      { "title": "Deel met uw zorgverlener", "subtitle": "Een geanonimiseerde code of QR-code, zonder account of server." },
+      { "title": "100% lokaal, versleuteld, zonder account", "subtitle": "Uw gegevens blijven op uw toestel, beveiligd met pincode." }
+    ]
+  },
+  "de-DE": {
+    "tagline": "Ihre Hausapotheke, übersichtlich und privat",
+    "badges": ["100 % lokal", "Verschlüsselt", "Ohne Konto"],
+    "screens": [
+      { "title": "Jede Einnahme zur richtigen Zeit", "subtitle": "Erinnerungen für die ganze Familie, mit einem Tipp abgehakt." },
+      { "title": "Ihre Hausapotheke, endlich geordnet", "subtitle": "Verfallsdaten und knappe Vorräte auf einen Blick." },
+      { "title": "Jedes Medikament klar erfasst", "subtitle": "Form, Stärke, Verfallsdatum und Aufbewahrungsort auf einer Karte." },
+      { "title": "Eine Behandlung in Sekunden", "subtitle": "„2× täglich für Emma“ – erledigt." },
+      { "title": "Orientierung, keine Diagnose", "subtitle": "Warnzeichen und was Sie bereits im Haus haben." },
+      { "title": "Mit Arzt oder Apotheke teilen", "subtitle": "Anonymisierter Code oder QR-Code, ohne Konto und Server." },
+      { "title": "100 % lokal, verschlüsselt, ohne Konto", "subtitle": "Ihre Daten bleiben auf Ihrem Gerät, per PIN geschützt." }
+    ]
+  },
+  "it-IT": {
+    "tagline": "Il Suo armadietto dei medicinali, ordinato e privato",
+    "badges": ["100% locale", "Cifrato", "Senza account"],
+    "screens": [
+      { "title": "Ogni dose al momento giusto", "subtitle": "Promemoria per tutta la famiglia, spuntati con un tocco." },
+      { "title": "L’armadietto, finalmente in ordine", "subtitle": "Scadenze e scorte basse segnalate a colpo d’occhio." },
+      { "title": "Ogni medicinale ben identificato", "subtitle": "Forma, dosaggio, scadenza e posizione in una scheda." },
+      { "title": "Una terapia in pochi secondi", "subtitle": "«2 volte al giorno per Emma»: fatto." },
+      { "title": "Indicazioni, non una diagnosi", "subtitle": "Segnali d’allarme e ciò che ha già in casa." },
+      { "title": "Condivida con un professionista", "subtitle": "Un codice anonimizzato o un QR, senza account né server." },
+      { "title": "100% locale, cifrato, senza account", "subtitle": "I Suoi dati restano sul dispositivo, protetti da PIN." }
+    ]
+  },
+  "pt-PT": {
+    "tagline": "A sua farmácia caseira, organizada e privada",
+    "badges": ["100% local", "Encriptado", "Sem conta"],
+    "screens": [
+      { "title": "Cada toma na hora certa", "subtitle": "Lembretes para toda a família, marcados com um toque." },
+      { "title": "O seu armário, finalmente arrumado", "subtitle": "Validades e stock baixo assinalados num relance." },
+      { "title": "Cada medicamento bem identificado", "subtitle": "Forma, dosagem, validade e local numa ficha clara." },
+      { "title": "Um tratamento em segundos", "subtitle": "«2 vezes por dia para a Emma»: feito." },
+      { "title": "Orientação, não um diagnóstico", "subtitle": "Sinais de alerta e o que já tem em casa." },
+      { "title": "Partilhe com um profissional", "subtitle": "Um código anonimizado ou QR, sem conta nem servidor." },
+      { "title": "100% local, encriptado, sem conta", "subtitle": "Os seus dados ficam no dispositivo, protegidos por PIN." }
+    ]
+  },
+  "es-ES": {
+    "tagline": "Su botiquín en casa, ordenado y privado",
+    "badges": ["100 % local", "Cifrado", "Sin cuenta"],
+    "screens": [
+      { "title": "Cada toma, a su hora", "subtitle": "Recordatorios para toda la familia, marcados con un toque." },
+      { "title": "Su botiquín, por fin ordenado", "subtitle": "Caducidades y existencias bajas, de un vistazo." },
+      { "title": "Cada medicamento bien identificado", "subtitle": "Forma, dosis, caducidad y ubicación en una ficha clara." },
+      { "title": "Un tratamiento en segundos", "subtitle": "«2 veces al día para Emma»: listo." },
+      { "title": "Orientación, no un diagnóstico", "subtitle": "Señales de alarma y lo que ya tiene en casa." },
+      { "title": "Comparta con un profesional", "subtitle": "Un código anonimizado o QR, sin cuenta ni servidor." },
+      { "title": "100 % local, cifrado, sin cuenta", "subtitle": "Sus datos se quedan en su dispositivo, protegidos con PIN." }
+    ]
+  }
+}

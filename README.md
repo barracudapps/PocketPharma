@@ -4,6 +4,8 @@
 
 **Votre armoire à pharmacie, rangée, rappelée, privée** : ce qu'il y a à la maison, qui prend quoi et quand, ce qui périme, qui appeler. Sans compte ni serveur ; tout reste chiffré sur votre appareil.
 
+<img src="docs/assets/promo/banner.png" alt="PocketPharma : votre armoire à pharmacie, rangée et privée. 100 % local, chiffré, sans compte" width="100%">
+
 [![CI](https://github.com/barracudapps/PocketPharma/actions/workflows/ci.yml/badge.svg)](https://github.com/barracudapps/PocketPharma/actions/workflows/ci.yml)
 [![Dernière version](https://img.shields.io/github/v/release/barracudapps/PocketPharma)](https://github.com/barracudapps/PocketPharma/releases/latest)
 ![Plateformes](https://img.shields.io/badge/plateformes-Android%20%7C%20iOS%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Web-2f7d6d)
@@ -18,6 +20,12 @@
 **Autres langues de la documentation :** [English (user guide)](docs/functional/user-guide.en.md) · [English summary](#english-summary) · [Guide utilisateur complet (FR)](docs/functional/guide-utilisateur.fr.md)
 
 > **PocketPharma n'est pas un dispositif médical.** Il ne pose pas de diagnostic, ne calcule pas de dose pour une personne et ne remplace ni votre médecin ni votre pharmacien. En cas d'urgence, appelez le **112**.
+
+## Aperçu
+
+<p align="center"><img src="docs/assets/promo/showcase-fr.png" alt="Aperçu de PocketPharma : prises du jour, armoire, ajout rapide d'un traitement, aide à l'automédication et partage avec un soignant" width="100%"></p>
+
+Les visuels des stores (Google Play, App Store, 7 langues) sont générés à partir de l'application réelle : voir [`store/promo/`](store/promo/README.md).
 
 ---
 

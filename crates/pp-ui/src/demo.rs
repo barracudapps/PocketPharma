@@ -27,6 +27,21 @@ fn item(
     i
 }
 
+/// Picks the demo string for `lang` (order: fr, nl, en, de, it, pt, es) so that
+/// localized screenshots do not show French medicine names in other languages.
+fn l(lang: Lang, v: [&str; 7]) -> String {
+    let i = match lang {
+        Lang::Fr => 0,
+        Lang::Nl => 1,
+        Lang::En => 2,
+        Lang::De => 3,
+        Lang::It => 4,
+        Lang::Pt => 5,
+        Lang::Es => 6,
+    };
+    v[i].to_string()
+}
+
 fn person(name: &str, birth: NaiveDate, color: &str, me: bool) -> Person {
     Person {
         id: new_id(),
@@ -57,12 +72,59 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         "#1f6fb2",
         false,
     );
+    let doli_name = l(
+        lang,
+        [
+            "Doliprane 1000 mg",
+            "Paracetamol 1000 mg",
+            "Paracetamol 1000 mg",
+            "Paracetamol 1000 mg",
+            "Tachipirina 1000 mg",
+            "Paracetamol 1000 mg",
+            "Paracetamol 1000 mg",
+        ],
+    );
+    let amox_name = l(
+        lang,
+        [
+            "Amoxicilline 250 mg/5 ml",
+            "Amoxicilline 250 mg/5 ml",
+            "Amoxicillin 250 mg/5 ml",
+            "Amoxicillin 250 mg/5 ml",
+            "Amoxicillina 250 mg/5 ml",
+            "Amoxicilina 250 mg/5 ml",
+            "Amoxicilina 250 mg/5 ml",
+        ],
+    );
+    let cet_name = l(
+        lang,
+        [
+            "Cétirizine 10 mg",
+            "Cetirizine 10 mg",
+            "Cetirizine 10 mg",
+            "Cetirizin 10 mg",
+            "Cetirizina 10 mg",
+            "Cetirizina 10 mg",
+            "Cetirizina 10 mg",
+        ],
+    );
     let (me_id, emma_id, marc_id) = (v.people[0].id.clone(), emma.id.clone(), marc.id.clone());
     v.people.extend([emma, marc]);
 
     let mut doli = item(
-        "Doliprane 1000 mg",
-        &["paracétamol"],
+        &doli_name,
+        &[&l(
+            lang,
+            [
+                "paracétamol",
+                "paracetamol",
+                "paracetamol",
+                "Paracetamol",
+                "paracetamolo",
+                "paracetamol",
+                "paracetamol",
+            ],
+        )],
         "1000 mg",
         Some(1000.0),
         DosageForm::Tablet,
@@ -72,10 +134,32 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     );
     doli.gtin = "03400935955838".into();
     doli.low_stock_threshold = Some(4.0);
-    doli.location = "Salle de bain".into();
+    doli.location = l(
+        lang,
+        [
+            "Salle de bain",
+            "Badkamer",
+            "Bathroom",
+            "Badezimmer",
+            "Bagno",
+            "Casa de banho",
+            "Baño",
+        ],
+    );
     let nuro = item(
         "Nurofen 400 mg",
-        &["ibuprofène"],
+        &[&l(
+            lang,
+            [
+                "ibuprofène",
+                "ibuprofen",
+                "ibuprofen",
+                "Ibuprofen",
+                "ibuprofene",
+                "ibuprofeno",
+                "ibuprofeno",
+            ],
+        )],
         "400 mg",
         Some(400.0),
         DosageForm::Tablet,
@@ -84,8 +168,19 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         now,
     );
     let mut amox = item(
-        "Amoxicilline 250 mg/5 ml",
-        &["amoxicilline"],
+        &amox_name,
+        &[&l(
+            lang,
+            [
+                "amoxicilline",
+                "amoxicilline",
+                "amoxicillin",
+                "Amoxicillin",
+                "amoxicillina",
+                "amoxicilina",
+                "amoxicilina",
+            ],
+        )],
         "250 mg/5 ml",
         None,
         DosageForm::Syrup,
@@ -94,10 +189,32 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         now,
     );
     amox.prescription_only = true;
-    amox.location = "Frigo".into();
+    amox.location = l(
+        lang,
+        [
+            "Frigo",
+            "Koelkast",
+            "Fridge",
+            "Kühlschrank",
+            "Frigorifero",
+            "Frigorífico",
+            "Nevera",
+        ],
+    );
     let cet = item(
-        "Cétirizine 10 mg",
-        &["cétirizine"],
+        &cet_name,
+        &[&l(
+            lang,
+            [
+                "cétirizine",
+                "cetirizine",
+                "cetirizine",
+                "Cetirizin",
+                "cetirizina",
+                "cetirizina",
+                "cetirizina",
+            ],
+        )],
         "10 mg",
         Some(10.0),
         DosageForm::Tablet,
@@ -116,8 +233,30 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         now,
     );
     let otri = item(
-        "Otrivine 0,1 %",
-        &["xylométazoline"],
+        &l(
+            lang,
+            [
+                "Otrivine 0,1 %",
+                "Otrivine 0,1 %",
+                "Otrivin 0.1%",
+                "Otriven 0,1 %",
+                "Otrivin 0,1%",
+                "Otrivin 0,1%",
+                "Otrivin 0,1 %",
+            ],
+        ),
+        &[&l(
+            lang,
+            [
+                "xylométazoline",
+                "xylometazoline",
+                "xylometazoline",
+                "Xylometazolin",
+                "xilometazolina",
+                "xilometazolina",
+                "xilometazolina",
+            ],
+        )],
         "0,1 %",
         None,
         DosageForm::Spray,
@@ -126,8 +265,30 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         now,
     );
     let ser = item(
-        "Sérum physiologique",
-        &["chlorure de sodium"],
+        &l(
+            lang,
+            [
+                "Sérum physiologique",
+                "Fysiologisch serum",
+                "Saline solution",
+                "Kochsalzlösung",
+                "Soluzione fisiologica",
+                "Soro fisiológico",
+                "Suero fisiológico",
+            ],
+        ),
+        &[&l(
+            lang,
+            [
+                "chlorure de sodium",
+                "natriumchloride",
+                "sodium chloride",
+                "Natriumchlorid",
+                "sodio cloruro",
+                "cloreto de sódio",
+                "cloruro sódico",
+            ],
+        )],
         "0,9 %",
         None,
         DosageForm::Drops,
@@ -161,7 +322,7 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     let r_amox = reg(
         &emma_id,
         &ids.1,
-        "Amoxicilline 250 mg/5 ml",
+        &amox_name,
         5.0,
         Frequency::Daily {
             times: default_times(3),
@@ -173,7 +334,7 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     let r_cet = reg(
         &me_id,
         &ids.2,
-        "Cétirizine 10 mg",
+        &cet_name,
         1.0,
         Frequency::Daily {
             times: vec![t(21, 0)],
@@ -185,7 +346,7 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     let r_doli = reg(
         &marc_id,
         &ids.0,
-        "Doliprane 1000 mg",
+        &doli_name,
         1.0,
         Frequency::AsNeeded {
             min_interval_hours: 6,
