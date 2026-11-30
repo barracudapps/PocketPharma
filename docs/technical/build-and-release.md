@@ -71,7 +71,7 @@ The script updates every file that carries the version, so they cannot drift. Us
 | Web build (PWA) + legal pages | GitHub Pages, published by `pages.yml` on every push to `main` (the `github-pages` environment only accepts the default branch) |
 | Desktop installers (Windows, macOS, Linux) + signed updater manifest (`latest.json`) | GitHub Release |
 | Android AAB | Google Play, internal testing track first, then promotion |
-| iOS IPA | TestFlight when the Apple secrets exist (workflow artifact `ios-ipa` otherwise; unsigned without secrets). Submission for review stays manual in App Store Connect |
+| iOS IPA (`ios.yml`, also runnable by hand: `gh workflow run ios.yml`) | TestFlight when the Apple secrets exist (workflow artifact `ios-ipa` otherwise; unsigned without secrets). Submission for review stays manual in App Store Connect |
 | SBOM (machine-readable, e.g. CycloneDX) | Attached to the release ([cra-and-security-process](../compliance/cra-and-security-process.md)) |
 
 A scheduled monthly job refreshes the medicine catalogue ([catalogue](catalogue.md)).
