@@ -61,7 +61,7 @@ The script updates every file that carries the version, so they cannot drift. Us
 
 | Output | Destination |
 |---|---|
-| Web build (PWA) | GitHub Pages |
+| Web build (PWA) + legal pages | GitHub Pages, published by `pages.yml` on every push to `main` (the `github-pages` environment only accepts the default branch) |
 | Desktop installers (Windows, macOS, Linux) + signed updater manifest (`latest.json`) | GitHub Release |
 | Android AAB | Google Play, internal testing track first, then promotion |
 | iOS build | App Store Connect / TestFlight (manual steps may remain) |

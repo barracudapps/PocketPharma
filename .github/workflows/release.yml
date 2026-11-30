@@ -37,35 +37,6 @@ jobs:
               return r.data.id;
             }
 
-  web:
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
-      - uses: jetli/trunk-action@v0.5.0
-        with:
-          version: v0.21.14
-      - run: trunk build --release --public-url /PocketPharma/ --config crates/pp-ui/Trunk.toml
-      # Legal pages referenced by the app and the store listings:
-      # https://barracudapps.github.io/PocketPharma/legal/<page>.<lang>.html
-      - run: cp -r store/legal crates/pp-ui/dist/legal
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: crates/pp-ui/dist
-      - id: deploy
-        uses: actions/deploy-pages@v4
-
   desktop:
     needs: create-release
     permissions:
@@ -129,6 +100,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          # the default list contains the removed "tools" package
+          packages: platform-tools
       - name: Install NDK
         run: |
           sdkmanager "ndk;28.2.13676358" "platforms;android-37" "build-tools;37.0.0" || sdkmanager "ndk;28.2.13676358"

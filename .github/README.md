@@ -17,5 +17,5 @@ Release flow: `scripts/bump-version.sh X.Y.Z`, then the printed `git commit` / `
 
 `GITHUB_TOKEN` is provided automatically. For the catalogue PR workflow enable
 "Allow GitHub Actions to create and approve pull requests" in the repo settings.
-GitHub Pages must be set to "GitHub Actions" as source for the web deployment.
+GitHub Pages uses "GitHub Actions" as source; `pages.yml` deploys the web app and `store/legal` from `main`.
 Optional: Play release notes in `store/play/whatsnew/whatsnew-<locale>`.
