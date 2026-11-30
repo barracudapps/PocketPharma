@@ -25,7 +25,8 @@
     "category": "Medical",
     "shortDescription": "Offline medicine cabinet",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
-    "android": { "minSdkVersion": 24, "versionCode": 1000000 }
+    "android": { "minSdkVersion": 24, "versionCode": 1000000 },
+    "iOS": { "developmentTeam": "7U7XMRJ53W", "minimumSystemVersion": "15.0" }
   },
   "plugins": {
     "updater": {

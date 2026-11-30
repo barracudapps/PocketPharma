@@ -173,6 +173,89 @@ jobs:
           mappingFile: src-tauri/gen/android/app/build/outputs/mapping/universalRelease/mapping.txt
         continue-on-error: false
 
+  # iOS: signed IPA uploaded to TestFlight when the Apple secrets exist,
+  # otherwise an unsigned build that only proves the app compiles.
+  # Signing, either one of:
+  #   - App Store Connect API key (Admin, cloud-managed signing):
+  #       APPLE_API_KEY (key id), APPLE_API_ISSUER, APPLE_API_KEY_P8 (file content)
+  #   - manual: IOS_CERTIFICATE (base64 .p12 "Apple Distribution"),
+  #       IOS_CERTIFICATE_PASSWORD, IOS_MOBILE_PROVISION (base64 App Store profile)
+  # TestFlight upload always needs the API key.
+  ios:
+    needs: create-release
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: jetli/trunk-action@v0.5.0
+        with:
+          version: v0.21.14
+      - run: npm ci
+      - name: Prepare signing
+        id: sign
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
+          IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}
+        run: |
+          if [ -n "$APPLE_API_KEY" ] && [ -n "$APPLE_API_ISSUER" ] && [ -n "$APPLE_API_KEY_P8" ]; then
+            dir="$HOME/.appstoreconnect/private_keys"
+            mkdir -p "$dir"
+            printf '%s\n' "$APPLE_API_KEY_P8" > "$dir/AuthKey_${APPLE_API_KEY}.p8"
+            chmod 600 "$dir/AuthKey_${APPLE_API_KEY}.p8"
+            echo "APPLE_API_KEY_PATH=$dir/AuthKey_${APPLE_API_KEY}.p8" >> "$GITHUB_ENV"
+            echo "api=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$IOS_CERTIFICATE" ] && [ -n "$IOS_MOBILE_PROVISION" ]; then
+            echo "manual=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$APPLE_API_KEY_P8" ] && [ -z "$IOS_CERTIFICATE" ]; then
+            echo "::warning::No Apple signing secrets: building an unsigned iOS app (not uploaded)."
+            echo "args=--no-sign" >> "$GITHUB_OUTPUT"
+          else
+            echo "args=--export-method app-store-connect" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build iOS app
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}
+        # the run number keeps CFBundleVersion increasing across uploads
+        run: npx tauri ios build --ci --build-number ${{ github.run_number }} ${{ steps.sign.outputs.args }}
+      - name: Locate IPA
+        id: ipa
+        run: |
+          f=$(find src-tauri/gen/apple/build -name '*.ipa' | head -1)
+          test -n "$f"
+          cp "$f" "PocketPharma-${GITHUB_REF_NAME}.ipa"
+          echo "path=PocketPharma-${GITHUB_REF_NAME}.ipa" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa
+          path: ${{ steps.ipa.outputs.path }}
+          retention-days: 30
+      - name: Upload to TestFlight
+        if: steps.sign.outputs.api == 'true' && steps.sign.outputs.args != '--no-sign'
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          xcrun altool --upload-app --type ios --file "${{ steps.ipa.outputs.path }}" \
+            --apiKey "$APPLE_API_KEY" --apiIssuer "$APPLE_API_ISSUER"
+
   sbom:
     needs: create-release
     runs-on: ubuntu-22.04
@@ -202,7 +285,7 @@ jobs:
 
   # Publish the release once every asset is attached.
   publish:
-    needs: [create-release, desktop, android, sbom]
+    needs: [create-release, desktop, android, ios, sbom]
     runs-on: ubuntu-22.04
     permissions:
       contents: write

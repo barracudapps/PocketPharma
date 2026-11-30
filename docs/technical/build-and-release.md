@@ -29,7 +29,14 @@ npm run tauri dev
 # Android
 npm run tauri android dev
 npm run tauri android build -- --aab      # signed AAB for Google Play
+
+# iOS (macOS + Xcode; the Xcode project is committed in src-tauri/gen/apple)
+npm run tauri ios dev
+npm run tauri ios build -- --no-sign      # compile check, unsigned IPA
+npm run tauri ios build -- --export-method app-store-connect   # signed, team 7U7XMRJ53W
 ```
+
+iOS specifics: permission texts and export-compliance flag live in `src-tauri/Info.ios.plist` (merged into the generated `Info.plist` at build time); the development team and minimum iOS version are in `bundle > iOS` of `tauri.conf.json`. App icons in `src-tauri/icons/ios/` must be opaque (no alpha), otherwise App Store Connect rejects the upload.
 
 `argon2` is compiled with `opt-level = 3` even in dev profiles (`Cargo.toml`) so unlocking stays fast during development.
 
@@ -64,7 +71,7 @@ The script updates every file that carries the version, so they cannot drift. Us
 | Web build (PWA) + legal pages | GitHub Pages, published by `pages.yml` on every push to `main` (the `github-pages` environment only accepts the default branch) |
 | Desktop installers (Windows, macOS, Linux) + signed updater manifest (`latest.json`) | GitHub Release |
 | Android AAB | Google Play, internal testing track first, then promotion |
-| iOS build | App Store Connect / TestFlight (manual steps may remain) |
+| iOS IPA | TestFlight when the Apple secrets exist (workflow artifact `ios-ipa` otherwise; unsigned without secrets). Submission for review stays manual in App Store Connect |
 | SBOM (machine-readable, e.g. CycloneDX) | Attached to the release ([cra-and-security-process](../compliance/cra-and-security-process.md)) |
 
 A scheduled monthly job refreshes the medicine catalogue ([catalogue](catalogue.md)).
@@ -89,8 +96,14 @@ A scheduled monthly job refreshes the medicine catalogue ([catalogue](catalogue.
 | `ANDROID_KEY_ALIAS` | Key alias |
 | `ANDROID_KEY_PASSWORD` | Key password |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Service account for Play publishing |
+| `APPLE_API_KEY` | App Store Connect API key id (role Admin for cloud-managed signing, App Manager for upload only) |
+| `APPLE_API_ISSUER` | Issuer id of that key |
+| `APPLE_API_KEY_P8` | Content of the `AuthKey_<id>.p8` file |
+| `IOS_CERTIFICATE` | Optional, manual signing: base64 `.p12` "Apple Distribution" certificate |
+| `IOS_CERTIFICATE_PASSWORD` | Password of that `.p12` |
+| `IOS_MOBILE_PROVISION` | Optional, manual signing: base64 App Store provisioning profile for `com.barracudapps.pocketpharma` |
 
-Rules: secrets exist only in the repository/organisation secret store; the updater **public** key is committed in the Tauri config; losing `TAURI_SIGNING_PRIVATE_KEY` means installed desktop apps can no longer be updated automatically, so keep an offline backup. Use Play App Signing so the Play upload key can be rotated. Restrict the release workflow to tags and protected branches.
+Rules: secrets exist only in the repository/organisation secret store; the updater **public** key is committed in the Tauri config; losing `TAURI_SIGNING_PRIVATE_KEY` means installed desktop apps can no longer be updated automatically, so keep an offline backup. Use Play App Signing so the Play upload key can be rotated. The iOS build number is the workflow run number, so every upload to TestFlight is unique. CI also runs `cargo clippy --target aarch64-apple-ios` on every push and pull request. Restrict the release workflow to tags and protected branches.
 
 ## Hotfix flow
 

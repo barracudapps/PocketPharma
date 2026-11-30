@@ -4,6 +4,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- **iOS build in CI**: the Xcode project is committed; release tags build the iOS app (signed and uploaded to TestFlight when the App Store Connect secrets exist, unsigned otherwise); every push checks the Tauri shell for `aarch64-apple-ios`. Opaque App Store icons, camera/photo/location permission texts.
+
 ## [1.0.0] - 2026-11-30
 
 Complete rewrite in Rust, replacing the former Flutter prototype. One code base (`pp-core` domain + `pp-ui` Leptos/WebAssembly) hosted by Tauri 2 on Android, iOS, Windows, macOS and Linux, and served as an installable PWA.

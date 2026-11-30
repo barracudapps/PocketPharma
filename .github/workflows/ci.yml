@@ -46,6 +46,21 @@ jobs:
       - name: Tests (pp-core)
         run: cargo test -p pp-core
 
+  # The full Xcode build runs in release.yml; here, check the shell compiles for iOS.
+  ios-check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+      - name: Stub UI dist (Tauri embeds frontendDist at compile time)
+        run: mkdir -p crates/pp-ui/dist && echo '<!doctype html><title>ci</title>' > crates/pp-ui/dist/index.html
+      - name: clippy pocketpharma (iOS)
+        run: cargo clippy -p pocketpharma --target aarch64-apple-ios -- -D warnings
+
   web-build:
     runs-on: ubuntu-22.04
     steps:

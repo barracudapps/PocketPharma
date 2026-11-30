@@ -39,6 +39,15 @@ sub("src-tauri/tauri.conf.json", r'("versionCode"\s*:\s*)\d+',
     lambda m: m.group(1) + code)
 sub("package.json", r'("version"\s*:\s*")[^"]*(")',
     lambda m: m.group(1) + version + m.group(2))
+# iOS project (Tauri also rewrites these at build time; keep the committed copy in sync)
+sub("src-tauri/gen/apple/project.yml", r'(CFBundleShortVersionString:\s*)\S+',
+    lambda m: m.group(1) + version)
+sub("src-tauri/gen/apple/project.yml", r'(CFBundleVersion:\s*")[^"]*(")',
+    lambda m: m.group(1) + version + m.group(2))
+plist = "src-tauri/gen/apple/pocketpharma_iOS/Info.plist"
+for key in ("CFBundleShortVersionString", "CFBundleVersion"):
+    sub(plist, r'(<key>' + key + r'</key>\s*<string>)[^<]*(</string>)',
+        lambda m: m.group(1) + version + m.group(2))
 PY
 
 # Keep Cargo.lock in sync for the workspace crates (offline, no dependency changes).
