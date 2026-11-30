@@ -32,19 +32,26 @@ pub fn parse_dict<R: BufRead>(
 ) -> Result<HashMap<String, String>, String> {
     let mut rd = Reader::from_reader(src);
     let (mut buf, mut cur, mut key) = (Vec::new(), String::new(), String::new());
+    let mut text = String::new();
     let mut map = HashMap::new();
     loop {
         match rd.read_event_into(&mut buf).map_err(|e| e.to_string())? {
-            Event::Start(e) => cur = String::from_utf8_lossy(e.local_name().as_ref()).into_owned(),
-            Event::Text(t) => {
-                let v = t.unescape().map_err(|e| e.to_string())?.trim().to_string();
+            Event::Start(e) => {
+                cur = String::from_utf8_lossy(e.local_name().as_ref()).into_owned();
+                text.clear();
+            }
+            Event::Text(t) => text.push_str(&t.decode().map_err(|e| e.to_string())?),
+            Event::GeneralRef(r) => text.push_str(&entity(&r.decode().map_err(|e| e.to_string())?)),
+            Event::End(_) => {
+                let v = text.trim().to_string();
                 if cur == key_tag {
                     key = v;
                 } else if cur == val_tag && !key.is_empty() {
                     map.insert(std::mem::take(&mut key), v);
                 }
+                cur.clear();
+                text.clear();
             }
-            Event::End(_) => cur.clear(),
             Event::Eof => break,
             _ => {}
         }
@@ -85,6 +92,7 @@ pub fn parse<R: BufRead>(
     let mut rows = Vec::new();
     let mut read = 0;
     let mut date = String::new();
+    let mut text = String::new();
     loop {
         match rd.read_event_into(&mut buf).map_err(|e| e.to_string())? {
             Event::Start(e) => {
@@ -95,9 +103,12 @@ pub fn parse<R: BufRead>(
                     _ => {}
                 }
                 stack.push(n);
+                text.clear();
             }
-            Event::Text(t) => {
-                let v = t.unescape().map_err(|e| e.to_string())?;
+            Event::Text(t) => text.push_str(&t.decode().map_err(|e| e.to_string())?),
+            Event::GeneralRef(r) => text.push_str(&entity(&r.decode().map_err(|e| e.to_string())?)),
+            Event::End(_) => {
+                let v = std::mem::take(&mut text);
                 let v = v.trim();
                 match (stack.last().map(String::as_str), cur.as_mut()) {
                     (Some("listprescriptiondate"), _) => date = v.to_string(),
@@ -127,23 +138,23 @@ pub fn parse<R: BufRead>(
                     },
                     _ => {}
                 }
-            }
-            Event::End(_) => match stack.pop().as_deref() {
-                Some("composicion_pa") => {
-                    if let (Some(p), Some(c)) = (pa.take(), cur.as_mut()) {
-                        c.pas.push(p);
-                    }
-                }
-                Some("prescription") => {
-                    if let Some(c) = cur.take() {
-                        read += 1;
-                        if let Some(r) = finish(c, pa_names, forms) {
-                            rows.push(r);
+                match stack.pop().as_deref() {
+                    Some("composicion_pa") => {
+                        if let (Some(p), Some(c)) = (pa.take(), cur.as_mut()) {
+                            c.pas.push(p);
                         }
                     }
+                    Some("prescription") => {
+                        if let Some(c) = cur.take() {
+                            read += 1;
+                            if let Some(r) = finish(c, pa_names, forms) {
+                                rows.push(r);
+                            }
+                        }
+                    }
+                    _ => {}
                 }
-                _ => {}
-            },
+            }
             Event::Eof => break,
             _ => {}
         }
@@ -191,6 +202,24 @@ fn finish(
     })
 }
 
+/// Resolve an XML entity reference name (`amp`, `#233`, `#xE9`...).
+fn entity(name: &str) -> String {
+    match name {
+        "amp" => "&".into(),
+        "lt" => "<".into(),
+        "gt" => ">".into(),
+        "quot" => "\"".into(),
+        "apos" => "'".into(),
+        n => n
+            .strip_prefix("#x")
+            .and_then(|h| u32::from_str_radix(h, 16).ok())
+            .or_else(|| n.strip_prefix('#').and_then(|d| d.parse().ok()))
+            .and_then(char::from_u32)
+            .map(String::from)
+            .unwrap_or_default(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -222,5 +251,12 @@ mod tests {
         assert_eq!(rows[0].strength, "400 mg");
         assert_eq!(rows[0].ingredients, vec!["ibuprofeno"]);
         assert!(rows[0].rx);
+    }
+
+    #[test]
+    fn entities_are_resolved() {
+        let xml = "<root><row><k>1</k><v>A &amp; B &#233;t&#xE9;</v></row></root>";
+        let m = parse_dict(xml.as_bytes(), "k", "v").unwrap();
+        assert_eq!(m["1"], "A & B été");
     }
 }
