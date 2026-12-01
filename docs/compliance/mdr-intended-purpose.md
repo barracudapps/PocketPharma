@@ -48,6 +48,12 @@ None of these arguments is certain. The line between "information" and "decision
 7. Knowledge base curated from public leaflets, reviewed by a health professional, yearly review ([self-medication-kb](../technical/self-medication-kb.md)).
 8. The brand and listing avoid words such as "diagnosis", "treatment recommendation", "safe", "prevents overdose".
 
+### Emergency hub, first aid and emergency cards (added 2026-12-01)
+
+- **First-aid guides** reproduce general first-aid instructions (ERC 2021 guidelines, Red Cross manuals), the same for everybody. They are not computed for a person and always start with the call to the emergency services. This is comparable to the Red Cross first-aid apps, which are not marketed as medical devices. The CPR metronome only gives the guideline rhythm (110/min). It does not measure anything and gives no feedback on the compressions.
+- **Emergency numbers** are public directory information.
+- **Emergency cards** store what the user declares (allergies, conditions, blood group, contact) and display it. The medicine sheet shows "declared allergy" when a declared allergy matches the item by name, by ingredient alias or by a drug family (penicillins, NSAIDs, sulfonamides). It also lists household members whose declared conditions appear in the leaflet's "ask for advice" list. This is the same posture as the self-medication helper (section 3): a reminder of the user's own data next to leaflet facts, with no recommendation and no blocking. The matching is not exhaustive (cross-allergies, other families), so the wording stays a reminder. It must never say that a medicine is "safe" or "allergen-free".
+
 ## 5. Gaps found during analysis
 
 - People without a birth date are treated as adults by the mg alert, and the "child" threshold differs between the alert (12) and the knowledge base (16) ([alerts-and-scheduling](../technical/alerts-and-scheduling.md)). Align or document.

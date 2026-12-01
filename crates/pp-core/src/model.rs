@@ -278,7 +278,7 @@ impl Pharmacy {
 }
 
 /// A household member (or the user themself) who takes medication.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Person {
     pub id: String,
     pub name: String,
@@ -290,6 +290,23 @@ pub struct Person {
     pub color: String,
     #[serde(default)]
     pub is_self: bool,
+    /// Emergency card: free-text allergies (substances, foods...), lower-case.
+    #[serde(default)]
+    pub allergies: Vec<String>,
+    /// Emergency card: declared conditions (knowledge-base ids, e.g. "asthma").
+    #[serde(default)]
+    pub conditions: Vec<String>,
+    /// Emergency card: blood group as written by the user ("A+", "O-"...).
+    #[serde(default)]
+    pub blood_type: String,
+    /// Emergency card: person to contact (ICE).
+    #[serde(default)]
+    pub ice_name: String,
+    #[serde(default)]
+    pub ice_phone: String,
+    /// Emergency card: anything first responders should know.
+    #[serde(default)]
+    pub medical_notes: String,
 }
 
 impl Person {
@@ -300,6 +317,14 @@ impl Person {
             years = 150;
         }
         Some(years)
+    }
+    /// Does the emergency card hold anything worth showing?
+    pub fn has_emergency_info(&self) -> bool {
+        !self.allergies.is_empty()
+            || !self.conditions.is_empty()
+            || !self.blood_type.trim().is_empty()
+            || !self.ice_phone.trim().is_empty()
+            || !self.medical_notes.trim().is_empty()
     }
     pub fn is_child(&self, today: NaiveDate) -> bool {
         self.age_years(today).is_some_and(|a| a < 12)
@@ -473,6 +498,7 @@ impl Vault {
                 weight_kg: None,
                 color: "#2f7d6d".into(),
                 is_self: true,
+                ..Default::default()
             });
         }
         Self {

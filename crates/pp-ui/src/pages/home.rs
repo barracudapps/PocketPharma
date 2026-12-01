@@ -4,7 +4,6 @@ use leptos::prelude::*;
 use pp_core::model::{Frequency, Intake, IntakeStatus};
 use pp_core::schedule::{as_needed_allowed, doses_for_day, DueDose};
 
-use crate::bridge;
 use crate::components::{AlertCard, Icon};
 use crate::state::{fmt_num, now, state, tr, tr_now, trf, Page};
 
@@ -70,7 +69,7 @@ pub fn HomePage() -> impl IntoView {
                 <button class="quick" type="button" on:click=move |_| st.go(Page::Symptoms)>
                     <Icon name="stetho" size=28/><span>{move || tr("home.symptoms")}</span>
                 </button>
-                <button class="quick quick-sos" type="button" on:click=move |_| bridge::open_url("tel:112".into())>
+                <button class="quick quick-sos" type="button" on:click=move |_| st.go(Page::Sos)>
                     <Icon name="sos" size=28/><span>{move || tr("home.emergency")}</span>
                 </button>
             </section>

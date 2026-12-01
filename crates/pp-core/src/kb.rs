@@ -97,6 +97,115 @@ impl Kb {
     }
 }
 
+/// Drug families a user may write as an allergy ("penicillin", "NSAID"...),
+/// with the folded fragments that identify a member in an ingredient name.
+const FAMILIES: &[(&[&str], &[&str])] = &[
+    (
+        &[
+            "penicilline",
+            "penicillin",
+            "penicilina",
+            "penicillina",
+            "penicilinas",
+            "penicillines",
+            "penicillins",
+            "penicillinen",
+            "penicilline allergie",
+            "betalactamine",
+            "betalactamines",
+            "beta lactam",
+            "beta lactamine",
+        ],
+        &["cillin", "cilin", "penicil"],
+    ),
+    (
+        &[
+            "ains",
+            "nsaid",
+            "nsaids",
+            "aine",
+            "aines",
+            "fans",
+            "nsar",
+            "nsaids allergy",
+            "anti inflammatoire",
+            "anti inflammatoires",
+            "anti inflammatory",
+            "antiinflammatoire",
+            "antiinflamatorio",
+            "antiinflamatorios",
+            "antinfiammatorio",
+            "antinfiammatori",
+            "ontstekingsremmer",
+            "ontstekingsremmers",
+            "entzundungshemmer",
+            "rheumamittel",
+            "anti inflamatorio",
+            "anti inflamatorios",
+            "anti inflamatorios nao esteroides",
+        ],
+        &[
+            "ibuprof",
+            "ketoprof",
+            "naprox",
+            "diclofen",
+            "acetylsalicyl",
+            "acetilsalicil",
+            "aspirin",
+            "celecox",
+            "etoricox",
+            "indomet",
+            "piroxicam",
+            "meloxicam",
+            "dexketoprof",
+            "flurbiprof",
+            "nimesul",
+            "aceclofen",
+            "mefenam",
+        ],
+    ),
+    (
+        &[
+            "sulfamide",
+            "sulfamides",
+            "sulfonamide",
+            "sulfonamides",
+            "sulfa",
+            "sulfamidas",
+        ],
+        &["sulfa", "sulfameth", "sulfadiaz", "sulfasal"],
+    ),
+];
+
+/// Does a free-text allergy ("pénicilline", "ibuprofène", "aspirin"...) concern
+/// this item? Matches the name or ingredients directly, the knowledge-base
+/// aliases of the item's ingredients, and a few well-known drug families.
+pub fn allergy_matches(allergy: &str, item: &StockItem) -> bool {
+    let a = fold(allergy);
+    if a.chars().count() < 3 {
+        return false;
+    }
+    let hay = item.search_text();
+    if hay.split(' ').any(|w| w.starts_with(&a)) || (a.len() >= 5 && hay.contains(&a)) {
+        return true;
+    }
+    let k = kb();
+    let ings = k.ingredients_of_item(item);
+    if ings.iter().any(|i| {
+        fold(&i.id.replace('_', " ")).starts_with(&a)
+            || i.aliases.iter().any(|al| {
+                let al = fold(al);
+                !al.is_empty()
+                    && (al == a || al.starts_with(&a) || a.starts_with(&al) && al.len() >= 5)
+            })
+    }) {
+        return true;
+    }
+    FAMILIES.iter().any(|(names, frags)| {
+        names.iter().any(|n| fold(n) == a) && frags.iter().any(|f| hay.contains(f))
+    })
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Situation {
     pub age_years: Option<u32>,
@@ -324,5 +433,30 @@ mod tests {
         assert!(fr.iter().any(|s| s.id == "fever"));
         let en = k.search_symptoms(Lang::Nl, "fever");
         assert!(en.iter().any(|s| s.id == "fever"));
+    }
+
+    #[test]
+    fn allergies() {
+        let now = chrono::NaiveDate::from_ymd_opt(2026, 1, 1)
+            .unwrap()
+            .and_hms_opt(8, 0, 0)
+            .unwrap();
+        let mut amox = StockItem::new("Amoxicilline Sandoz 500 mg", now);
+        amox.ingredients = vec!["amoxicilline".into()];
+        let mut nuro = StockItem::new("Nurofen 400", now);
+        nuro.ingredients = vec!["ibuprofène".into()];
+        let mut aspro = StockItem::new("Aspro 500", now);
+        aspro.ingredients = vec!["acide acétylsalicylique".into()];
+        let doli = StockItem::new("Doliprane 1000", now);
+        assert!(allergy_matches("Pénicilline", &amox));
+        assert!(allergy_matches("amoxicilline", &amox));
+        assert!(allergy_matches("AINS", &nuro));
+        assert!(allergy_matches("ibuprofen", &nuro));
+        assert!(allergy_matches("aspirine", &aspro));
+        assert!(allergy_matches("NSAID", &aspro));
+        assert!(!allergy_matches("pénicilline", &nuro));
+        assert!(!allergy_matches("AINS", &doli));
+        assert!(!allergy_matches("arachides", &doli));
+        assert!(!allergy_matches("ab", &doli));
     }
 }

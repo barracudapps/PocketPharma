@@ -33,6 +33,17 @@ pub fn SymptomsPage() -> impl IntoView {
         .map(|p| p.id.clone());
     let person = RwSignal::new(default_person);
     let people = StoredValue::new(people);
+    // Pre-select the conditions declared on the person's emergency card.
+    Effect::new(move |_| {
+        let id = person.get();
+        let declared = people.with_value(|ps| {
+            ps.iter()
+                .find(|p| Some(&p.id) == id.as_ref())
+                .map(|p| p.conditions.clone())
+                .unwrap_or_default()
+        });
+        conds.set(declared);
+    });
 
     let age = move || -> Option<u32> {
         let id = person.get()?;

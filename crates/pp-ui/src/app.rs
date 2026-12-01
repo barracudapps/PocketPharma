@@ -148,6 +148,8 @@ fn Shell() -> impl IntoView {
                     Page::Patient(id) => view! { <pages::patients::PatientPage id=id/> }.into_any(),
                     Page::Settings => view! { <pages::settings::SettingsPage/> }.into_any(),
                     Page::More => view! { <pages::more::MorePage/> }.into_any(),
+                    Page::Sos => view! { <pages::sos::SosPage/> }.into_any(),
+                    Page::FirstAid(id) => view! { <pages::sos::FirstAidPage id=id/> }.into_any(),
                 }
             }}
         </main>
@@ -163,6 +165,7 @@ fn BottomNav() -> impl IntoView {
             vec![
                 (Page::Patients, "users", "nav.patients"),
                 (Page::Map, "map", "nav.map"),
+                (Page::Sos, "sos", "sos.title"),
                 (Page::Settings, "settings", "nav.settings"),
             ]
         } else {
@@ -186,6 +189,8 @@ fn BottomNav() -> impl IntoView {
             | Page::Transfer
             | Page::Settings
             | Page::Map
+            | Page::Sos
+            | Page::FirstAid(_)
                 if !st.is_pro() =>
             {
                 Page::More

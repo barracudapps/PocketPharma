@@ -120,7 +120,7 @@ Le bouton **« Je suis le nouvel appareil »** de l'écran d'accueil sert à rec
 
 **Le PIN ne peut pas être récupéré.** Si vous l'oubliez, vos données sont perdues, par conception : personne, pas même l'éditeur, ne peut les lire. Pensez aux [sauvegardes](#sauvegarde-export-et-effacement).
 
-La navigation principale comprend : *Aujourd'hui*, *Armoire*, *Traitements*, *Symptômes* et *Plus* (foyer, soignants, carte, partage, réglages, et un bouton Urgences 112 toujours visible).
+La navigation principale comprend : *Aujourd'hui*, *Armoire*, *Traitements*, *Symptômes* et *Plus* (foyer, soignants, carte, partage, réglages, et un bouton Urgences 112 toujours visible qui ouvre l'espace Urgences et premiers secours).
 
 <img src="docs/assets/screenshots/more.png" width="220" alt="Menu Plus">
 
@@ -140,11 +140,19 @@ La navigation principale comprend : *Aujourd'hui*, *Armoire*, *Traitements*, *Sy
 
 ### Armoire à pharmacie
 
-| Liste | Filtre « Périmés » | Fiche d'un médicament |
+| Liste | Fiche d'un médicament | Bon à savoir, doublons, traitements |
 |---|---|---|
-| <img src="docs/assets/screenshots/pharmacy-list.png" width="240" alt="Armoire"> | <img src="docs/assets/screenshots/pharmacy-filter-expired.png" width="240" alt="Médicaments périmés"> | <img src="docs/assets/screenshots/item-edit-existing.png" width="240" alt="Fiche médicament"> |
+| <img src="docs/assets/screenshots/pharmacy-list.png" width="240" alt="Armoire"> | <img src="docs/assets/screenshots/item-sheet.png" width="240" alt="Fiche médicament : stock et péremption"> | <img src="docs/assets/screenshots/item-sheet-info.png" width="240" alt="Fiche médicament : informations générales"> |
 
-- Recherche par nom ou principe actif, filtres **Tout**, **Périmés**, **Bientôt périmés**, **Stock bas**.
+- Recherche par nom ou principe actif, filtres **Tout**, **Périmés**, **Bientôt périmés**, **Stock bas** (avec leur nombre) et tri par **nom**, **péremption** ou **stock restant**.
+- Toucher un médicament ouvre sa **fiche** :
+  - photo agrandissable ;
+  - stock avec boutons **−/+**, jauge de la boîte, bouton **Nouvelle boîte** et **jours de stock restants** au rythme des traitements ;
+  - **compte à rebours de péremption** ;
+  - **Bon à savoir** : code ATC, dose maximale adulte par 24 h convertie en unités, âge minimum, avertissements des notices ;
+  - **autres médicaments de l'armoire avec le même principe actif** ;
+  - traitements liés et dernières prises ;
+  - alerte si une personne du foyer a déclaré une **allergie** à ce médicament, ou un problème de santé cité par la notice.
 - Chaque fiche porte : nom, principes actifs, dosage, forme, quantité restante, péremption, emplacement (salle de bains, frigo…), et dans **Détails** : lot, code-barres, taille du conditionnement, mg par unité, seuil de stock bas, maximum d'unités par 24 h, numéro de série, indicateur « sur ordonnance », notes.
 - **Photos recto et verso** de la boîte, chiffrées avec la fiche ; l'application y cherche aussi un code-barres. Pour les boîtes espagnoles, la **photo officielle** de l'AEMPS (CIMA) peut être récupérée, sur demande et après accord. Sans photo, une **illustration de la forme** (comprimé, sirop, spray…) s'affiche, sans accès réseau.
 - Un rappel en bas de liste : rapportez les médicaments périmés ou inutilisés en pharmacie.
@@ -192,6 +200,27 @@ Ajoutez les personnes qui prennent des médicaments (« Moi », « Emma », « M
 - Pour les symptômes d'urgence (douleur dans la poitrine, difficulté à respirer, signes d'AVC, réaction allergique grave), seul **« Appeler le 112 »** s'affiche.
 
 C'est de l'information générale : aucun diagnostic, aucun calcul de dose. Demandez toujours conseil à votre pharmacien ou à votre médecin.
+
+### Urgences et premiers secours
+
+| Urgences | Premiers secours | Réanimation avec métronome | Fiches d'urgence |
+|---|---|---|---|
+| <img src="docs/assets/screenshots/sos.png" width="200" alt="Appeler le 112 et position GPS"> | <img src="docs/assets/screenshots/sos-first-aid.png" width="200" alt="Guides de premiers secours"> | <img src="docs/assets/screenshots/first-aid-cpr.png" width="200" alt="Réanimation cardio-pulmonaire"> | <img src="docs/assets/screenshots/sos-cards.png" width="200" alt="Fiches d'urgence du foyer"> |
+
+- Un grand bouton **Appeler le 112**, puis **votre position GPS**, à lire aux secours si vous ne connaissez pas l'adresse.
+- Les **numéros du pays où vous êtes** : ambulance, pompiers, police, centre antipoison, médecin de garde, écoute et prévention du suicide, écoute enfants, etc.
+  - Ils couvrent les 27 pays de l'UE, l'Islande, le Liechtenstein, la Norvège, la Suisse et le Royaume-Uni, et ont été vérifiés auprès de sources officielles.
+  - Le pays est **déduit de la position sans connexion**. Sinon, l'app prend le pays des réglages, et il reste modifiable à la main. Le 112 reste toujours en tête.
+- **16 guides de premiers secours hors ligne** (recommandations 2021 du Conseil européen de réanimation, ERC) :
+  - réanimation, avec un **métronome à 110 par minute** (bip, vibration, écran maintenu allumé) ;
+  - position latérale de sécurité, étouffement (adulte et bébé), hémorragie, anaphylaxie, crise cardiaque, AVC, convulsions ;
+  - intoxication, avec un appel direct au centre antipoison ;
+  - brûlure, hypoglycémie, fracture, coup de chaleur, hypothermie, saignement de nez.
+- **Fiches d'urgence** par personne : allergies, problèmes de santé, groupe sanguin, traitements en cours, contact d'urgence à appeler d'un geste.
+
+| Alerte allergie sur une fiche médicament |
+|---|
+| <img src="docs/assets/screenshots/item-sheet-allergy.png" width="240" alt="Allergie déclarée"> |
 
 ### Carte santé
 

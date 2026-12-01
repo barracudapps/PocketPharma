@@ -1,6 +1,5 @@
 use leptos::prelude::*;
 
-use crate::bridge;
 use crate::components::{Icon, PageHeader};
 use crate::state::{state, tr, Page};
 
@@ -29,7 +28,7 @@ pub fn MorePage() -> impl IntoView {
             </ul>
             <div class="emergency">
                 <button class="btn btn-danger btn-block" type="button"
-                    on:click=move |_| bridge::open_url("tel:112".into())>
+                    on:click=move |_| st.go(Page::Sos)>
                     <Icon name="sos"/>
                     <span>{move || tr("home.emergency")}</span>
                 </button>

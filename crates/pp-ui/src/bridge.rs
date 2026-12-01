@@ -65,6 +65,9 @@ extern "C" {
     pub fn scrollTop();
     pub fn announce(msg: &str);
     pub fn registerServiceWorker();
+    pub fn beep(accent: bool);
+    #[wasm_bindgen(js_name = keepAwake)]
+    fn keep_awake_js(on: bool) -> js_sys::Promise;
 }
 
 fn js_string(v: JsValue) -> Option<String> {
@@ -191,4 +194,12 @@ pub fn restart_app() {
 /// Official pack photo from AEMPS CIMA (Spanish national code), as a JPEG data URL.
 pub async fn cima_photo(cn: &str) -> Option<String> {
     cimaPhoto(cn).await.ok().and_then(js_string)
+}
+
+/// Keep the screen on (CPR metronome); best effort.
+pub fn keepAwake(on: bool) {
+    let p = keep_awake_js(on);
+    wasm_bindgen_futures::spawn_local(async move {
+        let _ = wasm_bindgen_futures::JsFuture::from(p).await;
+    });
 }

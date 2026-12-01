@@ -50,6 +50,7 @@ fn person(name: &str, birth: NaiveDate, color: &str, me: bool) -> Person {
         weight_kg: None,
         color: color.into(),
         is_self: me,
+        ..Default::default()
     }
 }
 
@@ -108,6 +109,28 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
             "Cetirizina 10 mg",
         ],
     );
+    // Emergency cards (phone numbers in the French range reserved for fiction).
+    v.people[0].conditions = vec!["asthma".into()];
+    v.people[0].blood_type = "O+".into();
+    v.people[0].ice_name = "Marc".into();
+    v.people[0].ice_phone = "+33 1 99 00 12 34".into();
+    let mut emma = emma;
+    emma.ice_name = "Sophie".into();
+    emma.ice_phone = "+33 1 99 00 56 78".into();
+    let mut marc = marc;
+    marc.allergies = vec![l(
+        lang,
+        [
+            "pénicilline",
+            "penicilline",
+            "penicillin",
+            "Penicillin",
+            "penicillina",
+            "penicilina",
+            "penicilina",
+        ],
+    )];
+    marc.blood_type = "A+".into();
     let (me_id, emma_id, marc_id) = (v.people[0].id.clone(), emma.id.clone(), marc.id.clone());
     v.people.extend([emma, marc]);
 

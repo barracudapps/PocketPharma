@@ -8,6 +8,17 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - **iOS build in CI**: the Xcode project is committed; release tags build the iOS app (signed and uploaded to TestFlight when the App Store Connect secrets exist, unsigned otherwise); every push checks the Tauri shell for `aarch64-apple-ios`. Opaque App Store icons, camera/photo/location permission texts.
 - **Medicine sheet**: tapping a cabinet item now opens a read-only sheet instead of the editor. It shows a zoomable box photo; the stock with −/+ buttons, a pack gauge, a "new pack" refill and the days left at the current treatment rate; an expiry countdown with disposal advice; general ingredient information (ATC code, adult maximum per 24 h converted into units, minimum age, conditions to ask about, leaflet warnings, household members too young for it); other cabinet items with the same active ingredient; the linked treatments; the recent intakes; and the box details.
+- **Emergency hub** (*Emergency 112* on the home screen and under *More*, a tab in the professional profile):
+  - a large 112 button;
+  - the position in decimal degrees and degrees-minutes, to read to the dispatcher, with a copy button;
+  - the nationally valid numbers of the country (ambulance, fire, police, poison centre, doctor on call, health line, crisis line, child helpline, deaf text line, sea and mountain rescue). They are verified against official sources for the EU27 plus IS, LI, NO, CH and GB, in `crates/pp-core/data/emergency.json`;
+  - the country is guessed offline from the GPS position (nearest reference town, no network). It falls back to the country in the settings and can always be changed by hand;
+  - "what to say on the phone".
+- **First-aid guides**, offline, based on the ERC 2021 guidelines: 16 guides with how to recognise the situation, numbered steps, a "do not" box and the right call button (112, or the poison centre for poisoning). The CPR guide has a 110/min metronome with beep, vibration, a 30-count and the screen kept on.
+- **Emergency cards** per household member:
+  - allergies, conditions, blood group, emergency contact and notes, shown on the emergency hub with the running treatments and a button to call the contact;
+  - the medicine sheet warns about a declared allergy. Matching covers the name, the knowledge-base aliases and drug families: penicillins, NSAIDs, sulfonamides;
+  - it also flags household members whose declared conditions call for a check.
 - **Cabinet list**: a count on each filter chip, sorting by name, expiry or stock left, a "no match" message distinct from the empty cabinet, and no more items hidden behind the add button.
 
 ### Changed

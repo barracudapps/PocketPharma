@@ -4,8 +4,9 @@ use chrono::NaiveDate;
 use leptos::prelude::*;
 use pp_core::model::{new_id, Person};
 
-use crate::components::{parse_f64, Confirm, Empty, Icon, Modal, PageHeader, TextField};
+use crate::components::{parse_f64, Confirm, Empty, Icon, Modal, PageHeader, TextArea, TextField};
 use crate::state::{fmt_num, now, state, tr, tr_now, trf};
+use pp_core::kb::kb;
 
 /// Accessible preset colours (white text on each is >= 4.5:1) with their name keys.
 const COLORS: [(&str, &str); 6] = [
@@ -51,6 +52,12 @@ pub fn PeoplePage() -> impl IntoView {
     let birth = RwSignal::new(String::new());
     let weight = RwSignal::new(String::new());
     let color = RwSignal::new(COLORS[0].0.to_string());
+    let allergies = RwSignal::new(String::new());
+    let conditions = RwSignal::new(Vec::<String>::new());
+    let blood = RwSignal::new(String::new());
+    let ice_name = RwSignal::new(String::new());
+    let ice_phone = RwSignal::new(String::new());
+    let notes = RwSignal::new(String::new());
     let error = RwSignal::new(None::<String>);
     let del_open = RwSignal::new(false);
     let del_id = RwSignal::new(String::new());
@@ -78,6 +85,12 @@ pub fn PeoplePage() -> impl IntoView {
                 } else {
                     p.color
                 });
+                allergies.set(p.allergies.join(", "));
+                conditions.set(p.conditions);
+                blood.set(p.blood_type);
+                ice_name.set(p.ice_name);
+                ice_phone.set(p.ice_phone);
+                notes.set(p.medical_notes);
             }
             None => {
                 // Pick the first preset colour not used yet.
@@ -95,6 +108,12 @@ pub fn PeoplePage() -> impl IntoView {
                 birth.set(String::new());
                 weight.set(String::new());
                 color.set(free.0.into());
+                allergies.set(String::new());
+                conditions.set(vec![]);
+                blood.set(String::new());
+                ice_name.set(String::new());
+                ice_phone.set(String::new());
+                notes.set(String::new());
             }
         }
         open.set(true);
@@ -121,6 +140,28 @@ pub fn PeoplePage() -> impl IntoView {
         let b = NaiveDate::parse_from_str(&birth.get_untracked(), "%Y-%m-%d").ok();
         let col = color.get_untracked();
         let id = editing.get_untracked();
+        let card = (
+            allergies
+                .get_untracked()
+                .split([',', ';'])
+                .map(|a| a.trim().to_string())
+                .filter(|a| !a.is_empty())
+                .collect::<Vec<_>>(),
+            conditions.get_untracked(),
+            blood.get_untracked(),
+            ice_name.get_untracked().trim().to_string(),
+            ice_phone.get_untracked().trim().to_string(),
+            notes.get_untracked().trim().to_string(),
+        );
+        let apply = move |p: &mut Person| {
+            let (a, c, b, n, ph, no) = card.clone();
+            p.allergies = a;
+            p.conditions = c;
+            p.blood_type = b;
+            p.ice_name = n;
+            p.ice_phone = ph;
+            p.medical_notes = no;
+        };
         st.mutate(move |v| {
             if let Some(p) = id
                 .as_deref()
@@ -130,15 +171,19 @@ pub fn PeoplePage() -> impl IntoView {
                 p.birth_date = b;
                 p.weight_kg = w;
                 p.color = col;
+                apply(p);
             } else {
-                v.people.push(Person {
+                let mut p = Person {
                     id: new_id(),
                     name: n,
                     birth_date: b,
                     weight_kg: w,
                     color: col,
                     is_self: false,
-                });
+                    ..Default::default()
+                };
+                apply(&mut p);
+                v.people.push(p);
             }
         });
         open.set(false);
@@ -234,6 +279,41 @@ pub fn PeoplePage() -> impl IntoView {
                             }).collect_view()}
                         </div>
                     </div>
+                    <details class="card" open=move || !allergies.get().is_empty() || !blood.get().is_empty()>
+                        <summary>{move || tr("people.emergency_card")}</summary>
+                        <div class="stack">
+                            <p class="small muted">{move || tr("people.emergency_card_hint")}</p>
+                            <TextField label=Signal::derive(|| tr("field.allergies")) value=allergies autocomplete="off"
+                                hint=Signal::derive(|| tr("field.allergies_hint"))/>
+                            <div class="field">
+                                <span id="people-cond-label">{move || tr("field.conditions")}</span>
+                                <div class="seg" role="group" aria-labelledby="people-cond-label">
+                                    {kb().user_conditions().filter(|c| *c != "fever_blood_stool").map(|c| {
+                                        let c = c.to_string();
+                                        let (c1, c2, c3) = (c.clone(), c.clone(), c.clone());
+                                        view! {
+                                            <button type="button" class="chip" class:on=move || conditions.get().contains(&c1)
+                                                aria-pressed=move || conditions.get().contains(&c2).to_string()
+                                                on:click=move |_| conditions.update(|v| {
+                                                    if let Some(i) = v.iter().position(|x| *x == c3) { v.remove(i); } else { v.push(c3.clone()); }
+                                                })>{move || tr(&format!("cond.{c}"))}</button>
+                                        }
+                                    }).collect_view()}
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="people-blood">{move || tr("field.blood_type")}</label>
+                                <select id="people-blood" on:change=move |ev| blood.set(event_target_value(&ev))>
+                                    {["", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].into_iter().map(|b| view! {
+                                        <option value=b selected=move || blood.get() == b>{if b.is_empty() { "—" } else { b }}</option>
+                                    }).collect_view()}
+                                </select>
+                            </div>
+                            <TextField label=Signal::derive(|| tr("field.ice_name")) value=ice_name autocomplete="off"/>
+                            <TextField label=Signal::derive(|| tr("field.ice_phone")) value=ice_phone kind="tel" inputmode="tel" autocomplete="off"/>
+                            <TextArea label=Signal::derive(|| tr("field.medical_notes")) value=notes/>
+                        </div>
+                    </details>
                     {move || error.get().map(|e| view! { <p class="emergency" role="alert">{e}</p> })}
                     <div class="row end gap">
                         <button class="btn" type="button" on:click=move |_| open.set(false)>{move || tr("common.cancel")}</button>

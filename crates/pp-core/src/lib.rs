@@ -4,6 +4,8 @@
 pub mod alerts;
 pub mod catalogue;
 pub mod crypto;
+pub mod emergency;
+pub mod firstaid;
 pub mod gs1;
 pub mod i18n;
 pub mod kb;

@@ -47,6 +47,10 @@ pub enum Page {
     Patient(String),
     Settings,
     More,
+    /// Emergency hub (112, local numbers, first aid, emergency cards).
+    Sos,
+    /// First-aid guide by id (see `pp_core::firstaid`).
+    FirstAid(String),
 }
 
 #[derive(Clone, Copy)]

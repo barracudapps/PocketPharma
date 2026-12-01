@@ -35,13 +35,23 @@ emergencies point to **112**.
 ### Personal profile
 - **Cabinet**: items with name, active ingredient(s), strength, form, quantity,
   expiry, batch, barcode, location, notes, low-stock threshold, max units/24 h,
-  Rx flag, front/back photos.
+  Rx flag, front/back photos. Tapping an item opens a read-only **medicine sheet**:
+  stock (±, pack gauge, refill, days left), expiry countdown, general ingredient
+  information from the knowledge base, same-ingredient items, linked treatments,
+  recent intakes, declared-allergy and declared-condition reminders.
 - **Fast entry**: scan barcode / QR / GS1 DataMatrix (EU FMD boxes → GTIN, expiry,
   batch, serial filled automatically); lookup in the bundled **official catalogue**
   (France BDPM, Spain AEMPS, Italy AIFA open data) and in products learned from
   previous scans; photo of front/back of the box (stored, and scanned for a
   barcode); manual entry with catalogue search.
-- **Household members** ("Me", "Child A"...): birth date, weight (informative).
+- **Household members** ("Me", "Child A"...): birth date, weight (informative),
+  and an optional **emergency card**: allergies, declared conditions, blood group,
+  emergency contact, notes.
+- **Emergency hub**: 112 first. Then the position, to read to the dispatcher. Then the
+  nationally valid numbers of the country (data in `crates/pp-core/data/emergency.json`,
+  EU27 + IS, LI, NO, CH, GB). The country is guessed offline from the position, falls back
+  to the settings country and can be changed by hand. The hub also has 16 offline first-aid
+  guides (ERC 2021), with a CPR metronome at 110/min, and the household emergency cards.
 - **Treatments / prescriptions** — quick add: medicine (from cabinet or free
   text) + person + dose + frequency (N times a day with default times, specific
   times, weekdays, every N hours, *as needed* with min interval and max/24 h) +

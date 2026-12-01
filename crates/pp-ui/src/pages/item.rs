@@ -119,6 +119,7 @@ pub fn ItemPage(id: String) -> impl IntoView {
                                 </span>
                             </div>
                         </section>
+                        <AllergyBanner item=it.clone()/>
                         <StockCard item=it.clone() unit=unit.clone() adjust=adjust/>
                         <ExpiryCard item=it.clone() today=today/>
                         <DuplicatesCard item=it.clone()/>
@@ -156,6 +157,37 @@ pub fn ItemPage(id: String) -> impl IntoView {
                 }/>
         </div>
     }
+}
+
+/// Household members whose emergency card declares an allergy to this item.
+#[component]
+fn AllergyBanner(item: StockItem) -> impl IntoView {
+    let st = state();
+    let hits: Vec<String> = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .map(|v| {
+                v.people
+                    .iter()
+                    .filter_map(|p| {
+                        let a: Vec<&str> = p
+                            .allergies
+                            .iter()
+                            .filter(|a| pp_core::kb::allergy_matches(a, &item))
+                            .map(|a| a.as_str())
+                            .collect();
+                        (!a.is_empty()).then(|| format!("{} ({})", p.name, a.join(", ")))
+                    })
+                    .collect()
+            })
+            .unwrap_or_default()
+    });
+    (!hits.is_empty()).then(|| {
+        view! {
+            <section class="danger-box" role="alert">
+                <strong><Icon name="alert"/>" "{trf("sheet.allergy", &[("names", &hits.join(" · "))])}</strong>
+            </section>
+        }
+    })
 }
 
 #[component]
@@ -326,12 +358,12 @@ fn IngredientCard(item: StockItem, unit: String) -> impl IntoView {
         .into_iter()
         .cloned()
         .collect();
-    let people: Vec<(String, Option<u32>)> = st.vault.with_untracked(|v| {
+    let people: Vec<(String, Option<u32>, Vec<String>)> = st.vault.with_untracked(|v| {
         v.as_ref()
             .map(|v| {
                 v.people
                     .iter()
-                    .map(|p| (p.name.clone(), p.age_years(today)))
+                    .map(|p| (p.name.clone(), p.age_years(today), p.conditions.clone()))
                     .collect()
             })
             .unwrap_or_default()
@@ -354,10 +386,19 @@ fn IngredientCard(item: StockItem, unit: String) -> impl IntoView {
                         .zip(item.strength_mg.filter(|s| *s > 0.0 && single))
                         .map(|(max, s)| (max / s).floor());
                     let too_young: Vec<String> = people.iter()
-                        .filter(|(_, age)| age.is_some_and(|a| a < ing.min_age.max(if ing.avoid_if.iter().any(|c| c == "child") { 16 } else { 0 })))
-                        .map(|(n, age)| format!("{n} ({})", trf("sheet.age", &[("n", &age.unwrap_or(0).to_string())])))
+                        .filter(|(_, age, _)| age.is_some_and(|a| a < ing.min_age.max(if ing.avoid_if.iter().any(|c| c == "child") { 16 } else { 0 })))
+                        .map(|(n, age, _)| format!("{n} ({})", trf("sheet.age", &[("n", &age.unwrap_or(0).to_string())])))
                         .collect();
                     let avoid: Vec<String> = ing.avoid_if.iter().filter(|c| *c != "child").cloned().collect();
+                    // Household members whose emergency card lists one of these conditions.
+                    let to_check: Vec<(String, Vec<String>)> = people.iter()
+                        .filter_map(|(n, _, conds)| {
+                            let hit: Vec<String> = avoid.iter()
+                                .filter(|a| conds.iter().any(|c| c == *a || (c == "asthma" && *a == "asthma_nsaid")))
+                                .cloned().collect();
+                            (!hit.is_empty()).then(|| (n.clone(), hit))
+                        })
+                        .collect();
                     let unit2 = unit.clone();
                     view! {
                         <div class="ing-block stack-sm">
@@ -375,6 +416,14 @@ fn IngredientCard(item: StockItem, unit: String) -> impl IntoView {
                             </ul>
                             {(!too_young.is_empty()).then(|| view! {
                                 <p class="small danger-text"><Icon name="alert"/>" "{trf("sheet.not_for", &[("names", &too_young.join(", "))])}</p>
+                            })}
+                            {(!to_check.is_empty()).then(|| view! {
+                                <div class="warn-box stack-sm">
+                                    {to_check.into_iter().map(|(n, hit)| view! {
+                                        <span class="small"><strong>{trf("sheet.check_for", &[("names", &n)])}</strong>{" — "}
+                                            {move || hit.iter().map(|c| tr(&format!("cond.{c}"))).collect::<Vec<_>>().join(", ")}</span>
+                                    }).collect_view()}
+                                </div>
                             })}
                             {(!avoid.is_empty()).then(|| view! {
                                 <div class="stack-sm">

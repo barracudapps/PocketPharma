@@ -10,5 +10,6 @@ pub mod people;
 pub mod pharmacy;
 pub mod settings;
 pub mod share;
+pub mod sos;
 pub mod symptoms;
 pub mod treatments;

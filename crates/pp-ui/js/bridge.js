@@ -390,3 +390,26 @@ export async function cimaPhoto(cn) {
   const full = pick.url.replace("/fotos/thumbnails/", "/fotos/full/");
   return (await imageToJpeg(full, 800)) || (await imageToJpeg(pick.url, 800));
 }
+
+// ---- CPR metronome: short beep + vibration; keep the screen awake.
+let audioCtx = null;
+export function beep(accent) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+    o.frequency.value = accent ? 1320 : 880;
+    g.gain.setValueAtTime(0.3, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + 0.09);
+  } catch (_) {}
+  try { if (navigator.vibrate) navigator.vibrate(accent ? 90 : 35); } catch (_) {}
+}
+let wakeLock = null;
+export async function keepAwake(on) {
+  try {
+    if (on && "wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); }
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (_) { wakeLock = null; }
+}
