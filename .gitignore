@@ -9,3 +9,6 @@ key.properties
 /scratch/
 src-tauri/gen/schemas/
 tools/catalogue-builder/cache/
+
+# Claude Code agent worktrees
+.claude/worktrees/
