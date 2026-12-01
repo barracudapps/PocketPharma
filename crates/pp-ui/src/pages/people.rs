@@ -7,7 +7,7 @@ use pp_core::model::{new_id, Person};
 use crate::components::{
     parse_f64, Confirm, Empty, Icon, Modal, PageHeader, TextArea, TextField, Toggle,
 };
-use crate::state::{fmt_num, now, state, tr, tr_now, trf};
+use crate::state::{fmt_num, now, state, tr, tr_now, trf, Page};
 use pp_core::kb::kb;
 
 /// Accessible preset colours (white text on each is >= 4.5:1) with their name keys.
@@ -159,6 +159,7 @@ pub fn PeoplePage() -> impl IntoView {
             notes.get_untracked().trim().to_string(),
         );
         let txt_only = text_only.get_untracked();
+        let today = now().date();
         let apply = move |p: &mut Person| {
             p.text_only = txt_only;
             let (a, c, b, n, ph, no) = card.clone();
@@ -176,7 +177,12 @@ pub fn PeoplePage() -> impl IntoView {
             {
                 p.name = n;
                 p.birth_date = b;
-                p.weight_kg = w;
+                // A new weight is added to the dated history (never overwrites it).
+                if let Some(kg) = w {
+                    if p.latest_weight().map(|m| m.value) != Some(kg) {
+                        p.record_weight(today, kg);
+                    }
+                }
                 p.color = col;
                 apply(p);
             } else {
@@ -184,11 +190,13 @@ pub fn PeoplePage() -> impl IntoView {
                     id: new_id(),
                     name: n,
                     birth_date: b,
-                    weight_kg: w,
                     color: col,
                     is_self: false,
                     ..Default::default()
                 };
+                if let Some(kg) = w {
+                    p.record_weight(today, kg);
+                }
                 apply(&mut p);
                 v.people.push(p);
             }
@@ -219,6 +227,7 @@ pub fn PeoplePage() -> impl IntoView {
                             let is_self = p.is_self;
                             let weight_kg = p.weight_kg;
                             let p_edit = p.clone();
+                            let (pid_rec, name_rec) = (p.id.clone(), p.name.clone());
                             let (pid, pname) = (p.id.clone(), p.name.clone());
                             view! {
                                 <li class="list-item">
@@ -236,6 +245,10 @@ pub fn PeoplePage() -> impl IntoView {
                                             {is_self.then(|| view! { <span class="badge badge-info">{move || tr("people.me")}</span> })}
                                         </div>
                                         <div class="row gap">
+                                            <button class="icon-btn" type="button" aria-label=move || format!("{}: {}", tr("rec.title"), name_rec)
+                                                on:click=move |_| st.go(Page::Person(pid_rec.clone()))>
+                                                <Icon name="heart"/>
+                                            </button>
                                             <button class="icon-btn" type="button" aria-label=move || format!("{} {}", tr("common.edit"), p_edit.name)
                                                 on:click={ let p = p.clone(); move |_| start_edit(Some(p.clone())) }>
                                                 <Icon name="file"/>

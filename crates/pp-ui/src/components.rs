@@ -184,25 +184,7 @@ pub fn severity_key(s: Severity) -> &'static str {
 
 /// Localised text of an alert.
 pub fn alert_text(a: &Alert) -> String {
-    let st = state();
-    let lang = st.lang.get();
-    let mut args: Vec<(String, String)> = a.args.clone();
-    for (k, v) in args.iter_mut() {
-        if k == "ingredient" {
-            let key = format!("ing.{v}");
-            let s = pp_core::t(lang, &key);
-            if s != key {
-                *v = s.to_string();
-            }
-        }
-        if k == "date" {
-            if let Ok(d) = chrono::NaiveDate::parse_from_str(v, "%Y-%m-%d") {
-                *v = crate::state::fmt_date(d);
-            }
-        }
-    }
-    let refs: Vec<(&str, &str)> = args.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
-    pp_core::tf(lang, &a.key, &refs)
+    pp_core::alerts::alert_message(a, state().lang.get(), crate::state::fmt_date)
 }
 
 #[component]

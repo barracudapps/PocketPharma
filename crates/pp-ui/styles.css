@@ -358,3 +358,9 @@ body:has(.onboarding) { padding-bottom: 0; }
 .sam-credit p { margin: 0; }
 .check { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; }
 .check input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--primary); }
+
+/* Medical record, dose card, history */
+.spark { color: var(--primary); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; background: var(--surface); }
+.spark svg { display: block; }
+.big-dose { font-size: 1.25rem; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.hist-row { align-items: stretch; text-align: left; }

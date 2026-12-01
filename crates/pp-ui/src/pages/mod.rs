@@ -1,4 +1,6 @@
+pub mod clinical;
 pub mod contacts;
+pub mod history;
 pub mod home;
 pub mod item;
 pub mod map;
@@ -8,6 +10,7 @@ pub mod onboarding;
 pub mod patients;
 pub mod people;
 pub mod pharmacy;
+pub mod record;
 pub mod settings;
 pub mod share;
 pub mod sos;

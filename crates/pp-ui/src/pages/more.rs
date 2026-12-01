@@ -8,6 +8,14 @@ pub fn MorePage() -> impl IntoView {
     let st = state();
     let entries: Vec<(&'static str, &'static str, Page)> = vec![
         ("users", "nav.people", Page::People),
+        (
+            "clock",
+            "nav.history",
+            Page::History {
+                person: None,
+                item: None,
+            },
+        ),
         ("phone", "nav.contacts", Page::Contacts),
         ("map", "nav.map", Page::Map),
         ("share", "nav.share", Page::Share),

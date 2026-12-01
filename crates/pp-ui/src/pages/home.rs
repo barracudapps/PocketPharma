@@ -4,7 +4,7 @@ use leptos::prelude::*;
 use pp_core::model::{Frequency, Intake, IntakeStatus};
 use pp_core::schedule::{as_needed_allowed, doses_for_day, DueDose};
 
-use crate::components::{AlertCard, Icon};
+use crate::components::{AlertCard, Confirm, Icon};
 use crate::state::{fmt_num, now, state, tr, tr_now, trf, Page};
 
 #[component]
@@ -122,6 +122,26 @@ fn person_chip(person_id: &str) -> impl IntoView {
     })
 }
 
+/// Warnings about an intake that is about to be recorded (too soon after the previous
+/// dose, above the computed single or daily maximum), as one text. Empty when fine.
+fn intake_warning(person_id: &str, item_id: &Option<String>, amount: f64) -> String {
+    let st = state();
+    let lang = st.lang.get_untracked();
+    st.vault.with_untracked(|v| {
+        let Some(v) = v.as_ref() else {
+            return String::new();
+        };
+        let Some(item) = item_id.as_deref().and_then(|i| v.pharmacy.item(i)) else {
+            return String::new();
+        };
+        pp_core::dosing::intake_issues(v, person_id, item, amount, now(), pp_core::dosing::table())
+            .iter()
+            .map(|i| i.message(lang))
+            .collect::<Vec<_>>()
+            .join(" ")
+    })
+}
+
 fn unit_for(item_id: &Option<String>) -> String {
     let st = state();
     let key = st.vault.with_untracked(|v| {
@@ -136,6 +156,8 @@ fn unit_for(item_id: &Option<String>) -> String {
 fn DoseRow(dose: DueDose) -> impl IntoView {
     let st = state();
     let d = StoredValue::new(dose.clone());
+    let warn_open = RwSignal::new(false);
+    let warn_text = RwSignal::new(String::new());
     let answer = move |status: IntakeStatus| {
         let d = d.get_value();
         st.mutate(move |v| {
@@ -161,6 +183,17 @@ fn DoseRow(dose: DueDose) -> impl IntoView {
             st.mutate(move |v| v.undo_intake(&id));
         }
     };
+    // Taking a dose: check it against the computed limits first.
+    let take = move |_| {
+        let dd = d.get_value();
+        let w = intake_warning(&dd.person_id, &dd.item_id, dd.dose);
+        if w.is_empty() {
+            answer(IntakeStatus::Taken);
+        } else {
+            warn_text.set(w);
+            warn_open.set(true);
+        }
+    };
     let missed = dose.is_missed(now());
     let status = dose.answered.as_ref().map(|a| a.1);
     view! {
@@ -175,7 +208,7 @@ fn DoseRow(dose: DueDose) -> impl IntoView {
             {match status {
                 None => view! {
                     <span class="row gap">
-                        <button class="btn btn-small btn-primary" type="button" on:click=move |_| answer(IntakeStatus::Taken)>
+                        <button class="btn btn-small btn-primary" type="button" on:click=take>
                             <Icon name="check" size=18/>" "{tr("home.taken")}
                         </button>
                         <button class="btn btn-small btn-ghost" type="button" on:click=move |_| answer(IntakeStatus::Skipped)>{tr("home.skip")}</button>
@@ -190,6 +223,11 @@ fn DoseRow(dose: DueDose) -> impl IntoView {
                     </span>
                 }.into_any(),
             }}
+            <Confirm open=warn_open
+                message=Signal::derive(move || format!("{} {}", warn_text.get(), tr("ic.ask")))
+                confirm_label=Signal::derive(|| tr("ic.record_anyway"))
+                danger=true
+                on_confirm=move || answer(IntakeStatus::Taken)/>
         </li>
     }
 }
@@ -206,7 +244,9 @@ fn AsNeededRow(regimen: pp_core::model::Regimen) -> impl IntoView {
                 .unwrap_or(Ok(()))
         })
     });
-    let take = move |_| {
+    let warn_open = RwSignal::new(false);
+    let warn_text = RwSignal::new(String::new());
+    let record = move || {
         let r = r.get_value();
         st.mutate(move |v| {
             v.record_intake(Intake {
@@ -221,6 +261,16 @@ fn AsNeededRow(regimen: pp_core::model::Regimen) -> impl IntoView {
             })
         });
         st.toast(tr_now("home.taken"));
+    };
+    let take = move |_| {
+        let rr = r.get_value();
+        let w = intake_warning(&rr.person_id, &rr.item_id, rr.dose);
+        if w.is_empty() {
+            record();
+        } else {
+            warn_text.set(w);
+            warn_open.set(true);
+        }
     };
     view! {
         <li class="list-item dose">
@@ -237,6 +287,11 @@ fn AsNeededRow(regimen: pp_core::model::Regimen) -> impl IntoView {
             <button class="btn btn-small btn-primary" type="button" disabled=move || allowed.get().is_err() on:click=take>
                 {move || tr("home.take_now")}
             </button>
+            <Confirm open=warn_open
+                message=Signal::derive(move || format!("{} {}", warn_text.get(), tr("ic.ask")))
+                confirm_label=Signal::derive(|| tr("ic.record_anyway"))
+                danger=true
+                on_confirm=move || record()/>
         </li>
     }
 }

@@ -6,6 +6,7 @@ use pp_core::model::{new_id, Frequency, Intake, IntakeStatus, Regimen, StockItem
 use pp_core::schedule::default_times;
 
 use crate::components::{parse_f64, Confirm, Empty, Icon, PageHeader, TextArea, TextField, Toggle};
+use crate::pages::clinical::{Checks, TreatmentChecks};
 use crate::pages::people::Avatar;
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, Page};
 
@@ -493,8 +494,72 @@ pub fn TreatmentEditPage(id: Option<String>, item: Option<String>) -> impl IntoV
         })
     };
 
-    let edit_id = id.clone();
-    let save = move || {
+    let edit_id = StoredValue::new(id.clone());
+    // Frequency from the form (tracked for the live checks, untracked when saving).
+    let build_freq = move |track: bool| -> Result<Frequency, &'static str> {
+        fn rd<T: Clone + Send + Sync + 'static>(s: RwSignal<T>, track: bool) -> T {
+            if track {
+                s.get()
+            } else {
+                s.get_untracked()
+            }
+        }
+        match rd(kind, track) {
+            Kind::Daily | Kind::Weekly => {
+                let ts = parse_times(&rd(times, track));
+                if ts.is_empty() {
+                    return Err("treat.err_times");
+                }
+                if rd(kind, track) == Kind::Daily {
+                    Ok(Frequency::Daily { times: ts })
+                } else {
+                    let mut wd = rd(weekdays, track);
+                    if wd.is_empty() {
+                        return Err("treat.err_days");
+                    }
+                    wd.sort_unstable();
+                    Ok(Frequency::Weekly {
+                        weekdays: wd,
+                        times: ts,
+                    })
+                }
+            }
+            Kind::Hours => Ok(Frequency::EveryHours {
+                hours: rd(hours, track),
+                start_time: NaiveTime::parse_from_str(&rd(start_time, track), TIME_FMT)
+                    .unwrap_or_else(|_| pp_core::schedule::t(8, 0)),
+            }),
+            Kind::Needed => Ok(Frequency::AsNeeded {
+                min_interval_hours: rd(min_int, track).trim().parse().unwrap_or(0),
+                max_per_day: rd(max_day, track).trim().parse().unwrap_or(0),
+            }),
+        }
+    };
+    // Interactions and dose check against the computed range (warn, never block).
+    let checks = Memo::new(move |_| {
+        let pid = person.get();
+        let is_free = free.get();
+        let iid = item_id.get();
+        let fname = free_name.get();
+        let d = parse_f64(&dose.get());
+        let f = build_freq(true).ok();
+        let it = if is_free {
+            None
+        } else {
+            items.with_value(|l| l.iter().find(|i| i.id == iid).cloned())
+        };
+        Checks::compute(
+            &pid,
+            it.as_ref(),
+            if is_free { &fname } else { "" },
+            d,
+            f.as_ref(),
+            edit_id.get_value().as_deref(),
+            now().date(),
+        )
+    });
+    let confirm_open = RwSignal::new(false);
+    let do_save = move || {
         let fail = |key: &str| error.set(Some(tr_now(key)));
         let pid = person.get_untracked();
         if pid.is_empty() {
@@ -515,35 +580,9 @@ pub fn TreatmentEditPage(id: Option<String>, item: Option<String>) -> impl IntoV
         let Some(d) = parse_f64(&dose.get_untracked()).filter(|d| *d > 0.0) else {
             return fail("treat.err_dose");
         };
-        let frequency = match kind.get_untracked() {
-            Kind::Daily | Kind::Weekly => {
-                let ts = parse_times(&times.get_untracked());
-                if ts.is_empty() {
-                    return fail("treat.err_times");
-                }
-                if kind.get_untracked() == Kind::Daily {
-                    Frequency::Daily { times: ts }
-                } else {
-                    let mut wd = weekdays.get_untracked();
-                    if wd.is_empty() {
-                        return fail("treat.err_days");
-                    }
-                    wd.sort_unstable();
-                    Frequency::Weekly {
-                        weekdays: wd,
-                        times: ts,
-                    }
-                }
-            }
-            Kind::Hours => Frequency::EveryHours {
-                hours: hours.get_untracked(),
-                start_time: NaiveTime::parse_from_str(&start_time.get_untracked(), TIME_FMT)
-                    .unwrap_or_else(|_| pp_core::schedule::t(8, 0)),
-            },
-            Kind::Needed => Frequency::AsNeeded {
-                min_interval_hours: min_int.get_untracked().trim().parse().unwrap_or(0),
-                max_per_day: max_day.get_untracked().trim().parse().unwrap_or(0),
-            },
+        let frequency = match build_freq(false) {
+            Ok(f) => f,
+            Err(key) => return fail(key),
         };
         let Some(start_d) = parse_date(&start.get_untracked()) else {
             return fail("treat.err_dates");
@@ -552,7 +591,7 @@ pub fn TreatmentEditPage(id: Option<String>, item: Option<String>) -> impl IntoV
         if end_d.is_some_and(|e| e < start_d) {
             return fail("treat.err_dates");
         }
-        let existing_id = edit_id.clone();
+        let existing_id = edit_id.get_value();
         st.mutate(move |v| {
             let mut reg = Regimen {
                 id: existing_id.clone().unwrap_or_else(new_id),
@@ -581,6 +620,14 @@ pub fn TreatmentEditPage(id: Option<String>, item: Option<String>) -> impl IntoV
         });
         st.toast(tr_now("common.saved"));
         st.replace(Page::Treatments);
+    };
+    // A "do not use / do not combine" finding needs an explicit confirmation.
+    let save = move || {
+        if checks.get_untracked().contraindicated() {
+            confirm_open.set(true);
+        } else {
+            do_save();
+        }
     };
 
     let kind_chip = move |k: Kind, key: &'static str| {
@@ -714,6 +761,8 @@ pub fn TreatmentEditPage(id: Option<String>, item: Option<String>) -> impl IntoV
                     }.into_any(),
                 }}
 
+                <TreatmentChecks checks=checks/>
+
                 // period
                 <div class="field">
                     <label for="tr-start">{move || tr("field.start")}</label>
@@ -772,6 +821,10 @@ pub fn TreatmentEditPage(id: Option<String>, item: Option<String>) -> impl IntoV
                 {move || error.get().map(|e| view! { <p class="emergency" role="alert">{e}</p> })}
                 <button class="btn btn-primary btn-block" type="submit">{move || tr("common.save")}</button>
             </form>
+            <Confirm open=confirm_open danger=true
+                message=Signal::derive(|| tr("tc.confirm_msg"))
+                confirm_label=Signal::derive(|| tr("tc.confirm_yes"))
+                on_confirm=move || do_save()/>
         </div>
     }
 }

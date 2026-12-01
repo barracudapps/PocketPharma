@@ -38,6 +38,13 @@ pub enum Page {
         item: Option<String>,
     },
     People,
+    /// Medical record of one household member (weights, health profile...).
+    Person(String),
+    /// Intake history, optionally filtered by person and cabinet item.
+    History {
+        person: Option<String>,
+        item: Option<String>,
+    },
     Symptoms,
     Map,
     Contacts,
@@ -293,7 +300,10 @@ impl AppState {
         self.history.set_value(vec![]);
         self.page.set(if pro { Page::Patients } else { Page::Home });
         self.phase.set(Phase::Unlocked);
-        self.mutate(|v| v.prune_history(now(), 400));
+        self.mutate(|v| {
+            v.migrate();
+            v.prune_history(now(), 400)
+        });
         self.load_catalogue();
     }
 
@@ -393,12 +403,11 @@ impl AppState {
             if let Some(first) = urgent.first() {
                 let nine = n.date().and_hms_opt(9, 0, 0).unwrap();
                 let at = if n < nine { nine } else { nine + chrono::Duration::days(1) };
-                let args: Vec<(&str, &str)> = first.args.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
                 list.push(serde_json::json!({
                     "id": 1,
                     "at_ms": epoch_ms(at),
                     "title": t(lang, "alert.notif_title"),
-                    "body": tf(lang, &first.key, &args),
+                    "body": pp_core::alerts::alert_message(first, lang, |d| d.format("%d/%m/%Y").to_string()),
                 }));
             }
             Some(serde_json::Value::Array(list).to_string())
