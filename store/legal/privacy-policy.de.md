@@ -46,6 +46,13 @@ Es wird nichts gesendet, solange Sie keine Teilen-Aktion starten, und Sie wähle
 
 Wer einen Code oder eine Datei von Ihnen erhält, ist dafür selbst verantwortlich. Wählen Sie einen sicheren Kanal (SMS und E-Mail sind nicht Ende-zu-Ende-verschlüsselt).
 
+## 6a. Gesundheits-Apps und FHIR-Dateien (optional)
+Nur wenn Sie es im Profil einer Person aktivieren (Bildschirm „Gesundheits-Apps“), mit einer eigenen Einwilligung für jede Richtung, tauscht PocketPharma Daten mit den Gesundheits-Apps auf Ihrem Gerät aus. Der Austausch bleibt auf dem Gerät: Nichts wird an einen Server gesendet, und der Herausgeber erhält nichts.
+- **Lesen** aus Health Connect (Android) oder Health (iOS): Gewicht und Größe (bis zu einem Jahr Verlauf) und, falls Ihr Gerät sie anbietet, Allergien, Erkrankungen, Arzneimittel und Impfungen aus Ihren Gesundheitsakten. Sie sehen eine Vorschau und wählen, was übernommen wird.
+- **Schreiben** in Health Connect oder Health: nur das Gewicht, das Sie senden möchten.
+- **FHIR-Datei** (Standardformat für Patientenakten): Sie können das Profil einer Person in eine Datei exportieren, die andere Apps lesen können, oder eine solche Datei importieren. Die exportierte Datei ist nicht verschlüsselt: Bewahren Sie sie sorgfältig auf.
+- Diese Gesundheitsdaten werden auf Grundlage Ihrer ausdrücklichen Einwilligung verarbeitet (DSGVO Art. 9 Abs. 2 lit. a). Sie können sie jederzeit in PocketPharma und in den Einstellungen von Health Connect bzw. Health widerrufen; bereits importierte Daten bleiben in Ihrem Tresor, bis Sie sie löschen. Über Health Connect erhaltene Daten werden nur für die hier beschriebenen Funktionen verwendet und nie verkauft oder für Werbung genutzt.
+
 ## 7. Übertragung auf ein anderes Gerät
 Die verschlüsselte Übertragungsdatei (PPT1) ist durch einen Einmalcode geschützt. Wenn das neue Gerät die Übertragung mit einem 6-stelligen Code bestätigt, den Sie am alten Gerät eingeben, wird **das alte Gerät vollständig gelöscht**. Ihre Daten existieren daher nur auf einem Gerät.
 

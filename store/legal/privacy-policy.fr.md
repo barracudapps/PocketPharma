@@ -46,6 +46,13 @@ Rien n’est envoyé tant que vous ne lancez pas une action de partage, et vous 
 
 Toute personne qui reçoit un code ou un fichier de votre part en devient responsable. Choisissez un canal sûr (le SMS et l’e-mail ne sont pas chiffrés de bout en bout).
 
+## 6 bis. Applications de santé et fichiers FHIR (facultatif)
+Uniquement si vous l’activez dans la fiche d’une personne (écran « Applications santé »), avec un accord distinct pour chaque sens, PocketPharma échange des données avec les applications de santé de votre appareil. Cet échange reste sur l’appareil : rien n’est envoyé à un serveur, et l’éditeur ne reçoit rien.
+- **Lecture** depuis Health Connect (Android) ou Santé (iOS) : poids et taille (jusqu’à un an d’historique), et, si votre appareil les propose, allergies, maladies, médicaments et vaccinations de vos dossiers médicaux. Vous voyez un aperçu et choisissez ce qui est ajouté.
+- **Écriture** vers Health Connect ou Santé : uniquement le poids que vous décidez d’envoyer.
+- **Fichier FHIR** (format standard des dossiers patients) : vous pouvez exporter la fiche d’une personne dans un fichier lisible par d’autres applications, ou importer un tel fichier. Le fichier exporté n’est pas chiffré : conservez-le avec soin.
+- Ces données de santé sont traitées sur la base de votre consentement explicite (RGPD, art. 9.2.a). Vous pouvez le retirer à tout moment dans PocketPharma et dans les réglages de Health Connect ou de Santé ; les données déjà importées restent dans votre coffre jusqu’à ce que vous les supprimiez. Les données obtenues via Health Connect ne servent qu’aux fonctions décrites ici, ne sont jamais vendues ni utilisées pour de la publicité.
+
 ## 7. Transfert vers un autre appareil
 Le fichier de transfert chiffré (PPT1) est protégé par un code à usage unique. Lorsque le nouvel appareil confirme le transfert par un code à 6 chiffres saisi sur l’ancien appareil, **l’ancien appareil est entièrement effacé**. Vos données n’existent donc que sur un seul appareil.
 

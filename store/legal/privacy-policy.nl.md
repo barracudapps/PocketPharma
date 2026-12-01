@@ -46,6 +46,13 @@ Er wordt niets verzonden tenzij u zelf een deelactie start, en u kiest het kanaa
 
 Wie een code of bestand van u ontvangt, wordt daar zelf verantwoordelijk voor. Kies een veilig kanaal (sms en e-mail zijn niet end-to-end versleuteld).
 
+## 6a. Gezondheidsapps en FHIR-bestanden (optioneel)
+Alleen als u het inschakelt in de fiche van een persoon (scherm “Gezondheidsapps”), met een aparte toestemming voor elke richting, wisselt PocketPharma gegevens uit met de gezondheidsapps op uw toestel. Die uitwisseling blijft op het toestel: er wordt niets naar een server gestuurd en de uitgever ontvangt niets.
+- **Lezen** uit Health Connect (Android) of Gezondheid (iOS): gewicht en lengte (tot een jaar geschiedenis) en, als uw toestel ze aanbiedt, allergieën, aandoeningen, geneesmiddelen en vaccinaties uit uw medische dossiers. U ziet een voorbeeld en kiest wat wordt toegevoegd.
+- **Schrijven** naar Health Connect of Gezondheid: alleen het gewicht dat u wilt doorsturen.
+- **FHIR-bestand** (standaardformaat voor patiëntendossiers): u kunt de fiche van een persoon exporteren naar een bestand dat andere apps kunnen lezen, of zo’n bestand importeren. Het geëxporteerde bestand is niet versleuteld: bewaar het zorgvuldig.
+- Deze gezondheidsgegevens worden verwerkt op basis van uw uitdrukkelijke toestemming (AVG, art. 9.2.a). U kunt die altijd intrekken in PocketPharma en in de instellingen van Health Connect of Gezondheid; reeds geïmporteerde gegevens blijven in uw kluis tot u ze verwijdert. Gegevens uit Health Connect worden alleen gebruikt voor de hier beschreven functies en nooit verkocht of voor reclame gebruikt.
+
 ## 7. Overdracht naar een ander toestel
 Het versleutelde overdrachtsbestand (PPT1) is beveiligd met een eenmalige code. Wanneer het nieuwe toestel de overdracht bevestigt met een 6-cijferige code die u op het oude toestel invoert, wordt **het oude toestel volledig gewist**. Uw gegevens bestaan dus op één toestel tegelijk.
 

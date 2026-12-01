@@ -46,6 +46,13 @@ Nada é enviado sem que inicie uma ação de partilha, e o canal (SMS, e-mail, c
 
 Quem receber um código ou ficheiro seu passa a ser responsável por ele. Escolha um canal seguro (o SMS e o e-mail não têm cifragem de ponta a ponta).
 
+## 6-A. Apps de saúde e ficheiros FHIR (facultativo)
+Apenas se o ativar na ficha de uma pessoa (ecrã «Aplicações de saúde»), com um consentimento distinto para cada sentido, a PocketPharma troca dados com as apps de saúde do seu dispositivo. A troca fica no dispositivo: nada é enviado para um servidor e o editor não recebe nada.
+- **Leitura** a partir do Health Connect (Android) ou Saúde (iOS): peso e altura (até um ano de histórico) e, se o dispositivo os disponibilizar, alergias, doenças, medicamentos e vacinas dos seus registos médicos. Vê uma pré-visualização e escolhe o que é adicionado.
+- **Escrita** no Health Connect ou Saúde: apenas o peso que decidir enviar.
+- **Ficheiro FHIR** (formato padrão dos registos de doentes): pode exportar a ficha de uma pessoa para um ficheiro legível por outras apps, ou importar um ficheiro desses. O ficheiro exportado não está cifrado: guarde-o com cuidado.
+- Estes dados de saúde são tratados com base no seu consentimento explícito (RGPD, art. 9.º, n.º 2, al. a)). Pode retirá-lo a qualquer momento na PocketPharma e nas definições do Health Connect ou Saúde; os dados já importados ficam no seu cofre até os eliminar. Os dados obtidos através do Health Connect são usados apenas para as funções aqui descritas e nunca são vendidos nem usados para publicidade.
+
 ## 7. Transferência para outro dispositivo
 O ficheiro de transferência cifrado (PPT1) é protegido por um código de utilização única. Quando o novo dispositivo confirma a transferência com um código de 6 dígitos introduzido no dispositivo antigo, **o dispositivo antigo é totalmente apagado**. Os seus dados existem, assim, num único dispositivo.
 

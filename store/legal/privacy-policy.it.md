@@ -46,6 +46,13 @@ Non viene inviato nulla finché non avvia un’azione di condivisione, e il cana
 
 Chiunque riceva un codice o un file da Lei ne diventa responsabile. Scelga un canale sicuro (SMS ed e-mail non sono cifrati end-to-end).
 
+## 6 bis. App per la salute e file FHIR (facoltativo)
+Solo se lo attiva nella scheda di una persona (schermata «App per la salute»), con un consenso distinto per ogni direzione, PocketPharma scambia dati con le app per la salute del Suo dispositivo. Lo scambio resta sul dispositivo: nulla viene inviato a un server e l’editore non riceve nulla.
+- **Lettura** da Health Connect (Android) o Salute (iOS): peso e altezza (fino a un anno di storico) e, se il dispositivo li offre, allergie, patologie, medicinali e vaccinazioni dalle Sue cartelle cliniche. Vede un’anteprima e sceglie cosa aggiungere.
+- **Scrittura** in Health Connect o Salute: solo il peso che decide di inviare.
+- **File FHIR** (formato standard delle cartelle cliniche): può esportare la scheda di una persona in un file leggibile da altre app, o importare un file del genere. Il file esportato non è cifrato: lo conservi con cura.
+- Questi dati sanitari sono trattati sulla base del Suo consenso esplicito (GDPR, art. 9.2.a). Può revocarlo in qualsiasi momento in PocketPharma e nelle impostazioni di Health Connect o Salute; i dati già importati restano nella Sua cassaforte finché non li elimina. I dati ottenuti tramite Health Connect sono usati solo per le funzioni qui descritte e non sono mai venduti né usati per pubblicità.
+
 ## 7. Trasferimento su un altro dispositivo
 Il file di trasferimento cifrato (PPT1) è protetto da un codice monouso. Quando il nuovo dispositivo conferma il trasferimento con un codice di 6 cifre inserito sul vecchio dispositivo, **il vecchio dispositivo viene completamente cancellato**. I Suoi dati esistono quindi su un solo dispositivo.
 

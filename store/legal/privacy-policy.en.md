@@ -46,6 +46,13 @@ Nothing is sent unless you start a sharing action, and you choose the channel (S
 
 Anyone who receives a code or file from you becomes responsible for it. Choose a secure channel (SMS and e-mail are not end-to-end encrypted).
 
+## 6a. Health apps and FHIR files (optional)
+Only if you turn it on in a person’s record (the “Health apps” screen), with a separate consent for each direction, PocketPharma exchanges data with the health apps on your device. The exchange stays on the device: nothing is sent to a server and the publisher receives nothing.
+- **Reading** from Health Connect (Android) or Health (iOS): weight and height (up to one year of history) and, if your device offers them, allergies, conditions, medicines and immunisations from your medical records. You see a preview and choose what is added.
+- **Writing** to Health Connect or Health: only the weight you decide to send.
+- **FHIR file** (the standard format for patient records): you can export a person’s record to a file other apps can read, or import such a file. The exported file is not encrypted: keep it safe.
+- This health data is processed on the basis of your explicit consent (GDPR art. 9(2)(a)). You can withdraw it at any time in PocketPharma and in the Health Connect or Health settings; data already imported stays in your vault until you delete it. Data obtained through Health Connect is used only for the features described here and is never sold or used for advertising.
+
 ## 7. Device transfer
 The encrypted transfer file (PPT1) is protected by a one-time code. When the new device confirms the transfer with a 6-digit code entered on the old device, **the old device is completely wiped**. Your data therefore exists on one device only.
 
