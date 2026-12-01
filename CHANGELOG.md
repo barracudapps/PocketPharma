@@ -4,6 +4,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.1.0-beta.1] - 2026-12-01
+
+**Pre-release for testing.** Weight-based dose calculation and interaction alerts make this version medical-device software (EU MDR, likely class IIa). It is **not CE-marked**: every calculated dose and warning must be checked by a pharmacist or doctor. It is not distributed through the app stores, and the desktop auto-updater does not offer it. The in-app disclaimers say so.
+
 ### Added
 
 - **Health apps** (optional, off by default, everything stays on the device): import weight and height (and, where the phone supports it, allergies, health problems, medicines and vaccines) from Health Connect (Android) or Apple Health, save the weight there, and export or import a standard HL7 FHIR (International Patient Summary) file to exchange a medical summary with other health apps. Each direction has its own switch, nothing is merged before you tick it, and nothing is ever sent to a server. Reachable from Settings and from each household member.
@@ -99,6 +103,7 @@ Complete rewrite in Rust, replacing the former Flutter prototype. One code base 
 - The Flutter prototype. Data from the prototype is not migrated.
 
 [Unreleased]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...HEAD
+[1.1.0-beta.1]: https://github.com/barracudapps/PocketPharma/compare/v1.0.3...v1.1.0-beta.1
 [1.0.3]: https://github.com/barracudapps/PocketPharma/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/barracudapps/PocketPharma/compare/v1.0.0...v1.0.1

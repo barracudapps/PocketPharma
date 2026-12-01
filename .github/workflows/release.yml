@@ -32,7 +32,7 @@ jobs:
             } catch (e) {
               const r = await github.rest.repos.createRelease({
                 ...context.repo, tag_name: tag, name: `PocketPharma ${tag}`,
-                draft: true, prerelease: false, generate_release_notes: true,
+                draft: true, prerelease: tag.includes('-'), generate_release_notes: true,
               });
               return r.data.id;
             }
@@ -226,6 +226,10 @@ jobs:
         with:
           script: |
             // getReleaseByTag does not return drafts: use the id created earlier.
+            // Tags with a suffix (v1.1.0-beta.1) are pre-releases: never "latest", so the
+            // desktop updater (releases/latest/download/latest.json) ignores them.
+            const pre = context.ref.replace('refs/tags/', '').includes('-');
             await github.rest.repos.updateRelease({
-              ...context.repo, release_id: Number(process.env.RELEASE_ID), draft: false, make_latest: 'true',
+              ...context.repo, release_id: Number(process.env.RELEASE_ID), draft: false,
+              prerelease: pre, make_latest: pre ? 'false' : 'true',
             });
