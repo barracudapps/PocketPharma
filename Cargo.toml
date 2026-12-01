@@ -4,7 +4,7 @@ members = ["crates/pp-core", "crates/pp-ui", "src-tauri", "tools/catalogue-build
 default-members = ["crates/pp-core"]
 
 [workspace.package]
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 license = "LicenseRef-Proprietary"
 publish = false

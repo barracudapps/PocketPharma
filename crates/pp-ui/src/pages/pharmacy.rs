@@ -7,7 +7,8 @@ use pp_core::model::{new_id, Attachment, DosageForm, StockItem};
 
 use crate::bridge::{self, Scan};
 use crate::components::{
-    parse_f64, Confirm, Empty, FormArt, Icon, Modal, PageHeader, TextArea, TextField, Toggle,
+    parse_f64, Confirm, Empty, FormArt, Icon, Modal, PageHeader, SamCredit, SamLicenceCard,
+    TextArea, TextField, Toggle,
 };
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, trf_now, Page};
 
@@ -307,7 +308,7 @@ impl Form {
 }
 
 /// Apply a scanned/typed code to the form. Returns a message to show.
-fn apply_code(f: Form, code: &str) -> String {
+fn apply_code(f: Form, code: &str, miss: RwSignal<Option<String>>) -> String {
     let st = state();
     let data = pp_core::gs1::parse(code);
     if data.raw_text.is_some() {
@@ -359,6 +360,10 @@ fn apply_code(f: Form, code: &str) -> String {
             "item.catalogue_not_found",
             &[("code", code.trim())],
         ));
+        // Offer the optional online look-up (consent handled by the page).
+        if let Some(ean) = pp_core::offlookup::ean13(&data.gtin) {
+            miss.set(Some(ean));
+        }
     }
     msgs.join(" ")
 }
@@ -382,10 +387,12 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
     // Photos picked in this session (not yet saved): id -> data
     let new_photos: StoredValue<Vec<Attachment>> = StoredValue::new(vec![]);
 
+    // Code not found offline: EAN-13 to look up online (opt-in).
+    let miss: RwSignal<Option<String>> = RwSignal::new(None);
     let do_scan = move || {
         spawn_local(async move {
             match bridge::scan_barcode(&tr_now("scan.pointing")).await {
-                Scan::Code(c) => info.set(apply_code(f, &c)),
+                Scan::Code(c) => info.set(apply_code(f, &c, miss)),
                 Scan::Unsupported => info.set(tr_now("scan.unsupported")),
                 Scan::Cancelled => {}
             }
@@ -393,7 +400,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
     };
     match scan.as_deref() {
         Some("") => do_scan(),
-        Some(code) => info.set(apply_code(f, code)),
+        Some(code) => info.set(apply_code(f, code, miss)),
         None => {}
     }
 
@@ -434,7 +441,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 info.set(format!(
                     "{} {}",
                     tr_now("item.barcode_in_photo"),
-                    apply_code(f, &code)
+                    apply_code(f, &code, miss)
                 ));
             } else if back {
                 info.set(tr_now("item.no_barcode_in_photo"));
@@ -503,6 +510,65 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
             fetch_official(cn, false);
         }
     });
+
+    // ---- unknown barcode: Open Food Facts look-up (opt-in, barcode only)
+    let ask_lookup_consent = RwSignal::new(false);
+    let lookup_busy = RwSignal::new(false);
+    let lookup_credit = RwSignal::new(false);
+    let run_lookup = move |ean: String| {
+        lookup_busy.set(true);
+        spawn_local(async move {
+            let lang = st.lang.get_untracked();
+            let found = match bridge::product_lookup(&ean).await {
+                Some(j) => pp_core::offlookup::parse(&j, lang.code()),
+                None => None,
+            };
+            // The form may have moved on (other code, name typed) while waiting.
+            if pp_core::offlookup::ean13(&f.gtin.get_untracked()).as_deref() == Some(&ean) {
+                match found {
+                    Some(p) if f.name.get_untracked().trim().is_empty() => {
+                        f.name.set(p.display_name());
+                        let note = trf_now(
+                            "item.lookup_source",
+                            &[("source", pp_core::offlookup::SOURCE)],
+                        );
+                        let cur = f.notes.get_untracked();
+                        if !cur.contains(pp_core::offlookup::SOURCE) {
+                            f.notes.set(if cur.trim().is_empty() {
+                                note
+                            } else {
+                                format!("{cur}\n{note}")
+                            });
+                        }
+                        lookup_credit.set(true);
+                        info.set(trf_now("item.lookup_found", &[("name", &p.display_name())]));
+                    }
+                    Some(_) => {}
+                    None => info.set(tr_now("item.lookup_none")),
+                }
+            }
+            lookup_busy.set(false);
+        });
+    };
+    Effect::new(move |_| {
+        let Some(ean) = miss.get() else { return };
+        miss.set(None);
+        lookup_credit.set(false);
+        let consent = st.vault.with_untracked(|v| {
+            v.as_ref()
+                .is_some_and(|v| v.settings.product_lookup_consent)
+        });
+        if consent {
+            run_lookup(ean);
+        } else {
+            ask_lookup_consent.set(true);
+        }
+    });
+    let manual_lookup = move || {
+        if let Some(ean) = pp_core::offlookup::ean13(&f.gtin.get_untracked()) {
+            miss.set(Some(ean));
+        }
+    };
 
     let save = move || {
         if f.name.get_untracked().trim().is_empty() {
@@ -580,6 +646,17 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                     <p class="info-box" role="status">{move || info.get()}</p>
                 </Show>
 
+                <Show when=move || lookup_busy.get()>
+                    <p class="muted small" role="status">{move || tr("item.lookup_busy")}</p>
+                </Show>
+                <Show when=move || lookup_credit.get()>
+                    <p class="muted small">{move || trf("item.lookup_credit", &[("source", pp_core::offlookup::SOURCE)])}</p>
+                </Show>
+                <Show when=move || !lookup_busy.get() && f.name.get().trim().is_empty() && pp_core::offlookup::ean13(&f.gtin.get()).is_some()>
+                    <button class="btn btn-small" type="button" on:click=move |_| manual_lookup()>
+                        <Icon name="search"/>" "{move || tr("item.lookup_button")}
+                    </button>
+                </Show>
                 <Show when=move || official_cn().is_some()>
                     <button class="btn btn-small" type="button" disabled=move || photo_busy.get() on:click=move |_| request_official()>
                         <Icon name="camera"/>" "{move || if photo_busy.get() { tr("common.loading") } else { tr("item.official_photo") }}
@@ -604,7 +681,11 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                     }).collect_view()}
                 </div>
 
+                <SamLicenceCard/>
                 <TextField label=Signal::derive(move || tr("field.name")) value=f.name required=true id="item-name"/>
+                <Show when=move || crate::components::is_sam_product(&f.gtin.get())>
+                    <SamCredit/>
+                </Show>
                 <Show when=move || !error.get().is_empty()><p class="error" role="alert">{move || error.get()}</p></Show>
 
                 <Show when=move || st.catalogue.with(|c| c.is_some())>
@@ -615,6 +696,9 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                             <input type="search" aria-label=move || tr("item.catalogue_search") prop:value=move || cat_query.get()
                                 on:input=move |ev| cat_query.set(event_target_value(&ev))/>
                         </div>
+                        <Show when=move || cat_results.with(|r| r.iter().any(|p| p.country == "BE"))>
+                            <SamCredit/>
+                        </Show>
                         <ul class="list compact">
                             <For each=move || cat_results.get() key=|p| p.gtin.clone() let:p>
                                 {
@@ -689,6 +773,17 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                         st.mutate(|v| v.settings.images_consent = true);
                         if let Some(cn) = official_cn() { fetch_official(cn, true); }
                     }>{move || tr("item.official_photo_accept")}</button>
+                </div>
+            </Modal>
+            <Modal open=ask_lookup_consent title=Signal::derive(move || tr("item.lookup_consent_title"))>
+                <p>{move || tr("item.lookup_consent_body")}</p>
+                <div class="row end gap">
+                    <button class="btn" type="button" on:click=move |_| ask_lookup_consent.set(false)>{move || tr("item.lookup_decline")}</button>
+                    <button class="btn btn-primary" type="button" on:click=move |_| {
+                        ask_lookup_consent.set(false);
+                        st.mutate(|v| v.settings.product_lookup_consent = true);
+                        if let Some(ean) = pp_core::offlookup::ean13(&f.gtin.get_untracked()) { run_lookup(ean); }
+                    }>{move || tr("item.lookup_accept")}</button>
                 </div>
             </Modal>
             <Confirm open=ask_delete danger=true

@@ -324,21 +324,36 @@ impl AppState {
     }
 
     pub fn load_catalogue(&self) {
-        let country = self
-            .vault
-            .with_untracked(|v| v.as_ref().map(|v| v.settings.country.to_lowercase()));
-        let Some(cc) = country else { return };
+        let country = self.vault.with_untracked(|v| {
+            v.as_ref().map(|v| {
+                (
+                    v.settings.country.to_lowercase(),
+                    v.settings.sam_licence_accepted,
+                )
+            })
+        });
+        let Some((cc, sam_ok)) = country else { return };
         let cat = self.catalogue;
-        if !matches!(cc.as_str(), "fr" | "es" | "it") {
-            cat.set(None);
-            return;
-        }
+        // Belgium: the SAM reuse licence must be accepted first (art. 3.4).
+        let national = matches!(cc.as_str(), "fr" | "es" | "it") || (cc == "be" && sam_ok);
         spawn_local(async move {
-            if let Some(bytes) = bridge::fetch_bytes(&format!("catalogue/{cc}.tsv.z")).await {
-                if let Some(c) = Catalogue::from_deflated(&bytes) {
-                    cat.set(Some(Arc::new(c)));
+            let mut cur = None;
+            if national {
+                if let Some(bytes) = bridge::fetch_bytes(&format!("catalogue/{cc}.tsv.z")).await {
+                    cur = Catalogue::from_deflated(&bytes);
                 }
             }
+            // Supplements and parapharmacy (Open Food Facts), for every country, after the
+            // national catalogue so that official medicines win on duplicate GTINs.
+            if let Some(bytes) = bridge::fetch_bytes("catalogue/supp.tsv.z").await {
+                if let Some(s) = Catalogue::from_deflated(&bytes) {
+                    match cur.as_mut() {
+                        Some(c) => c.merge_missing(s),
+                        None => cur = Some(s),
+                    }
+                }
+            }
+            cat.set(cur.map(Arc::new));
         });
     }
 

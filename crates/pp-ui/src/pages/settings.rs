@@ -6,7 +6,7 @@ use pp_core::model::{LockKind, ProfileKind, Theme, Vault};
 use pp_core::Lang;
 
 use crate::bridge;
-use crate::components::{Confirm, Modal, PageHeader, Toggle};
+use crate::components::{Confirm, Modal, PageHeader, SamCredit, SamLicenceCard, Toggle};
 use crate::pages::onboarding::SecretSetup;
 use crate::state::{now, sleep_ms, state, tr, tr_now, trf, Page};
 
@@ -269,6 +269,7 @@ pub fn SettingsPage() -> impl IntoView {
                         }).collect_view()}
                     </select>
                 </div>
+                <SamLicenceCard/>
                 <p class="muted small" role="status">
                     {move || match st.catalogue.get() {
                         Some(c) => trf("settings.catalogue", &[("count", &c.len().to_string()), ("country", &settings().country)]),
@@ -297,6 +298,7 @@ pub fn SettingsPage() -> impl IntoView {
                 <p class="small muted">{move || tr("settings.online_desc")}</p>
                 <OnlineToggle label="settings.map_consent" get=|v: &Vault| v.settings.map_consent set=|v: &mut Vault, b| v.settings.map_consent = b/>
                 <OnlineToggle label="settings.images_consent" get=|v: &Vault| v.settings.images_consent set=|v: &mut Vault, b| v.settings.images_consent = b/>
+                <OnlineToggle label="settings.lookup_consent" get=|v: &Vault| v.settings.product_lookup_consent set=|v: &mut Vault, b| v.settings.product_lookup_consent = b/>
             </section>
 
             <section class="section stack">
@@ -412,6 +414,10 @@ pub fn SettingsPage() -> impl IntoView {
                 </div>
                 <h3>{move || tr("settings.sources")}</h3>
                 <p class="small">{move || tr("settings.sources_body")}</p>
+                <Show when=move || st.catalogue.with(|c| c.as_ref().is_some_and(|c| c.country == "BE"))>
+                    <p class="small"><strong>{move || tr("sam.source_name")}</strong></p>
+                    <SamCredit/>
+                </Show>
                 <p class="disclaimer" role="note">{move || tr("settings.not_medical")}</p>
             </section>
         </div>

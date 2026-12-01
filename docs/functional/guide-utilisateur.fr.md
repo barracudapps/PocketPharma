@@ -70,6 +70,8 @@ Photographiez le **recto** et le **verso**. Les photos sont stockées (chiffrée
 
 Pour les boîtes espagnoles (code-barres 847000...), vous pouvez récupérer en option la **photo officielle de la boîte** publiée par l'AEMPS (CIMA). Une fenêtre d'accord apparaît la première fois ; seuls le code national à 6 chiffres du produit et votre adresse IP sont envoyés à cima.aemps.es. Vous pouvez retirer votre accord dans Réglages > Services en ligne. Sans accord, une illustration intégrée de la forme galénique s'affiche.
 
+Quand un code-barres scanné n'est dans aucun catalogue (un complément alimentaire, par exemple), l'application peut en option chercher le nom du produit sur **Open Food Facts** (association à but non lucratif, serveurs en France ; aussi Open Products Facts et Open Beauty Facts). Une fenêtre d'accord apparaît la première fois ; seuls le numéro du code-barres et votre adresse IP sont envoyés. Le nom, la marque et la quantité pré-remplissent la fiche, avec la mention « Open Food Facts (ODbL) » dans les notes. Vous pouvez retirer votre accord dans Réglages > Services en ligne.
+
 ### Recherche dans le catalogue
 
 Tapez quelques lettres du nom ou de la substance. Le catalogue officiel fourni avec l'application propose les produits correspondants.

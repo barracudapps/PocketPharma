@@ -70,6 +70,8 @@ Take a photo of the **front** and **back**. Photos are stored (encrypted) with t
 
 For Spanish packs (barcode 847000...), you can optionally fetch the **official pack photo** published by AEMPS (CIMA). A consent dialog appears the first time; only the product's 6-digit national code and your IP address are sent to cima.aemps.es. You can withdraw consent in Settings > Online services. Without it, a built-in illustration of the dosage form is shown.
 
+When a scanned barcode is in none of the catalogues (a food supplement, for example), the app can optionally look the product name up on **Open Food Facts** (non-profit, servers in France; also Open Products Facts and Open Beauty Facts). A consent dialog appears the first time; only the barcode number (and your IP address) is sent. The name, brand and quantity pre-fill the form, with "Open Food Facts (ODbL)" noted in the item's notes. Withdraw consent in Settings > Online services.
+
 ### Catalogue search
 
 Type a few letters of the name or ingredient. The official catalogue bundled with the app suggests matching products.

@@ -4,6 +4,14 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-01
+
+### Added
+
+- **Belgian medicines**: catalogue of the 10 179 medicine packs sold in Belgium, from the official SAM v2 database (AFMPS, CBIP, INAMI, SPF Économie). Scanning the CNK barcode or the DataMatrix of a Belgian box fills in the name, active substances, strength, form and prescription status; the medicine sheet links to the official AFMPS leaflet (FR or NL). As the SAM reuse licence requires, Belgian users accept the licence once, and the source, the managers' logos, the SAM version and date and an "unofficial reuse" notice are shown wherever SAM data is used.
+- **Food supplements and parapharmacy**: offline catalogue of 16 926 products sold in Europe (probiotics, vitamins, plant extracts…), from Open Food Facts (© Open Food Facts contributors, ODbL 1.0), for every country.
+- **Online look-up of unknown barcodes** (optional, asked the first time): only the barcode number is sent to Open Food Facts, Open Products Facts or Open Beauty Facts (non-profit, France) to find the product name. Can be turned off in Settings.
+
 ## [1.0.2] - 2026-12-01
 
 ### Fixed
@@ -82,6 +90,7 @@ Complete rewrite in Rust, replacing the former Flutter prototype. One code base 
 - The Flutter prototype. Data from the prototype is not migrated.
 
 [Unreleased]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...HEAD
+[1.0.3]: https://github.com/barracudapps/PocketPharma/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/barracudapps/PocketPharma/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/barracudapps/PocketPharma/releases/tag/v1.0.0

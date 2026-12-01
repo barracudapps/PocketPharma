@@ -378,3 +378,84 @@ pub fn FormArt(
         </span>
     }
 }
+
+/// True when `code` is a product of the Belgian SAM catalogue.
+pub fn is_sam_product(code: &str) -> bool {
+    !code.is_empty()
+        && state().catalogue.with(|c| {
+            c.as_ref()
+                .and_then(|c| c.by_code(code))
+                .is_some_and(|p| p.country == "BE")
+        })
+}
+
+/// Attribution required by the SAM reuse licence (art. 3.2 and 3.5): source, managers'
+/// logos, SAM v2 version, date of the data and "unofficial reuse" notice. Shown on every
+/// screen that displays SAM data.
+#[component]
+pub fn SamCredit() -> impl IntoView {
+    let st = state();
+    let version = move || {
+        st.catalogue.with(|c| {
+            c.as_ref()
+                .and_then(|c| pp_core::catalogue::sam_version(&c.header))
+                .unwrap_or_default()
+        })
+    };
+    view! {
+        <div class="sam-credit" role="note">
+            <div class="sam-logos" aria-hidden="true">
+                <img src="sources/afmps.png" alt=""/>
+                <img src="sources/cbip.png" alt=""/>
+                <img src="sources/inami.png" alt=""/>
+                <img src="sources/economie.svg" alt=""/>
+            </div>
+            <p class="small muted">
+                {move || {
+                    let (v, d) = version();
+                    crate::state::trf("sam.credit", &[("version", &v), ("date", &d)])
+                }}
+            </p>
+        </div>
+    }
+}
+
+/// Acceptance of the SAM reuse licence (art. 3.4), required before the Belgian catalogue
+/// is loaded. Shown to users whose country is Belgium until they accept.
+#[component]
+pub fn SamLicenceCard() -> impl IntoView {
+    let st = state();
+    let needed = move || {
+        st.vault.with(|v| {
+            v.as_ref()
+                .is_some_and(|v| v.settings.country == "BE" && !v.settings.sam_licence_accepted)
+        })
+    };
+    let checked = RwSignal::new(false);
+    let licence_url = move || {
+        if st.lang.get().code() == "nl" {
+            pp_core::catalogue::SAM_LICENCE_URL_NL
+        } else {
+            pp_core::catalogue::SAM_LICENCE_URL_FR
+        }
+    };
+    view! {
+        <Show when=needed>
+            <div class="card stack sam-licence">
+                <h3>{move || tr("sam.licence_title")}</h3>
+                <p class="small">{move || tr("sam.licence_body")}</p>
+                <button class="btn btn-small" type="button" on:click=move |_| crate::bridge::open_url(licence_url().to_string())>
+                    {move || tr("sam.licence_read")}
+                </button>
+                <label class="check">
+                    <input type="checkbox" prop:checked=move || checked.get() on:change=move |ev| checked.set(event_target_checked(&ev))/>
+                    <span>{move || tr("sam.licence_accept")}</span>
+                </label>
+                <button class="btn btn-primary" type="button" disabled=move || !checked.get() on:click=move |_| {
+                    st.mutate(|v| v.settings.sam_licence_accepted = true);
+                    st.load_catalogue();
+                }>{move || tr("sam.licence_enable")}</button>
+            </div>
+        </Show>
+    }
+}

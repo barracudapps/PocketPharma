@@ -391,6 +391,21 @@ export async function cimaPhoto(cn) {
   return (await imageToJpeg(full, 800)) || (await imageToJpeg(pick.url, 800));
 }
 
+// ------------------------------------------------------------------ unknown barcode look-up
+// Open Food Facts / Open Products Facts / Open Beauty Facts (non-profit, France).
+// Only called after explicit user consent; only the barcode number is sent.
+// Returns the raw JSON text of the first database that knows the product, or null.
+// (Browsers forbid setting User-Agent from fetch; the app origin identifies the client.)
+export async function productLookup(ean13, hosts, fields) {
+  if (!/^\d{13}$/.test(ean13)) return null;
+  for (const h of hosts) {
+    if (!/^world\.open(food|products|beauty)facts\.org$/.test(h)) continue;
+    const j = await fetchJson("https://" + h + "/api/v2/product/" + ean13 + ".json?fields=" + encodeURIComponent(fields), 12000);
+    if (j && j.status === 1 && j.product) return JSON.stringify(j);
+  }
+  return null;
+}
+
 // ---- CPR metronome: short beep + vibration; keep the screen awake.
 let audioCtx = null;
 export function beep(accent) {

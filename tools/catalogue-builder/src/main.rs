@@ -1,10 +1,12 @@
 //! catalogue-builder: downloads official open medicine datasets and writes the compact
 //! per-country catalogue files shipped with PocketPharma. See README.md.
 
+mod be;
 mod common;
 mod es;
 mod fr;
 mod it;
+mod off;
 
 use common::{build_tsv, deflate, Built, FORMAT};
 use std::fs;
@@ -23,10 +25,17 @@ struct Args {
 
 fn parse_args() -> Result<Args, String> {
     let mut a = Args {
-        only: vec!["fr".into(), "es".into(), "it".into()],
+        only: vec![
+            "fr".into(),
+            "es".into(),
+            "it".into(),
+            "be".into(),
+            "supp".into(),
+        ],
         out: "crates/pp-ui/assets/catalogue".into(),
         cache: "tools/catalogue-builder/cache".into(),
     };
+    let mut with_be = false;
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
         match arg.as_str() {
@@ -40,18 +49,17 @@ fn parse_args() -> Result<Args, String> {
             }
             "--out" => a.out = it.next().ok_or("--out needs a value")?.into(),
             "--cache" => a.cache = it.next().ok_or("--cache needs a value")?.into(),
-            "--with-be" => {
-                eprintln!(
-                    "not implemented: reuse terms of SAM v2 must be confirmed with FAMHP/Smals"
-                );
-                std::process::exit(2);
-            }
+            // Kept for older scripts: Belgium is now part of the default sources.
+            "--with-be" => with_be = true,
             "-h" | "--help" => {
-                println!("usage: catalogue-builder [--only fr,es,it] [--out DIR] [--cache DIR]");
+                println!("usage: catalogue-builder [--only fr,es,it,be] [--out DIR] [--cache DIR]");
                 std::process::exit(0);
             }
             other => return Err(format!("unknown argument {other}")),
         }
+    }
+    if with_be && !a.only.iter().any(|c| c == "be") {
+        a.only.push("be".into());
     }
     Ok(a)
 }
@@ -172,6 +180,78 @@ fn build_it(cache: &Path, date: &str) -> Result<Output, String> {
     })
 }
 
+fn build_be(cache: &Path, date: &str) -> Result<Output, String> {
+    let agent = ureq::AgentBuilder::new()
+        .user_agent(UA)
+        .timeout_connect(Duration::from_secs(30))
+        .timeout_read(Duration::from_secs(120))
+        .build();
+    let url = be::version_url();
+    let version: u32 = agent
+        .get(&url)
+        .call()
+        .map_err(|e| format!("{url}: {e}"))?
+        .into_string()
+        .map_err(|e| e.to_string())?
+        .trim()
+        .parse()
+        .map_err(|_| format!("{url}: unexpected answer (not a version number)"))?;
+    let p = fetch(
+        &be::zip_url(version),
+        cache,
+        &format!("be_sam-{version}.zip"),
+    )?;
+    let mut zip = zip::ZipArchive::new(BufReader::new(
+        fs::File::open(p).map_err(|e| e.to_string())?,
+    ))
+    .map_err(|e| e.to_string())?;
+    let name = (0..zip.len())
+        .filter_map(|i| {
+            zip.name_for_index(i)
+                .and_then(|n| n.ok())
+                .map(|n| n.into_owned())
+        })
+        .find(|n| n.starts_with("AMP-") && n.ends_with(".xml"))
+        .ok_or("no AMP-*.xml in the SAM export")?;
+    let z = zip.by_name(&name).map_err(|e| format!("{name}: {e}"))?;
+    let (rows, read, sam_id) = be::parse(BufReader::with_capacity(1 << 20, z), date)?;
+    if rows.is_empty() {
+        return Err("no rows parsed (format changed?)".into());
+    }
+    let exported = be::sam_date(&sam_id).unwrap_or_else(|| date.to_string());
+    let source = format!(
+        "{} (export {version} du {exported}, XSD {})",
+        be::SOURCE_PREFIX,
+        be::XSD
+    );
+    Ok(Output {
+        country: "BE",
+        built: build_tsv(rows, read, &source, be::LICENCE, date, "BE"),
+        source,
+        licence: be::LICENCE,
+        licence_url: be::LICENCE_URL,
+    })
+}
+
+fn build_supp(cache: &Path, date: &str) -> Result<Output, String> {
+    let p = fetch(off::URL, cache, "off_products.csv.gz")?;
+    let gz = flate2::bufread::MultiGzDecoder::new(BufReader::with_capacity(
+        1 << 20,
+        fs::File::open(p).map_err(|e| e.to_string())?,
+    ));
+    let (rows, read) = off::parse(BufReader::with_capacity(1 << 20, gz))?;
+    if rows.is_empty() {
+        return Err("no rows parsed (format changed?)".into());
+    }
+    Ok(Output {
+        country: off::COUNTRY,
+        built: build_tsv(rows, read, off::SOURCE, off::LICENCE, date, off::COUNTRY),
+        source: off::SOURCE.into(),
+        licence: off::LICENCE,
+        licence_url: off::LICENCE_URL,
+    })
+}
+
 fn main() {
     let args = match parse_args() {
         Ok(a) => a,
@@ -197,6 +277,8 @@ fn main() {
             "fr" => build_fr(&args.cache, &date),
             "es" => build_es(&args.cache, &date),
             "it" => build_it(&args.cache, &date),
+            "supp" => build_supp(&args.cache, &date),
+            "be" => build_be(&args.cache, &date),
             other => Err(format!("unknown country {other}")),
         };
         match res {

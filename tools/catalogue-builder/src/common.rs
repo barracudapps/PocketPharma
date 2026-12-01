@@ -5,7 +5,9 @@ use std::collections::HashSet;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Row {
-    /// 14-digit GTIN (or zero-padded national code, see the Italian source).
+    /// 14-digit GTIN (or zero-padded national code, see the Italian source). Belgium lists
+    /// several codes of one pack separated by commas (GTIN, then CNKs): the catalogue indexes
+    /// each of them and `Product::gtin` is the first.
     pub gtin14: String,
     pub name: String,
     pub ingredients: Vec<String>,
@@ -71,10 +73,15 @@ pub fn build_tsv(
         ..Default::default()
     };
     for r in rows {
-        if r.gtin14.len() != 14
-            || !r.gtin14.bytes().all(|b| b.is_ascii_digit())
-            || !seen.insert(r.gtin14.clone())
-        {
+        // One or several 14-digit codes (comma separated, see `Row::gtin14`); a code already
+        // taken by an earlier row is dropped, the row is dropped when no code is left.
+        let codes: Vec<&str> = r
+            .gtin14
+            .split(',')
+            .filter(|c| c.len() == 14 && c.bytes().all(|b| b.is_ascii_digit()))
+            .filter(|c| seen.insert(c.to_string()))
+            .collect();
+        if codes.is_empty() {
             continue;
         }
         let ingredients: Vec<String> = r
@@ -87,7 +94,7 @@ pub fn build_tsv(
         let mg_s = mg.map(|v| format!("{v}")).unwrap_or_default();
         body.push_str(&format!(
             "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
-            r.gtin14,
+            codes.join(","),
             clean(&r.name),
             ingredients.join(";"),
             clean(&r.strength),

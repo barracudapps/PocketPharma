@@ -28,5 +28,25 @@
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "products": 160086,
     "source": "AIFA – Agenzia Italiana del Farmaco, open data"
+  },
+  {
+    "country": "EU",
+    "file": "supp.tsv.z",
+    "format": 2,
+    "generated": "2026-12-01",
+    "licence": "ODbL 1.0",
+    "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "products": 16926,
+    "source": "Open Food Facts – © Open Food Facts contributors (supplements)"
+  },
+  {
+    "country": "BE",
+    "file": "be.tsv.z",
+    "format": 2,
+    "generated": "2026-12-01",
+    "licence": "Licence de réutilisation SAM (AFMPS, CBIP, INAMI, SPF Économie, 2023-06-08)",
+    "licence_url": "https://www.inami.fgov.be/SiteCollectionDocuments/accord_licence_reutilisation_software_20230608.docx",
+    "products": 10179,
+    "source": "AFMPS/FAMHP – SAM v2 (export 12757 du 2026-12-01, XSD 5)"
   }
 ]

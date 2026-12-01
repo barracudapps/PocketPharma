@@ -54,6 +54,8 @@ extern "C" {
     async fn fetchBytes(path: &str) -> Result<JsValue, JsValue>;
     #[wasm_bindgen(catch)]
     async fn cimaPhoto(cn: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn productLookup(ean13: &str, hosts: JsValue, fields: &str) -> Result<JsValue, JsValue>;
     pub fn browserLanguage() -> String;
     pub fn lastActivityMs() -> f64;
     pub fn onUpdateReady(cb: &Closure<dyn FnMut(String)>);
@@ -196,6 +198,18 @@ pub fn restart_app() {
 /// Official pack photo from AEMPS CIMA (Spanish national code), as a JPEG data URL.
 pub async fn cima_photo(cn: &str) -> Option<String> {
     cimaPhoto(cn).await.ok().and_then(js_string)
+}
+
+/// Open Food Facts family look-up (raw JSON of the first database that knows the code).
+pub async fn product_lookup(ean13: &str) -> Option<String> {
+    let hosts = js_sys::Array::new();
+    for h in pp_core::offlookup::HOSTS {
+        hosts.push(&JsValue::from_str(h));
+    }
+    productLookup(ean13, hosts.into(), pp_core::offlookup::FIELDS)
+        .await
+        .ok()
+        .and_then(js_string)
 }
 
 /// Keep the screen on (CPR metronome); best effort.

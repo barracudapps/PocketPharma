@@ -7,7 +7,9 @@ use pp_core::model::{IntakeStatus, StockItem};
 use pp_core::text::fold;
 
 use crate::bridge;
-use crate::components::{Confirm, FormArt, Icon, Modal, PageHeader, TextArea, TextField};
+use crate::components::{
+    Confirm, FormArt, Icon, Modal, PageHeader, SamCredit, TextArea, TextField,
+};
 use crate::pages::people::Avatar;
 use crate::pages::treatments::frequency_text;
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, Page};
@@ -128,6 +130,7 @@ pub fn ItemPage(id: String) -> impl IntoView {
                         <SideEffectsCard item=it.clone()/>
                         <TreatmentsCard item=it.clone() unit=unit.clone()/>
                         <DetailsCard item=it.clone()/>
+                        {crate::components::is_sam_product(&it.gtin).then(|| view! { <SamCredit/> })}
                         <div class="row gap wrap">
                             <button class="btn btn-primary grow-btn" type="button"
                                 on:click=move |_| st.go(Page::TreatmentEdit { id: None, item: Some(id.get_value()) })>
@@ -583,8 +586,10 @@ fn leaflet_link(item: &StockItem) -> (String, bool) {
     let direct = (!item.gtin.is_empty())
         .then(|| {
             st.catalogue.with_untracked(|c| {
-                c.as_ref()
-                    .and_then(|c| c.by_code(&item.gtin).and_then(|p| p.leaflet_url()))
+                c.as_ref().and_then(|c| {
+                    c.by_code(&item.gtin)
+                        .and_then(|p| p.leaflet_url_lang(st.lang.get_untracked().code()))
+                })
             })
         })
         .flatten();

@@ -7,7 +7,11 @@
 //!
 //! `leaflet` (format 2, optional: older files stop at `strength_mg`) is the source identifier
 //! of the official patient leaflet, see [`leaflet_url`]:
-//! FR = CIS code, ES = CIMA `nregistro`, IT = `<codice SIS>/<AIC6>`.
+//! FR = CIS code, ES = CIMA `nregistro`, IT = `<codice SIS>/<AIC6>`, BE = `<FR file id>/<NL file id>`.
+//!
+//! The first column may list several codes of one product separated by commas (Belgium: GTIN-14,
+//! then the CNK codes left-padded to 14 digits); each one is a lookup key and `Product::gtin`
+//! is the first.
 
 use crate::model::{DosageForm, StockItem};
 use crate::text::{fold, matches};
@@ -24,7 +28,7 @@ pub struct Product {
     pub strength_mg: Option<f64>,
     /// Source identifier of the official patient leaflet (empty when unknown).
     pub leaflet: String,
-    /// ISO country of the catalogue the product comes from ("FR", "ES", "IT"; "" if unknown).
+    /// ISO country of the catalogue the product comes from ("FR", "ES", "IT", "BE"; "" if unknown).
     pub country: &'static str,
 }
 
@@ -32,6 +36,12 @@ impl Product {
     /// URL of the official patient leaflet (notice / prospecto / foglio illustrativo).
     pub fn leaflet_url(&self) -> Option<String> {
         leaflet_url(self.country, &self.leaflet)
+    }
+
+    /// Like [`Product::leaflet_url`], in the user's language when the source has several
+    /// (Belgium: `"nl"` gives the Dutch leaflet, anything else the French one).
+    pub fn leaflet_url_lang(&self, lang: &str) -> Option<String> {
+        leaflet_url_lang(self.country, &self.leaflet, lang)
     }
 
     pub fn to_item(&self, now: chrono::NaiveDateTime) -> StockItem {
@@ -46,6 +56,24 @@ impl Product {
     }
 }
 
+/// Belgian SAM v2 reuse licence (AFMPS, CBIP, INAMI, SPF Economie, 2023-06-08).
+pub const SAM_LICENCE_URL_FR: &str =
+    "https://www.inami.fgov.be/SiteCollectionDocuments/accord_licence_reutilisation_software_20230608.docx";
+pub const SAM_LICENCE_URL_NL: &str =
+    "https://www.inami.fgov.be/SiteCollectionDocuments/hergebuikerslicentieovereenkomst_software_20230608.docx";
+
+/// SAM export version and date ("12757", "2026-12-01") read from a Belgian catalogue header
+/// ("AFMPS/FAMHP – SAM v2 (export 12757 du 2026-12-01, XSD 5) | …"). The licence requires
+/// both to be shown wherever SAM data is displayed.
+pub fn sam_version(header: &str) -> Option<(String, String)> {
+    let rest = &header[header.find("export ")? + 7..];
+    let version: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
+    let rest = &rest[rest.find(" du ")? + 4..];
+    let date: String = rest.chars().take(10).collect();
+    let ok = !version.is_empty() && date.len() == 10 && date.as_bytes()[4] == b'-';
+    ok.then_some((version, date))
+}
+
 #[derive(Debug, Default)]
 pub struct Catalogue {
     pub header: String,
@@ -56,12 +84,15 @@ pub struct Catalogue {
     by_gtin: HashMap<String, usize>,
 }
 
-/// Countries whose leaflet links are known.
+/// Catalogue country codes. `EU` is a pseudo-country: the supplements and parapharmacy
+/// catalogue (Open Food Facts), shared by all users; it has no leaflet links.
 pub fn country_code(cc: &str) -> Option<&'static str> {
     match cc.trim().to_ascii_uppercase().as_str() {
         "FR" => Some("FR"),
         "ES" => Some("ES"),
         "IT" => Some("IT"),
+        "EU" => Some("EU"),
+        "BE" => Some("BE"),
         _ => None,
     }
 }
@@ -80,6 +111,10 @@ fn country_from_header(h: &str) -> &'static str {
             "ES"
         } else if h.starts_with("AIFA") {
             "IT"
+        } else if h.starts_with("Open Food Facts") {
+            "EU"
+        } else if h.starts_with("AFMPS") {
+            "BE"
         } else {
             ""
         }
@@ -99,7 +134,16 @@ fn alnum(s: &str, max: usize) -> bool {
 /// - ES (AEMPS CIMA, nregistro): `…/cima/dochtml/p/<nregistro>/P_<nregistro>.html`; parallel
 ///   imports (`…IP1`, non-numeric nregistro) only have the PDF `…/cima/pdfs/es/p/<n>/<n>_p.pdf`
 /// - IT (AIFA Banca dati farmaci, `<SIS>/<AIC6>`): PDF from the AIFA "stampati" service.
+/// - BE (FAMHP/AFMPS SAM v2, `<FR file id>/<NL file id>`, 24 hex digits each, one side may be
+///   empty): PDF from the FAMHP "pharma-status" service, French unless `lang` is `nl`
+///   (see [`leaflet_url_lang`]).
 pub fn leaflet_url(country: &str, id: &str) -> Option<String> {
+    leaflet_url_lang(country, id, "")
+}
+
+/// [`leaflet_url`] with the user's language (`fr`, `nl`...), used where the source has one
+/// leaflet per language.
+pub fn leaflet_url_lang(country: &str, id: &str, lang: &str) -> Option<String> {
     let id = id.trim();
     match country_code(country)? {
         "FR" if digits(id, 8, 8) => Some(format!(
@@ -111,6 +155,19 @@ pub fn leaflet_url(country: &str, id: &str) -> Option<String> {
         "ES" if alnum(id, 24) => Some(format!(
             "https://cima.aemps.es/cima/pdfs/es/p/{id}/{id}_p.pdf"
         )),
+        "BE" => {
+            let (fr, nl) = id.split_once('/')?;
+            let hex = |s: &str| s.len() == 24 && s.bytes().all(|b| b.is_ascii_hexdigit());
+            let (first, second) = if lang.trim().eq_ignore_ascii_case("nl") {
+                (nl, fr)
+            } else {
+                (fr, nl)
+            };
+            [first, second]
+                .into_iter()
+                .find(|s| hex(s))
+                .map(|f| format!("https://app.fagg-afmps.be/pharma-status/api/files/{f}"))
+        }
         "IT" => {
             let (sis, aic6) = id.split_once('/')?;
             (digits(sis, 1, 8) && digits(aic6, 6, 6)).then(|| {
@@ -280,7 +337,7 @@ impl Catalogue {
                 continue;
             }
             let p = Product {
-                gtin: f[0].to_string(),
+                gtin: f[0].split(',').next().unwrap_or_default().to_string(),
                 name: f[1].to_string(),
                 ingredients: f[2]
                     .split(';')
@@ -294,8 +351,9 @@ impl Catalogue {
                 leaflet: f.get(7).map(|x| x.trim().to_string()).unwrap_or_default(),
                 country: c.country,
             };
-            if !p.gtin.is_empty() {
-                c.by_gtin.insert(p.gtin.clone(), c.products.len());
+            // Several codes for one product (BE: GTIN, CNK...): `gtin` keeps the first.
+            for code in f[0].split(',').filter(|s| !s.is_empty()) {
+                c.by_gtin.insert(code.to_string(), c.products.len());
             }
             c.folded
                 .push(fold(&format!("{} {}", p.name, p.ingredients.join(" "))));
@@ -315,6 +373,19 @@ impl Catalogue {
         self.country = country_code(cc).unwrap_or("");
         for p in &mut self.products {
             p.country = self.country;
+        }
+    }
+
+    /// Append the products of `other` whose GTIN is not already present (national catalogue
+    /// first, supplements after). Products keep their own `country`.
+    pub fn merge_missing(&mut self, other: Catalogue) {
+        for (p, f) in other.products.into_iter().zip(other.folded) {
+            if p.gtin.is_empty() || self.by_gtin.contains_key(&p.gtin) {
+                continue;
+            }
+            self.by_gtin.insert(p.gtin.clone(), self.products.len());
+            self.folded.push(f);
+            self.products.push(p);
         }
     }
 
@@ -400,6 +471,18 @@ mod tests {
     }
 
     #[test]
+    fn several_codes_per_product() {
+        let tsv = "# S | L | generated 2026-12-01 | 1 products | country BE\n05407010890013,00000004757811\tDafalgan Forte 1 g\tparacétamol\t1000 mg\ttab\t0\t1000\t655e0957e524702e9be51746/655e0962e524702e9be5174e\n";
+        let c = Catalogue::from_tsv(tsv);
+        assert_eq!((c.len(), c.country), (1, "BE"));
+        for code in ["5407010890013", "4757811", "00000004757811"] {
+            let p = c.by_code(code).unwrap();
+            assert_eq!(p.gtin, "05407010890013");
+        }
+        assert_eq!(c.search("dafalgan", 5).len(), 1);
+    }
+
+    #[test]
     fn leaflet_urls() {
         assert_eq!(
             leaflet_url("FR", "61266250").as_deref(),
@@ -422,10 +505,47 @@ mod tests {
         assert_eq!(leaflet_url("ES", "75395/../x"), None);
         assert_eq!(leaflet_url("IT", "012745"), None);
         assert_eq!(leaflet_url("IT", "219/12745"), None);
-        assert_eq!(leaflet_url("BE", "61266250"), None);
+        assert_eq!(leaflet_url("DE", "61266250"), None);
+        // Belgium: `<FR>/<NL>` file ids, French by default, fallback to the other language.
+        let (fr, nl) = ("655e0957e524702e9be51746", "655e0962e524702e9be5174e");
+        let base = "https://app.fagg-afmps.be/pharma-status/api/files/";
+        assert_eq!(
+            leaflet_url("BE", &format!("{fr}/{nl}")),
+            Some(format!("{base}{fr}"))
+        );
+        assert_eq!(
+            leaflet_url_lang("be", &format!("{fr}/{nl}"), "nl"),
+            Some(format!("{base}{nl}"))
+        );
+        assert_eq!(
+            leaflet_url_lang("BE", &format!("/{nl}"), "fr"),
+            Some(format!("{base}{nl}"))
+        );
+        assert_eq!(
+            leaflet_url_lang("BE", &format!("{fr}/"), "nl"),
+            Some(format!("{base}{fr}"))
+        );
+        assert_eq!(leaflet_url("BE", "/"), None);
+        assert_eq!(leaflet_url("BE", fr), None);
+        assert_eq!(leaflet_url("BE", "../../x/12"), None);
+        assert_eq!(country_from_header("AFMPS/FAMHP – SAM v2 | x"), "BE");
         assert_eq!(country_from_header("AIFA – x | CC BY 4.0"), "IT");
         assert_eq!(country_from_header("x | country fr"), "FR");
         assert_eq!(country_from_header("unknown"), "");
+        assert_eq!(country_from_header("Open Food Facts – x | ODbL 1.0"), "EU");
+        assert_eq!(country_from_header("x | country EU"), "EU");
+
+        let mut a = Catalogue::from_tsv("# AIFA | x | country IT\n00000000000001\tA\t\t\toth\t0\n");
+        let b = Catalogue::from_tsv("# Open Food Facts | ODbL 1.0 | country EU\n00000000000001\tDup\t\t\toth\t0\n00000000000002\tLactibiane\t\t\toth\t0\n");
+        a.merge_missing(b);
+        assert_eq!(a.len(), 2);
+        assert_eq!(a.by_code("1").unwrap().name, "A");
+        let l = a.by_code("2").unwrap();
+        assert_eq!(
+            (l.name.as_str(), l.country, l.leaflet_url()),
+            ("Lactibiane", "EU", None)
+        );
+        assert_eq!(a.search("lactib", 5).len(), 1);
     }
 
     #[test]
@@ -436,5 +556,12 @@ mod tests {
         assert_eq!(parse_strength_mg("1 g"), Some(1000.0));
         assert_eq!(parse_strength_mg("2,5 mg"), Some(2.5));
         assert_eq!(parse_strength_mg("2 mg/ml"), None);
+    }
+
+    #[test]
+    fn sam_version_from_header() {
+        let h = "# AFMPS/FAMHP – SAM v2 (export 12757 du 2026-12-01, XSD 5) | Licence | generated 2026-12-01 | 3 products | country BE";
+        assert_eq!(sam_version(h), Some(("12757".into(), "2026-12-01".into())));
+        assert_eq!(sam_version("# ANSM | x | country FR"), None);
     }
 }

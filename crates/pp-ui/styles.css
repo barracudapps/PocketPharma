@@ -350,3 +350,11 @@ body:has(.onboarding) { padding-bottom: 0; }
 .list-item.access-item { flex-direction: column; align-items: stretch; text-align: left; }
 .list-item.access-item .row { justify-content: flex-start; }
 .modal .seg .chip { text-align: left; }
+
+/* SAM (Belgian medicines database) attribution and licence acceptance */
+.sam-credit { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line, rgba(0,0,0,.08)); }
+.sam-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sam-logos img { height: 28px; width: auto; background: #fff; border-radius: 6px; padding: 3px 6px; }
+.sam-credit p { margin: 0; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; }
+.check input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--primary); }

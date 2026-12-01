@@ -47,6 +47,12 @@ pub struct Settings {
     /// User consented to look up official pack photos online (AEMPS CIMA).
     #[serde(default)]
     pub images_consent: bool,
+    /// User consented to look up unknown barcodes online (Open Food Facts).
+    #[serde(default)]
+    pub product_lookup_consent: bool,
+    /// User accepted the SAM reuse licence (art. 3.4), required to use the Belgian catalogue.
+    #[serde(default)]
+    pub sam_licence_accepted: bool,
     pub country: String,
     pub theme: Theme,
 }
@@ -61,6 +67,8 @@ impl Default for Settings {
             disclaimer_accepted: false,
             map_consent: false,
             images_consent: false,
+            product_lookup_consent: false,
+            sam_licence_accepted: false,
             country: "BE".into(),
             theme: Theme::System,
         }

@@ -164,8 +164,9 @@ La navigation principale comprend : *Aujourd'hui*, *Armoire*, *Traitements*, *Sy
 | <img src="docs/assets/screenshots/item-new.png" width="240" alt="Nouveau médicament"> | <img src="docs/assets/screenshots/item-catalogue-search.png" width="240" alt="Recherche dans le catalogue"> | <img src="docs/assets/screenshots/item-catalogue-filled.png" width="240" alt="Fiche remplie depuis le catalogue"> |
 
 - **Scan** du code-barres, d'un QR code ou du **DataMatrix GS1** des boîtes européennes : code produit (GTIN), **péremption**, **lot** et **numéro de série** sont remplis automatiquement. Si le produit est connu, le nom, la substance, le dosage et la forme aussi.
-- **Catalogue officiel embarqué** (France, Espagne, Italie ; plus de 17 000 produits pour la France), consultable hors ligne.
-- **Produits mémorisés** : un produit saisi une fois avec son code-barres est reconnu au scan suivant, y compris dans les pays non couverts par le catalogue (Belgique, Pays-Bas, Allemagne, Portugal, Luxembourg…).
+- **Catalogue officiel embarqué** (Belgique, France, Espagne, Italie ; plus de 10 000 boîtes pour la Belgique, 17 000 pour la France), consultable hors ligne. En Belgique, le code **CNK** et le DataMatrix sont reconnus, après acceptation unique de la licence de la base SAM.
+- **Compléments alimentaires et parapharmacie** (probiotiques, vitamines…) : catalogue hors ligne de près de 17 000 produits vendus en Europe (Open Food Facts), et **recherche en ligne facultative** d'un code inconnu (seul le numéro du code-barres est envoyé).
+- **Produits mémorisés** : un produit saisi une fois avec son code-barres est reconnu au scan suivant, y compris dans les pays non couverts par le catalogue (Pays-Bas, Allemagne, Portugal, Luxembourg…).
 - **Saisie manuelle**, toujours possible.
 
 ### Traitements et rappels
@@ -445,7 +446,7 @@ Vous restez responsable des données de vos patients (secret professionnel, RGPD
 | Secret oublié | Données **irrécupérables**, par conception. |
 | Sauvegardes | Fichier chiffré à la demande ; export JSON en clair à la demande ; aucune sauvegarde cloud (`allowBackup=false` sur Android). |
 | Partage | Codes `PPA1` anonymisés ; `PPA1`, `PPU1`, `PPH1` non chiffrés, à n'envoyer qu'au destinataire voulu ; transfert `PPT1` chiffré par un code à usage unique, ancien appareil effacé après confirmation. |
-| Réseau | Uniquement, et après votre accord : la **carte** (OpenStreetMap, Overpass, Nominatim) et la **photo officielle** d'une boîte espagnole (AEMPS CIMA). Les applications de bureau vérifient les mises à jour sur GitHub Releases. Rien d'autre ne sort de l'appareil. |
+| Réseau | Uniquement, et après votre accord : la **carte** (OpenStreetMap, Overpass, Nominatim) la **photo officielle** d'une boîte espagnole (AEMPS CIMA) et la **recherche d'un code-barres inconnu** (compléments alimentaires, cosmétiques : Open Food Facts, France ; seul le numéro du code-barres est envoyé). Les applications de bureau vérifient les mises à jour sur GitHub Releases. Rien d'autre ne sort de l'appareil. |
 
 Détails : [modèle de sécurité](docs/technical/security.md), [protocoles de partage](docs/technical/sharing-protocols.md). Pour signaler une vulnérabilité : [SECURITY.md](SECURITY.md).
 
@@ -464,14 +465,16 @@ Ces documents sont des analyses d'ingénierie, pas des avis juridiques.
 
 | Données | Licence |
 |---|---|
+| Belgique : SAM v2 (AFMPS, CBIP, INAMI, SPF Économie) | Licence de réutilisation SAM (2023) : acceptation par l'utilisateur, source, logos, version et date affichés, réutilisation non officielle |
 | France : ANSM BDPM | Licence Ouverte (Etalab) |
 | Espagne : AEMPS Nomenclátor | Réutilisation avec citation de la source |
+| Compléments alimentaires et parapharmacie : Open Food Facts (catalogue embarqué) ; Open Food Facts / Open Products Facts / Open Beauty Facts (recherche en ligne optionnelle de produits inconnus) | ODbL 1.0, source « Open Food Facts (ODbL) » notée dans la fiche |
 | Espagne : photos des boîtes AEMPS – CIMA | Réutilisation avec citation de la source (crédit affiché sous chaque photo) |
 | Italie : AIFA | CC BY 4.0 |
 | Carte : © contributeurs OpenStreetMap | ODbL |
 | Leaflet | BSD-2-Clause |
 
-La Belgique (SAM v2) n'est pas incluse : conditions de réutilisation en attente de confirmation. Voir [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) et [le catalogue](docs/technical/catalogue.md).
+Détails des licences et de leurs obligations : [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) et [le catalogue](docs/technical/catalogue.md).
 
 ---
 

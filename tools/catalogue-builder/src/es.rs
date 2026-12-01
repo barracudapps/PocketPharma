@@ -217,7 +217,7 @@ fn finish(
 }
 
 /// Resolve an XML entity reference name (`amp`, `#233`, `#xE9`...).
-fn entity(name: &str) -> String {
+pub(crate) fn entity(name: &str) -> String {
     match name {
         "amp" => "&".into(),
         "lt" => "<".into(),

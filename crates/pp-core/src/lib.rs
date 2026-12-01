@@ -11,6 +11,7 @@ pub mod i18n;
 pub mod kb;
 pub mod merge;
 pub mod model;
+pub mod offlookup;
 pub mod pharmacovigilance;
 pub mod schedule;
 pub mod share;
