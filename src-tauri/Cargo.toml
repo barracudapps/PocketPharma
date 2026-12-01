@@ -21,6 +21,8 @@ tauri-plugin-notification = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
+# Local exchange with Health Connect / HealthKit (desktop: "unsupported").
+tauri-plugin-pp-health = { path = "plugins/pp-health" }
 serde.workspace = true
 serde_json.workspace = true
 tokio = { version = "1", features = ["time", "sync", "rt"] }

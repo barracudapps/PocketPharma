@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Health permissions, the privacy-policy activity and its aliases are declared in the app manifest
+     (src-tauri/gen/android/app/src/main/AndroidManifest.xml) so the app owner sees every health permission in one place. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>
