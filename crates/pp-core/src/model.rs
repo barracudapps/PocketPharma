@@ -55,6 +55,17 @@ pub struct Settings {
     pub sam_licence_accepted: bool,
     pub country: String,
     pub theme: Theme,
+    /// User allows reading weight and height from the phone's health store
+    /// (Health Connect / Apple Health). Local exchange, nothing goes online.
+    #[serde(default)]
+    pub health_read_consent: bool,
+    /// User allows writing weight to the phone's health store.
+    #[serde(default)]
+    pub health_write_consent: bool,
+    /// User allows reading medical records (allergies, conditions, medications,
+    /// vaccines) from the phone's health store.
+    #[serde(default)]
+    pub health_records_consent: bool,
 }
 
 impl Default for Settings {
@@ -71,6 +82,9 @@ impl Default for Settings {
             sam_licence_accepted: false,
             country: "BE".into(),
             theme: Theme::System,
+            health_read_consent: false,
+            health_write_consent: false,
+            health_records_consent: false,
         }
     }
 }

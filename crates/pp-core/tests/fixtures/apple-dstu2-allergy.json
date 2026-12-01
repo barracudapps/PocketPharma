@@ -1,0 +1,8 @@
+{
+  "resourceType": "AllergyIntolerance",
+  "id": "apple-dstu2-1",
+  "status": "active",
+  "substance": { "coding": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "1191", "display": "Aspirin" }] },
+  "patient": { "reference": "Patient/apple-patient" },
+  "criticality": "CRITL"
+}
