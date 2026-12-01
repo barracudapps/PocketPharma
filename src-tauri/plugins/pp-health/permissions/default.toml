@@ -1,0 +1,18 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = """
+Lets the PocketPharma UI ask the phone's health store (Health Connect on
+Android, HealthKit on iOS) for its state, ask the user for permission, read
+weight, height and medical records, write weight and open the store's
+settings. Every call is a local exchange with another app on the same phone;
+nothing is sent to a server. On desktop the commands report "unsupported".
+"""
+permissions = [
+  "allow-status",
+  "allow-request-permissions",
+  "allow-read",
+  "allow-write-weight",
+  "allow-open-settings",
+  "allow-open-store",
+]

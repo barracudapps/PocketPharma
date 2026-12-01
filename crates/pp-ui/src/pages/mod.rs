@@ -1,4 +1,5 @@
 pub mod contacts;
+pub mod health;
 pub mod home;
 pub mod item;
 pub mod map;

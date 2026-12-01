@@ -14,6 +14,14 @@ Justification (Apple's definition: "collect" = transmit data off the device in a
 - No analytics, advertising, attribution or crash-reporting SDKs. No tracking: **no ATT prompt**, no `NSUserTrackingUsageDescription`, "Tracking = No".
 - Optional map look-ups (OpenStreetMap tiles, Overpass, Nominatim) are sent directly from the device to open services after in-app consent; the publisher receives nothing. If App Review disagrees, the fallback is to declare *Coarse Location -> App Functionality -> not linked to identity -> not used for tracking*; nothing else.
 
+## HealthKit (optional "Health apps" screen)
+
+- Result of the nutrition label stays **Data Not Collected**: HealthKit data is read and written on the device only and never transmitted off it ("collect" means transmitting off the device). Do not tick Health & Fitness.
+- Capabilities to enable on the App ID (developer portal) and in the profile: **HealthKit** and, for clinical records, **HealthKit > Health Records** (entitlements `com.apple.developer.healthkit` and `com.apple.developer.healthkit.access = health-records`, already in `project.yml`). Apple may ask for a justification for Health Records.
+- Info.plist strings (English, `src-tauri/Info.ios.plist`): `NSHealthShareUsageDescription`, `NSHealthUpdateUsageDescription`, `NSHealthClinicalHealthRecordsShareUsageDescription`.
+- App Store Connect: tick that the app uses HealthKit (App Information); Guideline 5.1.3 (health data): no advertising or data-mining use, no storing in iCloud, no disclosure to third parties - all true.
+- Privacy manifest: no new tracking; HealthKit needs no required-reason API entry.
+
 ## Privacy manifest (`PrivacyInfo.xcprivacy`)
 `NSPrivacyTracking = false`; no tracking domains; no collected data types; declare required-reason APIs only if the build uses them (e.g. file timestamp, user defaults, disk space) with the reason codes Xcode reports.
 
@@ -36,6 +44,7 @@ Answer the questionnaire truthfully: no violence, no mature content, no gambling
 > - Location is optional (centre the map, nearby pharmacies); an address can be typed instead. The map asks for consent before the first online look-up.
 > - Data is local and encrypted (Argon2id + XChaCha20-Poly1305). A forgotten PIN cannot be recovered, by design; the app offers encrypted backups and "Erase everything".
 > - Sharing creates codes/files that the **user** sends by SMS/e-mail/QR; the app does not transmit anything itself.
+> - **HealthKit (optional, off by default):** Settings > Health apps (or the heart button on a household member) lets the user import weight, height and, where Apple Health Records is available, allergies, conditions, medications and vaccines, and save a weight to Apple Health, only after switching an option on and accepting Apple's permission sheet, and only when tapping a button. Data stays on the device (encrypted vault) and is never sent to a server, used for advertising or stored in iCloud. The same screen exports/imports a standard HL7 FHIR (IPS) file the user saves or opens with the system file dialog. To test: choose the "Personal" profile, open Settings > Health apps; with no Health data the screen shows "nothing found".
 >
 > Support / contact: barracudapps@gmail.com
 

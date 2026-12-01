@@ -226,3 +226,103 @@ pub fn open_sms(number: String, body: String) {
         let _ = openSms(&number, &body).await;
     });
 }
+
+// ---- Health stores (Health Connect / HealthKit): local, opt-in, via the pp-health plugin.
+
+#[wasm_bindgen(module = "/js/bridge.js")]
+extern "C" {
+    #[wasm_bindgen(catch)]
+    async fn healthStatus() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn healthRequest(kinds_json: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn healthRead(kinds_json: &str, days: u32) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn healthWriteWeight(kg: f64, time_ms: f64) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn healthOpenSettings() -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch)]
+    async fn healthOpenStore() -> Result<JsValue, JsValue>;
+}
+
+/// Answer of the plugin's `status` / `request_permissions`.
+#[derive(Clone, Debug, Default, PartialEq, serde::Deserialize)]
+#[serde(default)]
+pub struct HealthStatus {
+    /// `available`, `not_installed`, `update_required` or `unsupported` (empty before the first answer).
+    pub state: String,
+    /// `health_connect`, `healthkit` or `none`.
+    pub store: String,
+    /// Medical records (FHIR) can be read on this phone.
+    pub records: bool,
+    /// Permission kinds in force: `weight_read`, `height_read`, `weight_write`, `records_read`.
+    pub granted: Vec<String>,
+}
+
+impl HealthStatus {
+    pub fn is_available(&self) -> bool {
+        self.state == "available"
+    }
+    pub fn has(&self, kind: &str) -> bool {
+        self.granted.iter().any(|k| k == kind)
+    }
+}
+
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+#[serde(default)]
+pub struct HealthSample {
+    /// Epoch milliseconds.
+    pub ms: f64,
+    /// kg (weight) or cm (height).
+    pub value: f64,
+}
+
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+#[serde(default)]
+pub struct HealthData {
+    pub weights: Vec<HealthSample>,
+    pub heights: Vec<HealthSample>,
+    /// FHIR resources as JSON text.
+    pub records: Vec<String>,
+}
+
+pub async fn health_status() -> HealthStatus {
+    healthStatus()
+        .await
+        .ok()
+        .and_then(js_string)
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default()
+}
+
+/// Ask the OS for the permissions behind `kinds`; the answer is the new status.
+pub async fn health_request(kinds: &[&str]) -> Option<HealthStatus> {
+    let json = serde_json::to_string(kinds).ok()?;
+    let s = healthRequest(&json).await.ok().and_then(js_string)?;
+    serde_json::from_str(&s).ok()
+}
+
+pub async fn health_read(kinds: &[&str], days: u32) -> Option<HealthData> {
+    let json = serde_json::to_string(kinds).ok()?;
+    let s = healthRead(&json, days).await.ok().and_then(js_string)?;
+    serde_json::from_str(&s).ok()
+}
+
+pub async fn health_write_weight(kg: f64, time_ms: f64) -> bool {
+    healthWriteWeight(kg, time_ms)
+        .await
+        .map(|v| v.is_truthy())
+        .unwrap_or(false)
+}
+
+pub fn health_open_settings() {
+    wasm_bindgen_futures::spawn_local(async {
+        let _ = healthOpenSettings().await;
+    });
+}
+
+pub fn health_open_store() {
+    wasm_bindgen_futures::spawn_local(async {
+        let _ = healthOpenStore().await;
+    });
+}

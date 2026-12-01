@@ -8,6 +8,12 @@
 	<string>Choose a photo of a medicine box. It is stored encrypted on this device only.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your approximate position is used only when you open the map, to find nearby pharmacies, hospitals and doctors.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>PocketPharma can read your weight and height from Apple Health, only when you ask it to on the Health apps screen. They are stored encrypted on this device only and never sent to a server.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>PocketPharma can save your weight in Apple Health, only when you ask it to on the Health apps screen.</string>
+	<key>NSHealthClinicalHealthRecordsShareUsageDescription</key>
+	<string>PocketPharma can read your health records (allergies, conditions, medications, vaccines) from Apple Health, only when you ask it to on the Health apps screen. They are stored encrypted on this device only and never sent to a server.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDevelopmentRegion</key>

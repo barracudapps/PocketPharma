@@ -3576,6 +3576,7 @@ dependencies = [
  "tauri-plugin-geolocation",
  "tauri-plugin-notification",
  "tauri-plugin-opener",
+ "tauri-plugin-pp-health",
  "tauri-plugin-process",
  "tauri-plugin-updater",
  "time",
@@ -5243,6 +5244,17 @@ dependencies = [
  "url",
  "windows",
  "zbus 5.19.0",
+]
+
+[[package]]
+name = "tauri-plugin-pp-health"
+version = "1.0.3"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-plugin",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

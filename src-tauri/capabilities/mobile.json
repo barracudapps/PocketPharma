@@ -1,11 +1,12 @@
 {
   "$schema": "../gen/schemas/mobile-schema.json",
   "identifier": "mobile",
-  "description": "Camera barcode scanner and geolocation (mobile only)",
+  "description": "Camera barcode scanner, geolocation and health store exchange (mobile only)",
   "windows": ["main"],
   "platforms": ["android", "iOS"],
   "permissions": [
     "barcode-scanner:default",
-    "geolocation:default"
+    "geolocation:default",
+    "pp-health:default"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "resourceType": "AllergyIntolerance",
+  "id": "hc-allergy-1",
+  "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical", "code": "active" }] },
+  "verificationStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification", "code": "confirmed" }] },
+  "code": { "text": "Shellfish", "coding": [{ "system": "http://snomed.info/sct", "code": "300913006", "display": "Shellfish allergy" }] },
+  "patient": { "reference": "Patient/hc-patient" },
+  "reaction": [{ "manifestation": [{ "text": "Hives" }] }]
+}

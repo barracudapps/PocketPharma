@@ -7,7 +7,7 @@ use pp_core::model::{new_id, Person};
 use crate::components::{
     parse_f64, Confirm, Empty, Icon, Modal, PageHeader, TextArea, TextField, Toggle,
 };
-use crate::state::{fmt_num, now, state, tr, tr_now, trf};
+use crate::state::{fmt_num, now, state, tr, tr_now, trf, Page};
 use pp_core::kb::kb;
 
 /// Accessible preset colours (white text on each is >= 4.5:1) with their name keys.
@@ -219,6 +219,7 @@ pub fn PeoplePage() -> impl IntoView {
                             let is_self = p.is_self;
                             let weight_kg = p.weight_kg;
                             let p_edit = p.clone();
+                            let (health_id, health_name) = (p.id.clone(), p.name.clone());
                             let (pid, pname) = (p.id.clone(), p.name.clone());
                             view! {
                                 <li class="list-item">
@@ -236,6 +237,10 @@ pub fn PeoplePage() -> impl IntoView {
                                             {is_self.then(|| view! { <span class="badge badge-info">{move || tr("people.me")}</span> })}
                                         </div>
                                         <div class="row gap">
+                                            <button class="icon-btn" type="button" aria-label=move || format!("{}: {}", tr("health.title"), health_name.clone())
+                                                on:click={ let id = health_id.clone(); move |_| st.go(Page::HealthSync(id.clone())) }>
+                                                <Icon name="heart"/>
+                                            </button>
                                             <button class="icon-btn" type="button" aria-label=move || format!("{} {}", tr("common.edit"), p_edit.name)
                                                 on:click={ let p = p.clone(); move |_| start_edit(Some(p.clone())) }>
                                                 <Icon name="file"/>

@@ -435,3 +435,33 @@ export async function openSms(number, body) {
   const n = String(number).replace(/[^0-9+]/g, "");
   return openUrl(`sms:${n}${ios ? "&" : "?"}body=${encodeURIComponent(body)}`);
 }
+
+// ---- Health stores: Health Connect (Android) and HealthKit (iOS). Local, opt-in, never in the background.
+// Plugin: src-tauri/plugins/pp-health. Every function returns a JSON string (or null on failure).
+const NO_HEALTH = { state: "unsupported", store: "none", records: false, granted: [] };
+async function healthCall(cmd, args) {
+  if (!isTauri() || !(await isMobile())) return null;
+  return invoke("plugin:pp-health|" + cmd, args || {});
+}
+export async function healthStatus() {
+  try { return JSON.stringify((await healthCall("status")) || NO_HEALTH); }
+  catch (e) { console.warn("health status", e); return JSON.stringify(NO_HEALTH); }
+}
+export async function healthRequest(kindsJson) {
+  try { return JSON.stringify(await healthCall("request_permissions", { kinds: JSON.parse(kindsJson) })); }
+  catch (e) { console.warn("health permissions", e); return null; }
+}
+export async function healthRead(kindsJson, days) {
+  try { return JSON.stringify(await healthCall("read", { kinds: JSON.parse(kindsJson), days })); }
+  catch (e) { console.warn("health read", e); return null; }
+}
+export async function healthWriteWeight(kg, timeMs) {
+  try { await healthCall("write_weight", { kg, timeMs }); return true; }
+  catch (e) { console.warn("health write", e); return false; }
+}
+export async function healthOpenSettings() {
+  try { await healthCall("open_settings"); return true; } catch (e) { console.warn(e); return false; }
+}
+export async function healthOpenStore() {
+  try { await healthCall("open_store"); return true; } catch (e) { console.warn(e); return false; }
+}

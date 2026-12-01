@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		07DBAFCEF47AFFDAF3DD8054 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E9853F579D4366E789656CE0 /* Assets.xcassets */; };
+		23731750F4CB6CF45FD09563 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1B9EBDE703041B79B4AE46 /* HealthKit.framework */; };
 		251B0017D73321F41FCFCDD6 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 52BFD063F3A74AC9F0A550F0 /* QuartzCore.framework */; };
 		2E5CBB16A27E8CCE682DDF36 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC11B1EEEB5E8FA052A907DA /* Security.framework */; };
 		516308ACA263E77E6FC2149C /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B1E1EBB0450070C1B2682F8 /* MetalKit.framework */; };
@@ -23,6 +24,7 @@
 
 /* Begin PBXFileReference section */
 		1B1E1EBB0450070C1B2682F8 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		1C1B9EBDE703041B79B4AE46 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		227211FFCE1E4FC0BB57DE22 /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
 		3BEEDC814AC9F12E499C392B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3F329DFD878BDCD3D246540C /* main.rs */ = {isa = PBXFileReference; path = main.rs; sourceTree = "<group>"; };
@@ -49,6 +51,7 @@
 			files = (
 				F727D15516524164C0E34071 /* libapp.a in Frameworks */,
 				5B311A08D850543973B2512F /* CoreGraphics.framework in Frameworks */,
+				23731750F4CB6CF45FD09563 /* HealthKit.framework in Frameworks */,
 				84DBC8DBDCEE545D22A475CA /* Metal.framework in Frameworks */,
 				516308ACA263E77E6FC2149C /* MetalKit.framework in Frameworks */,
 				251B0017D73321F41FCFCDD6 /* QuartzCore.framework in Frameworks */,
@@ -81,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				B8B15AEFCC3872622424293E /* CoreGraphics.framework */,
+				1C1B9EBDE703041B79B4AE46 /* HealthKit.framework */,
 				582B912477816666C92484EA /* libapp.a */,
 				E23150D110D5B2FF8E39F8C4 /* Metal.framework */,
 				1B1E1EBB0450070C1B2682F8 /* MetalKit.framework */,
@@ -332,11 +336,10 @@
 				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.barracudapps.pocketpharma;
-				PRODUCT_NAME = "PocketPharma";
+				PRODUCT_NAME = PocketPharma;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALID_ARCHS = arm64;
-				DEVELOPMENT_TEAM = "7U7XMRJ53W";
 			};
 			name = debug;
 		};
@@ -427,11 +430,10 @@
 				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.barracudapps.pocketpharma;
-				PRODUCT_NAME = "PocketPharma";
+				PRODUCT_NAME = PocketPharma;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALID_ARCHS = arm64;
-				DEVELOPMENT_TEAM = "7U7XMRJ53W";
 			};
 			name = release;
 		};

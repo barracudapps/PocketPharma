@@ -4,6 +4,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- **Health apps** (optional, off by default, everything stays on the device): import weight and height (and, where the phone supports it, allergies, health problems, medicines and vaccines) from Health Connect (Android) or Apple Health, save the weight there, and export or import a standard HL7 FHIR (International Patient Summary) file to exchange a medical summary with other health apps. Each direction has its own switch, nothing is merged before you tick it, and nothing is ever sent to a server. Reachable from Settings and from each household member.
+
 ## [1.0.3] - 2026-12-01
 
 ### Added

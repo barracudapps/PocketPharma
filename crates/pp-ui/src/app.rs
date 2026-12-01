@@ -151,6 +151,7 @@ fn Shell() -> impl IntoView {
                     Page::Sos => view! { <pages::sos::SosPage/> }.into_any(),
                     Page::SosText => view! { <pages::sos::SosTextPage/> }.into_any(),
                     Page::FirstAid(id) => view! { <pages::sos::FirstAidPage id=id/> }.into_any(),
+                    Page::HealthSync(id) => view! { <pages::health::HealthSyncPage id=id/> }.into_any(),
                 }
             }}
         </main>
@@ -192,6 +193,7 @@ fn BottomNav() -> impl IntoView {
             | Page::Map
             | Page::Sos
             | Page::SosText
+            | Page::HealthSync(_)
             | Page::FirstAid(_)
                 if !st.is_pro() =>
             {

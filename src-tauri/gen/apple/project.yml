@@ -60,6 +60,11 @@ targets:
         CFBundleVersion: "1.0.3"
     entitlements:
       path: pocketpharma_iOS/pocketpharma_iOS.entitlements
+      properties:
+        # HealthKit + clinical records (Health apps screen). Needs the HealthKit capability (and "Health Records")
+        # on the App ID in the Apple developer portal; see docs/technical/health-integrations.md.
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: [health-records]
     scheme:
       environmentVariables:
         RUST_BACKTRACE: full
@@ -78,6 +83,7 @@ targets:
       - framework: libapp.a
         embed: false
       - sdk: CoreGraphics.framework
+      - sdk: HealthKit.framework
       - sdk: Metal.framework
       - sdk: MetalKit.framework
       - sdk: QuartzCore.framework

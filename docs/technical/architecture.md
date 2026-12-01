@@ -60,6 +60,7 @@ The UI talks to the host with `invoke`. Commands (implemented in `src-tauri/src`
 | `vault_write` | Persist the encrypted string atomically (write to a temporary file, then rename over the old file). |
 | `vault_wipe` | Delete the vault file(s) (erase everything, device transfer wipe). |
 | `app_info` | Version, platform, build information. |
+| `plugin:pp-health\|*` | Local exchange with Health Connect / HealthKit (mobile only, user-initiated, opt-in): [health-integrations](health-integrations.md). |
 | `save_text_file` / `open_text_file` | Export backups, JSON export and `PPT1` transfer files; import them. |
 | `schedule_reminders` | Replace the OS-scheduled notifications with the list computed by `schedule::upcoming_reminders` (mobile: next 48 h). |
 | `notify_now` | Immediate notification (desktop/web while running). |
