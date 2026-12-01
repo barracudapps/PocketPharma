@@ -1,0 +1,280 @@
+{
+  "_source": "Weight-based dosing taken from official EU/EEA summaries of product characteristics (SmPC, section 4.2, with 4.4 for maximum-dose statements): FAMHP/AFMPS (Belgium), ANSM/BDPM (France), AEMPS CIMA (Spain), Fachinformation (Germany), with MHRA/EMC (UK) used as cross-check and, for loratadine only, as primary source. Where national texts differ, the most conservative value is used and the alternative is recorded in docs/technical/clinical-data.md. Checked 2026-12-01. General information from leaflets, not medical advice; a pharmacist must review this file before release. Conventions: weights in kg, doses in mg of active substance, intervals in hours. A band matches when min_kg <= weight <= max_kg (min_kg_exclusive / from_weight_exclusive = true means strictly greater). The adult block wins from from_weight_kg (and from_age_years when present); per_kg applies below it. When per_kg and bands both exist, use the band's dose and the stricter of the two daily limits. A per_kg block without dose_mg_per_kg is a ceiling only (no dose is calculated). A weight inside the stated limits that no band covers means: show no dose, advise a pharmacist.",
+  "_reviewed": "2026-12-01",
+  "ingredients": [
+    {
+      "id": "paracetamol",
+      "route": "oral",
+      "per_kg": {
+        "dose_mg_per_kg": 15,
+        "interval_h_min": 6,
+        "max_doses_per_day": 4,
+        "max_mg_per_kg_day": 60,
+        "max_mg_day_cap": 2000,
+        "max_single_mg_cap": 750
+      },
+      "applies": {
+        "min_weight_kg": 4,
+        "max_weight_kg": 50,
+        "min_age_months": 3
+      },
+      "adult": {
+        "from_weight_kg": 50,
+        "dose_mg": 500,
+        "dose_mg_max": 1000,
+        "interval_h_min": 4,
+        "max_doses_per_day_at_dose_max": 3,
+        "max_mg_day": 3000
+      },
+      "notes": [
+        "liver_severe:contraindicated",
+        "dose.under_3_months",
+        "dose.paracetamol_60_per_kg",
+        "dose.paracetamol_max_3g",
+        "dose.adult_1g_three_times",
+        "dose.paracetamol_liver_2g",
+        "dose.paracetamol_jaundice",
+        "dose.round_to_device"
+      ],
+      "source_url": "https://app.fagg-afmps.be/pharma-status/api/files/62bc70d21e5c015ab3f13935",
+      "source": "SmPC sections 4.2/4.4, DAFALGAN Pediatrique 30 mg/ml solution buvable, Belgium (FAMHP/AFMPS), text approved 10/2025: children 3-50 kg 15 mg/kg every 6 h, maximum 60 mg/kg/24 h, minimum interval 6 h; adults and adolescents 33-50 kg maximum 60 mg/kg and 2 g/day; from 50 kg 500 mg-1 g up to 3 times a day, 4 g/day limited to 4 weeks, otherwise 3 g/day. Checked 2026-12-01.",
+      "cross_checks": [
+        {
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66477582/extrait",
+          "source": "BDPM/ANSM RCP Doliprane 2.4% suspension buvable, 4.2: about 60 mg/kg/day, 15 mg/kg per dose every 6 h, maximum 4 doses/day, children 3-26 kg; 4.4: absolute limit 80 mg/kg/day under 40 kg, 3 g/day for 41-50 kg, 4 g/day above 50 kg (RCP updated 05/10/2026)"
+        },
+        {
+          "url": "https://cima.aemps.es/cima/dochtml/ft/58157/FichaTecnica_58157.html",
+          "source": "AEMPS CIMA ficha tecnica Efferalgan pediatrico 30 mg/ml, 4.2: 60 mg/kg/day, 15 mg/kg per dose, minimum 6 h, maximum 4 doses/day, 4-32 kg, under 2 years only under medical supervision (01/2025)"
+        },
+        {
+          "url": "https://www.medicines.org.uk/emc/product/6634/smpc",
+          "source": "EMC Calpol Infant 120 mg/5 ml, 4.2: age bands, 4 doses/24 h, at least 4 h apart, 2-3 months only if over 4 kg and born after 37 weeks (revised 01/09/2026)"
+        },
+        {
+          "url": "https://www.medicines.org.uk/emc/product/5164/smpc",
+          "source": "EMC Paracetamol 500 mg tablets, 4.2: adults 2 tablets every 4 h, up to 8 tablets (4 g)/24 h (revised 24/01/2025)"
+        }
+      ]
+    },
+    {
+      "id": "paracetamol",
+      "route": "rectal",
+      "per_kg": {
+        "dose_mg_per_kg": 15,
+        "interval_h_min": 6,
+        "max_doses_per_day": 4,
+        "max_mg_per_kg_day": 60,
+        "max_mg_day_cap": 400,
+        "max_single_mg_cap": 100
+      },
+      "applies": {
+        "min_weight_kg": 4,
+        "max_weight_kg": 8,
+        "min_age_months": 3
+      },
+      "bands": [
+        {
+          "min_kg": 3,
+          "max_kg": 4,
+          "age_hint": "birth to 1 month",
+          "dose_mg": 50,
+          "interval_h_min": 6,
+          "max_per_day": 4
+        },
+        {
+          "min_kg": 5,
+          "max_kg": 8,
+          "age_hint": "2 to 9 months",
+          "dose_mg": 100,
+          "interval_h_min": 6,
+          "max_per_day": 4
+        }
+      ],
+      "notes": [
+        "dose.under_3_months",
+        "dose.rectal_short",
+        "dose.band_gap",
+        "dose.paracetamol_60_per_kg"
+      ],
+      "source_url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66057393/extrait",
+      "source": "SmPC (RCP) section 4.2, DOLIPRANE 100 mg suppositoire secable, France (ANSM/BDPM), RCP updated 20/06/2025: about 60 mg/kg/day in 4 doses of about 15 mg/kg every 6 h; 3-4 kg 50 mg (half suppository), 5-8 kg 100 mg, repeat after 6 h, at most 4 per day; rectal route not more than 4 times/day, as short as possible, not with diarrhoea. Checked 2026-12-01.",
+      "cross_checks": [
+        {
+          "url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0301246.htm",
+          "source": "ANSM RCP Doliprane 100 mg suppositoire, same weight bands (version dated 26/07/2017)"
+        }
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "route": "oral",
+      "per_kg": {
+        "dose_mg_per_kg": 10,
+        "dose_mg_per_kg_min": 7,
+        "interval_h_min": 6,
+        "max_doses_per_day": 3,
+        "max_mg_per_kg_day": 30,
+        "max_mg_day_cap": 1200,
+        "max_single_mg_cap": 400
+      },
+      "applies": {
+        "min_weight_kg": 6,
+        "max_weight_kg": 40,
+        "min_age_months": 3
+      },
+      "adult": {
+        "from_weight_kg": 40,
+        "from_age_years": 12,
+        "dose_mg": 200,
+        "dose_mg_max": 400,
+        "interval_h_min": 6,
+        "max_mg_day": 1200
+      },
+      "bands": [
+        {
+          "min_kg": 14,
+          "max_kg": 15,
+          "age_hint": "2-3 years",
+          "dose_mg": 100,
+          "interval_h_min": 6,
+          "max_per_day": 3
+        },
+        {
+          "min_kg": 16,
+          "max_kg": 20,
+          "age_hint": "4-6 years",
+          "dose_mg": 150,
+          "interval_h_min": 6,
+          "max_per_day": 3
+        },
+        {
+          "min_kg": 21,
+          "max_kg": 28,
+          "age_hint": "7-9 years",
+          "dose_mg": 200,
+          "interval_h_min": 6,
+          "max_per_day": 3
+        },
+        {
+          "min_kg": 29,
+          "max_kg": 40,
+          "age_hint": "10-12 years",
+          "dose_mg": 300,
+          "interval_h_min": 6,
+          "max_per_day": 3
+        }
+      ],
+      "notes": [
+        "pregnancy_t3:contraindicated",
+        "kidney_severe:contraindicated",
+        "liver_severe:contraindicated",
+        "breastfeeding:caution",
+        "dose.under_3_months",
+        "dose.ibuprofen_infant_24h",
+        "dose.ibuprofen_3_days",
+        "dose.ibuprofen_with_food",
+        "dose.round_to_device",
+        "dose.band_gap"
+      ],
+      "source_url": "https://app.fagg-afmps.be/pharma-status/api/files/62bc6fd31e5c015ab3ef64ca",
+      "source": "SmPC section 4.2, NUROFEN pour Enfants sans sucre 2% (20 mg/ml) suspension buvable, Belgium (FAMHP/AFMPS), text approved 09/2026: from 3 months and at least 6 kg, 7-10 mg/kg 3-4 times a day, not above 30 mg/kg/day, doses about every 6-8 h, 1 graduation (0.5 ml) = 10 mg = 1 kg; spoon table 14-15 kg 5 ml, 16-20 kg 7.5 ml, 21-28 kg 10 ml, 29-40 kg 15 ml (= 100/150/200/300 mg). Adult values: SmPC Nurofen Minicaps 400 mg, Belgium, approved 11/2025 (adults and adolescents over 40 kg, 12 years and older, at least 6 h apart, maximum 3 x 400 mg = 1200 mg/24 h). Checked 2026-12-01.",
+      "cross_checks": [
+        {
+          "url": "https://app.fagg-afmps.be/pharma-status/api/files/64c3b728cf8faa692ba40cd4",
+          "source": "FAMHP SmPC Nurofen Minicaps 400 mg capsules molles, 4.2: over 40 kg (12 years and older), interval at least 6 h, maximum 1200 mg/24 h (approved 11/2025)"
+        },
+        {
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67510932/extrait",
+          "source": "BDPM RCP Nurofenpro 20 mg/ml Enfants et Nourrissons (now archived), 4.2: 10 mg/kg per dose, 20-30 mg/kg/day in 3 doses at 8 h intervals, not above 30 mg/kg/day, over 5 kg and 3 months (RCP updated 17/10/2024)"
+        },
+        {
+          "url": "https://www.medicines.org.uk/emc/product/396/smpc",
+          "source": "EMC Nurofen for Children Orange 3 months-12 years, 4.2: 20-30 mg/kg/day, 6-8 h intervals, up to 3 doses/24 h, not under 5 kg (revised 06/02/2025)"
+        },
+        {
+          "url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+          "source": "EMC Nurofen 200 mg tablets, 4.2: 1-2 tablets up to 3 times a day, at least 4 h apart, maximum 6 tablets/24 h, not under 12 years (revised 16/06/2026)"
+        }
+      ]
+    },
+    {
+      "id": "loratadine",
+      "route": "oral",
+      "applies": {
+        "min_age_months": 24
+      },
+      "adult": {
+        "from_weight_kg": 30,
+        "from_weight_exclusive": true,
+        "dose_mg": 10,
+        "interval_h_min": 24,
+        "max_doses_per_day": 1,
+        "max_mg_day": 10
+      },
+      "bands": [
+        {
+          "min_kg": 0,
+          "max_kg": 30,
+          "age_hint": "2-12 years",
+          "dose_mg": 5,
+          "interval_h_min": 24,
+          "max_per_day": 1
+        }
+      ],
+      "notes": [
+        "dose.loratadine_weight",
+        "dose.loratadine_tablet"
+      ],
+      "source_url": "https://www.medicines.org.uk/emc/product/13696/smpc",
+      "source": "SmPC section 4.2, Clarityn Allergy 1 mg/ml Syrup (loratadine), EMC (MHRA), revised 12/06/2025: adults and children over 12 years 10 mg once daily; children 2-12 years by body weight: over 30 kg 10 mg once daily, 30 kg or less 5 mg once daily; not established under 2 years. Checked 2026-12-01. No EU national loratadine SmPC could be read in full during this work (the AEMPS CIMA FT 59141 and the Belgian leaflet were seen only as search extracts and agree on the weight threshold): replace or confirm this source with a Belgian or French SmPC at pharmacist review.",
+      "cross_checks": [
+        {
+          "url": "https://www.medicines.org.uk/emc/product/3505/smpc",
+          "source": "EMC Clarityn Allergy 10 mg tablets, 4.2: tablet only for adults and children 6 years and older over 30 kg, one tablet once daily (revised 28/08/2018)"
+        }
+      ]
+    },
+    {
+      "id": "dimenhydrinate",
+      "route": "oral",
+      "per_kg": {
+        "interval_h_min": 6,
+        "max_mg_per_kg_day": 5,
+        "max_mg_day_cap": 400,
+        "max_single_mg_cap": 100
+      },
+      "applies": {
+        "min_weight_kg": 30,
+        "min_age_months": 72
+      },
+      "adult": {
+        "from_weight_kg": 56,
+        "from_age_years": 14,
+        "dose_mg": 50,
+        "dose_mg_max": 100,
+        "interval_h_min": 6,
+        "max_doses_per_day": 4,
+        "max_mg_day": 400
+      },
+      "bands": [
+        {
+          "min_kg": 30,
+          "min_kg_exclusive": true,
+          "max_kg": 55,
+          "age_hint": "6-14 years, over 30 kg",
+          "dose_mg": 50,
+          "interval_h_min": 6,
+          "max_per_day": 3
+        }
+      ],
+      "notes": [
+        "dose.dimenhydrinate_5mg_kg",
+        "dose.dimenhydrinate_overdose_young",
+        "dose.band_gap"
+      ],
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Fachinformation (SmPC) section 4.2, Vomex A Dragees 50 mg (dimenhydrinate), Germany, status 12/2020: dosing should follow body weight, in general not above 5 mg/kg/day; children and adolescents 6-14 years over 30 kg 1-3 tablets (50-150 mg) a day, maximum 150 mg; adults and adolescents over 14 years (over 56 kg) 1-4 times 1-2 tablets, 50-400 mg a day, maximum 400 mg; at least 6 h between doses; section 4.3: not under 6 kg. Checked 2026-12-01."
+    }
+  ]
+}

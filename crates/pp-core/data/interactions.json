@@ -1,0 +1,1376 @@
+{
+  "_source": "Interaction rules between the 25 knowledge-base ingredients and common household drug classes, taken from section 4.5 (and 4.3/4.4 where the SmPC states a contraindication or a warning) of official product information: ANSM/BDPM (France), FAMHP/AFMPS (Belgium), Fachinformation (Germany), with MHRA/EMC (UK) as cross-check or primary where noted in each rule. Checked 2026-12-01. Only interactions stated in the SmPC are included; none is inferred from pharmacology alone, except where a rule says 'class analogy'. General information, not medical advice; a pharmacist must review this file before release. Matching: classes are matched by ATC prefix (startswith, case-insensitive) when the item has an ATC code, otherwise by accent-folded lower-case substring of the names list against the item name and ingredient names. Optional class fields: atc_excludes (ATC prefixes that veto a match), name_excludes (substrings in the item name that veto a name match), kind='substance_not_medicine' (match on declared condition, not on items), note. A rule is symmetric (a and b can be swapped). 'ingredient:<id>' is a kb ingredient id. A rule never pairs an item with itself; 'duplicate' rules need two different items. Optional rule field 'also': a third class that must also be present (triple whammy). Severity order for display: contraindicated > avoid > caution; 'duplicate' is shown as its own kind of alert.",
+  "_reviewed": "2026-12-01",
+  "classes": [
+    {
+      "id": "vka",
+      "atc_prefixes": [
+        "B01AA"
+      ],
+      "names": [
+        "warfarin",
+        "warfarine",
+        "warfarina",
+        "coumadin",
+        "marevan",
+        "acenocoumarol",
+        "acenocoumarole",
+        "acenocumarol",
+        "sintrom",
+        "sinthrome",
+        "phenprocoumon",
+        "phenprocoumone",
+        "fenprocumon",
+        "fenprocumone",
+        "marcoumar",
+        "marcumar",
+        "fluindione",
+        "previscan"
+      ]
+    },
+    {
+      "id": "doac",
+      "atc_prefixes": [
+        "B01AE07",
+        "B01AF"
+      ],
+      "names": [
+        "dabigatran",
+        "dabigatran etexilate",
+        "rivaroxaban",
+        "apixaban",
+        "edoxaban",
+        "pradaxa",
+        "xarelto",
+        "eliquis",
+        "lixiana"
+      ]
+    },
+    {
+      "id": "heparin",
+      "atc_prefixes": [
+        "B01AB",
+        "B01AX05"
+      ],
+      "names": [
+        "heparin",
+        "heparine",
+        "heparina",
+        "eparina",
+        "enoxaparin",
+        "enoxaparine",
+        "enoxaparina",
+        "nadroparin",
+        "nadroparine",
+        "nadroparina",
+        "dalteparin",
+        "dalteparine",
+        "dalteparina",
+        "tinzaparin",
+        "tinzaparine",
+        "tinzaparina",
+        "bemiparin",
+        "fondaparinux",
+        "lovenox",
+        "clexane",
+        "fraxiparine",
+        "fragmin",
+        "innohep",
+        "arixtra"
+      ]
+    },
+    {
+      "id": "antiplatelet",
+      "atc_prefixes": [
+        "B01AC"
+      ],
+      "names": [
+        "clopidogrel",
+        "prasugrel",
+        "ticagrelor",
+        "ticlopidine",
+        "ticlopidin",
+        "ticlopidina",
+        "dipyridamole",
+        "dipyridamol",
+        "dipiridamol",
+        "plavix",
+        "efient",
+        "brilique",
+        "brilinta",
+        "iscover",
+        "aggrenox",
+        "persantin"
+      ]
+    },
+    {
+      "id": "aspirin_low",
+      "atc_prefixes": [
+        "B01AC06",
+        "B01AC08"
+      ],
+      "note": "Low-dose aspirin for heart/stroke protection (usually 75-300 mg). Plain analgesic aspirin (N02BA01) is the kb ingredient acetylsalicylic_acid.",
+      "names": [
+        "carbasalate",
+        "carbasalaat",
+        "carbasalato",
+        "kardegic",
+        "ascal",
+        "cardioaspirin",
+        "aspirine protect",
+        "aspirin protect",
+        "aspirina prevent",
+        "aspirin cardio",
+        "thrombo ass",
+        "acide acetylsalicylique 75",
+        "acide acetylsalicylique 100",
+        "acetylsalicylic acid 75",
+        "acetylsalicylic acid 100",
+        "acetylsalicylzuur 80",
+        "acetylsalicylzuur 100",
+        "acido acetilsalicilico 100",
+        "acido acetilsalicilico 75"
+      ]
+    },
+    {
+      "id": "clopidogrel",
+      "atc_prefixes": [
+        "B01AC04"
+      ],
+      "names": [
+        "clopidogrel",
+        "plavix",
+        "iscover",
+        "grepid",
+        "zyllt"
+      ]
+    },
+    {
+      "id": "nsaid",
+      "atc_prefixes": [
+        "M01A",
+        "N02BA",
+        "R02AX01"
+      ],
+      "atc_excludes": [
+        "M02A",
+        "B01AC"
+      ],
+      "name_excludes": [
+        "gel",
+        "creme",
+        "cream",
+        "pommade",
+        "zalf",
+        "salbe",
+        "pomada",
+        "pomata",
+        "emulgel",
+        "spray",
+        "patch",
+        "pleister",
+        "cataplasme",
+        "kardegic",
+        "ascal",
+        "cardio",
+        "protect",
+        "carbasalate",
+        "carbasalaat",
+        "thrombo"
+      ],
+      "note": "Systemic and oral NSAIDs, including analgesic-dose aspirin and flurbiprofen lozenges. Topical diclofenac gel is the separate kb ingredient diclofenac_gel.",
+      "names": [
+        "ibuprofen",
+        "ibuprofene",
+        "ibuprofeno",
+        "dexibuprofen",
+        "dexibuprofene",
+        "dexibuprofeno",
+        "naproxen",
+        "naproxene",
+        "naproxeno",
+        "naproxeen",
+        "diclofenac",
+        "diclofenaco",
+        "ketoprofen",
+        "ketoprofene",
+        "ketoprofeno",
+        "dexketoprofen",
+        "dexketoprofene",
+        "dexketoprofeno",
+        "flurbiprofen",
+        "flurbiprofene",
+        "flurbiprofeno",
+        "indometacin",
+        "indometacine",
+        "indometacina",
+        "indomethacin",
+        "piroxicam",
+        "piroxicame",
+        "meloxicam",
+        "meloxicame",
+        "nimesulide",
+        "nimesulida",
+        "nimesulid",
+        "etoricoxib",
+        "celecoxib",
+        "etodolac",
+        "aceclofenac",
+        "nabumetone",
+        "acide mefenamique",
+        "mefenamic acid",
+        "ketorolac",
+        "acetylsalicylic",
+        "acide acetylsalicylique",
+        "acetylsalicylzuur",
+        "acetylsalicylsaure",
+        "acido acetilsalicilico",
+        "aspirin",
+        "aspirine",
+        "aspirina",
+        "aspro",
+        "nurofen",
+        "advil",
+        "brufen",
+        "spidifen",
+        "algifor",
+        "dolormin",
+        "aspegic",
+        "sedergine",
+        "strepfen",
+        "strefen",
+        "apranax",
+        "naprosyn",
+        "feldene",
+        "mobic",
+        "arcoxia",
+        "celebrex",
+        "surgam",
+        "profenid",
+        "bi-profenid",
+        "ibuprom"
+      ]
+    },
+    {
+      "id": "ssri_snri",
+      "atc_prefixes": [
+        "N06AB",
+        "N06AX16",
+        "N06AX21",
+        "N06AX23"
+      ],
+      "names": [
+        "fluoxetine",
+        "fluoxetina",
+        "fluoxetin",
+        "paroxetine",
+        "paroxetina",
+        "paroxetin",
+        "sertraline",
+        "sertralina",
+        "sertralin",
+        "citalopram",
+        "escitalopram",
+        "fluvoxamine",
+        "fluvoxamina",
+        "fluvoxamin",
+        "venlafaxine",
+        "venlafaxina",
+        "venlafaxin",
+        "duloxetine",
+        "duloxetina",
+        "duloxetin",
+        "desvenlafaxine",
+        "prozac",
+        "seroplex",
+        "cipralex",
+        "zoloft",
+        "deroxat",
+        "seroxat",
+        "effexor",
+        "cymbalta",
+        "floxyfral",
+        "cipramil"
+      ]
+    },
+    {
+      "id": "tca",
+      "atc_prefixes": [
+        "N06AA"
+      ],
+      "names": [
+        "amitriptyline",
+        "amitriptylin",
+        "amitriptilina",
+        "clomipramine",
+        "clomipramin",
+        "clomipramina",
+        "nortriptyline",
+        "nortriptylin",
+        "nortriptilina",
+        "imipramine",
+        "imipramin",
+        "imipramina",
+        "doxepin",
+        "doxepine",
+        "doxepina",
+        "trimipramine",
+        "trimipramin",
+        "dosulepin",
+        "dosulepine",
+        "maprotiline",
+        "lofepramine",
+        "laroxyl",
+        "tryptizol",
+        "anafranil",
+        "saroten",
+        "tofranil"
+      ]
+    },
+    {
+      "id": "maoi",
+      "atc_prefixes": [
+        "N06AF",
+        "N06AG",
+        "N04BD"
+      ],
+      "names": [
+        "phenelzine",
+        "tranylcypromine",
+        "tranilcipromina",
+        "moclobemide",
+        "moclobemid",
+        "moclobemida",
+        "selegiline",
+        "selegilin",
+        "selegilina",
+        "rasagiline",
+        "rasagilin",
+        "rasagilina",
+        "safinamide",
+        "iproniazide",
+        "isocarboxazid",
+        "aurorix",
+        "parnate",
+        "azilect",
+        "xadago"
+      ]
+    },
+    {
+      "id": "lithium",
+      "atc_prefixes": [
+        "N05AN01"
+      ],
+      "names": [
+        "lithium",
+        "litio",
+        "lithiumcarbonaat",
+        "lithiumcarbonat",
+        "lithiumcarbonate",
+        "carbolithium",
+        "teralithe",
+        "priadel",
+        "camcolit",
+        "litarex",
+        "plenur",
+        "quilonorm"
+      ]
+    },
+    {
+      "id": "methotrexate",
+      "atc_prefixes": [
+        "L01BA01",
+        "L04AX03"
+      ],
+      "names": [
+        "methotrexate",
+        "methotrexat",
+        "methotrexaat",
+        "metotrexato",
+        "metotrexat",
+        "metoject",
+        "ledertrexate",
+        "novatrex",
+        "imeth",
+        "trexall",
+        "nordimet",
+        "otrexup"
+      ]
+    },
+    {
+      "id": "ace_arb",
+      "atc_prefixes": [
+        "C09"
+      ],
+      "names": [
+        "ramipril",
+        "enalapril",
+        "lisinopril",
+        "perindopril",
+        "captopril",
+        "quinapril",
+        "benazepril",
+        "fosinopril",
+        "trandolapril",
+        "zofenopril",
+        "imidapril",
+        "losartan",
+        "valsartan",
+        "irbesartan",
+        "candesartan",
+        "telmisartan",
+        "olmesartan",
+        "eprosartan",
+        "azilsartan",
+        "sacubitril",
+        "aliskiren",
+        "triatec",
+        "coversyl",
+        "zestril",
+        "cozaar",
+        "diovan",
+        "aprovel",
+        "atacand",
+        "micardis"
+      ]
+    },
+    {
+      "id": "diuretic",
+      "atc_prefixes": [
+        "C03",
+        "C09BA",
+        "C09DA"
+      ],
+      "names": [
+        "furosemide",
+        "furosemid",
+        "furosemida",
+        "frusemide",
+        "torasemide",
+        "torasemid",
+        "torasemida",
+        "bumetanide",
+        "bumetanid",
+        "hydrochlorothiazide",
+        "hydrochlorothiazid",
+        "hidroclorotiazida",
+        "idroclorotiazide",
+        "chlorthalidone",
+        "chlortalidon",
+        "clortalidona",
+        "clortalidone",
+        "indapamide",
+        "indapamid",
+        "indapamida",
+        "spironolactone",
+        "spironolacton",
+        "espironolactona",
+        "spironolattone",
+        "eplerenone",
+        "eplerenon",
+        "amiloride",
+        "amilorida",
+        "triamterene",
+        "triamtereen",
+        "lasix",
+        "burinex",
+        "esidrex",
+        "fludex",
+        "natrilix",
+        "aldactone",
+        "moduretic",
+        "co-amilozide"
+      ]
+    },
+    {
+      "id": "corticosteroid_systemic",
+      "atc_prefixes": [
+        "H02AB"
+      ],
+      "atc_excludes": [
+        "D07",
+        "S01",
+        "R01AD",
+        "R03BA"
+      ],
+      "note": "Oral/injectable glucocorticoids only. Hydrocortisone cream (kb ingredient hydrocortisone_cream) and other topical steroids are not in this class; the word 'cortisone' is deliberately not listed.",
+      "names": [
+        "prednisolone",
+        "prednisolon",
+        "prednisolona",
+        "prednison",
+        "prednisone",
+        "prednisona",
+        "methylprednisolone",
+        "methylprednisolon",
+        "metilprednisolona",
+        "dexamethasone",
+        "dexamethason",
+        "desametasone",
+        "dexametasona",
+        "betamethasone",
+        "betamethason",
+        "betametasone",
+        "betametasona",
+        "triamcinolone",
+        "deflazacort",
+        "medrol",
+        "solupred",
+        "cortancyl",
+        "celestene",
+        "celestone",
+        "decadron"
+      ]
+    },
+    {
+      "id": "benzodiazepine",
+      "atc_prefixes": [
+        "N05BA",
+        "N05CD",
+        "N05CF"
+      ],
+      "note": "Benzodiazepines and benzodiazepine-like sleeping pills (z-drugs).",
+      "names": [
+        "diazepam",
+        "lorazepam",
+        "alprazolam",
+        "bromazepam",
+        "clonazepam",
+        "oxazepam",
+        "lormetazepam",
+        "temazepam",
+        "clobazam",
+        "zolpidem",
+        "zopiclone",
+        "zopiclon",
+        "zopiclona",
+        "eszopiclone",
+        "valium",
+        "temesta",
+        "xanax",
+        "lexomil",
+        "lexotan",
+        "stilnox",
+        "imovane",
+        "rivotril",
+        "stilnoct",
+        "lendormin"
+      ]
+    },
+    {
+      "id": "opioid",
+      "atc_prefixes": [
+        "N02A",
+        "R05DA04",
+        "R05DA08",
+        "N07BC"
+      ],
+      "names": [
+        "tramadol",
+        "codeine",
+        "codeina",
+        "kodein",
+        "morphine",
+        "morfine",
+        "morfina",
+        "oxycodone",
+        "oxycodon",
+        "oxicodona",
+        "fentanyl",
+        "fentanil",
+        "tapentadol",
+        "hydromorphone",
+        "buprenorphine",
+        "buprenorfine",
+        "buprenorfina",
+        "methadone",
+        "methadon",
+        "metadona",
+        "pholcodine",
+        "pholcodin",
+        "dihydrocodeine",
+        "nalbuphine",
+        "contramal",
+        "tramal",
+        "oxynorm",
+        "oxycontin",
+        "topalgic"
+      ]
+    },
+    {
+      "id": "alcohol",
+      "atc_prefixes": [],
+      "names": [
+        "alcohol",
+        "alcool",
+        "alkohol",
+        "ethanol"
+      ],
+      "kind": "substance_not_medicine",
+      "note": "Not a catalogue item. Match on the declared condition 'alcohol' (kb condition id) or on a user-declared habit, never on product names."
+    },
+    {
+      "id": "sedating_antihistamine",
+      "atc_prefixes": [
+        "R06AA",
+        "R06AB",
+        "R06AD",
+        "R06AE05",
+        "N05BB01",
+        "R06AX02"
+      ],
+      "note": "First-generation (sedating) antihistamines, including dimenhydrinate itself: a rule never pairs an item with itself.",
+      "names": [
+        "diphenhydramine",
+        "difenhidramina",
+        "difenidramina",
+        "difenhydramine",
+        "dimenhydrinate",
+        "dimenhydrinat",
+        "dimenidrinato",
+        "chlorphenamine",
+        "chlorpheniramine",
+        "chlorfenamine",
+        "clorfenamina",
+        "clorfeniramina",
+        "dexchlorpheniramine",
+        "promethazine",
+        "prometazina",
+        "prometazin",
+        "alimemazine",
+        "trimeprazine",
+        "hydroxyzine",
+        "hidroxizina",
+        "idrossizina",
+        "doxylamine",
+        "doxilamina",
+        "meclozine",
+        "meclizine",
+        "meclozin",
+        "cyproheptadine",
+        "ciproheptadina",
+        "pheniramine",
+        "cinnarizine",
+        "cinnarizin",
+        "cinarizina",
+        "benadryl",
+        "theralene",
+        "atarax",
+        "phenergan",
+        "mercalm",
+        "nausicalm",
+        "vomex",
+        "travelgum",
+        "r calm",
+        "stugeron"
+      ]
+    },
+    {
+      "id": "anticholinergic",
+      "atc_prefixes": [
+        "A03BA",
+        "N04A"
+      ],
+      "names": [
+        "atropine",
+        "atropin",
+        "atropina",
+        "biperiden",
+        "biperideno",
+        "trihexyphenidyl",
+        "trihexifenidilo",
+        "benzatropine",
+        "hyoscyamine",
+        "hiosciamina",
+        "scopolamine",
+        "hyoscine",
+        "akineton"
+      ]
+    },
+    {
+      "id": "qt_prolonging",
+      "atc_prefixes": [
+        "C01BA",
+        "C01BD",
+        "C07AA07",
+        "J01FA",
+        "J01MA",
+        "P01B",
+        "N05A"
+      ],
+      "atc_excludes": [
+        "N05AN"
+      ],
+      "note": "Drugs that can lengthen the QT interval (heart rhythm), as grouped in the dimenhydrinate SmPC: class IA/III antiarrhythmics, macrolide and quinolone antibiotics, antimalarials, neuroleptics. Not exhaustive.",
+      "names": [
+        "quinidine",
+        "quinidina",
+        "disopyramide",
+        "procainamide",
+        "amiodarone",
+        "amiodaron",
+        "amiodarona",
+        "dronedarone",
+        "sotalol",
+        "clarithromycine",
+        "clarithromycin",
+        "claritromicina",
+        "azithromycine",
+        "azithromycin",
+        "azitromicina",
+        "erythromycine",
+        "erythromycin",
+        "eritromicina",
+        "moxifloxacine",
+        "moxifloxacin",
+        "moxifloxacino",
+        "levofloxacine",
+        "levofloxacin",
+        "levofloxacino",
+        "ciprofloxacine",
+        "ciprofloxacin",
+        "ciprofloxacino",
+        "ofloxacine",
+        "ofloxacin",
+        "norfloxacine",
+        "chloroquine",
+        "hydroxychloroquine",
+        "cloroquina",
+        "mefloquine",
+        "halofantrine",
+        "haloperidol",
+        "haloperidolo",
+        "chlorpromazine",
+        "clorpromazina",
+        "thioridazine",
+        "pimozide",
+        "sulpiride",
+        "amisulpride",
+        "risperidone",
+        "quetiapine",
+        "olanzapine",
+        "clozapine"
+      ]
+    },
+    {
+      "id": "decongestant_sympathomimetic",
+      "atc_prefixes": [
+        "R01AA",
+        "R01AB",
+        "R01BA"
+      ],
+      "note": "Decongestants (nasal or oral). The kb ingredient xylometazoline belongs to it: a rule never pairs an item with itself.",
+      "names": [
+        "xylometazoline",
+        "xylometazolin",
+        "xilometazolina",
+        "oxymetazoline",
+        "oxymetazolin",
+        "oximetazolina",
+        "naphazoline",
+        "tramazoline",
+        "tetryzoline",
+        "pseudoephedrine",
+        "pseudoephedrin",
+        "pseudoefedrina",
+        "phenylephrine",
+        "phenylephrin",
+        "fenilefrina",
+        "ephedrine",
+        "efedrina",
+        "otrivine",
+        "otrivin",
+        "otriven",
+        "nasivin",
+        "rhinomaxil",
+        "sudafed",
+        "actifed"
+      ]
+    },
+    {
+      "id": "antitussive",
+      "atc_prefixes": [
+        "R05DA",
+        "R05DB"
+      ],
+      "note": "Cough suppressants. dextromethorphan (kb) belongs to it: a rule never pairs an item with itself.",
+      "names": [
+        "dextromethorphan",
+        "dextromethorfan",
+        "dextrometorfano",
+        "destrometorfano",
+        "dextrometorfan",
+        "codeine",
+        "codeina",
+        "pholcodine",
+        "pholcodin",
+        "butamirate",
+        "pentoxyverine",
+        "pentoxiverina",
+        "noscapine",
+        "oxeladine",
+        "vicks",
+        "humex",
+        "tussidane",
+        "tussipect",
+        "sinecod",
+        "toplexil"
+      ]
+    },
+    {
+      "id": "nitrate",
+      "atc_prefixes": [
+        "C01DA"
+      ],
+      "names": [
+        "nitroglycerin",
+        "nitroglycerine",
+        "nitroglicerina",
+        "glyceryl trinitrate",
+        "glyceryltrinitraat",
+        "trinitrine",
+        "isosorbide dinitrate",
+        "isosorbide mononitrate",
+        "isosorbide",
+        "isosorbida",
+        "nitrolingual",
+        "natispray",
+        "monoket",
+        "isoket"
+      ]
+    },
+    {
+      "id": "paracetamol_containing",
+      "atc_prefixes": [
+        "N02BE",
+        "N02AJ06",
+        "N02AJ13"
+      ],
+      "note": "Any product containing paracetamol (single or combination, cold and flu powders, codeine/tramadol combinations). Also match the kb aliases of paracetamol.",
+      "names": [
+        "paracetamol",
+        "paracetamolum",
+        "acetaminophen",
+        "acetaminofen",
+        "paracetamolo",
+        "dafalgan",
+        "doliprane",
+        "efferalgan",
+        "perdolan",
+        "panadol",
+        "tylenol",
+        "ben-u-ron",
+        "tachipirina",
+        "dolprone",
+        "claradol",
+        "dolipranetabs",
+        "lonarid",
+        "gelocatil",
+        "apiretal",
+        "algotropyl",
+        "co-codamol",
+        "ixprim",
+        "zaldiar"
+      ]
+    },
+    {
+      "id": "flucloxacillin",
+      "atc_prefixes": [
+        "J01CF05"
+      ],
+      "names": [
+        "flucloxacillin",
+        "flucloxacilline",
+        "flucloxacilina",
+        "floxapen",
+        "floxacillin"
+      ]
+    },
+    {
+      "id": "cyp2d6_inhibitor",
+      "atc_prefixes": [
+        "C01BA01",
+        "C01BD01",
+        "C01BC03",
+        "C01BC04",
+        "N06AX12",
+        "D01BA02",
+        "N07BC02"
+      ],
+      "note": "Strong CYP2D6 inhibitors listed in the dextromethorphan SmPC (fluoxetine and paroxetine are covered by class ssri_snri). Oral terbinafine only; terbinafine cream is not systemically relevant.",
+      "names": [
+        "quinidine",
+        "quinidina",
+        "amiodarone",
+        "amiodarona",
+        "bupropion",
+        "bupropione",
+        "propafenone",
+        "propafenona",
+        "flecainide",
+        "flecainida",
+        "methadone",
+        "metadona",
+        "cinacalcet",
+        "haloperidol",
+        "thioridazine",
+        "perphenazine",
+        "zyban",
+        "wellbutrin"
+      ]
+    },
+    {
+      "id": "chelation_spacing",
+      "atc_prefixes": [
+        "J01AA",
+        "J01MA",
+        "B03A",
+        "H03AA",
+        "M05B",
+        "P01BA"
+      ],
+      "note": "Medicines that antacids can bind or hold back in the gut (tetracyclines, fluoroquinolones, iron, thyroid hormones, bisphosphonates, chloroquine); the SmPC advises about 2 h between doses.",
+      "names": [
+        "doxycycline",
+        "doxycyclin",
+        "doxiciclina",
+        "tetracycline",
+        "tetraciclina",
+        "minocycline",
+        "minociclina",
+        "lymecycline",
+        "ciprofloxacine",
+        "ciprofloxacin",
+        "ciprofloxacino",
+        "levofloxacine",
+        "levofloxacin",
+        "levofloxacino",
+        "ofloxacine",
+        "ofloxacin",
+        "norfloxacine",
+        "norfloxacin",
+        "moxifloxacine",
+        "moxifloxacin",
+        "sulfate ferreux",
+        "ferrous sulfate",
+        "ferrous sulphate",
+        "ferrous fumarate",
+        "ferrosulfaat",
+        "eisen(ii)",
+        "sulfato ferroso",
+        "solfato ferroso",
+        "fumarato ferroso",
+        "tardyferon",
+        "ferrograd",
+        "levothyroxine",
+        "levothyroxin",
+        "levotiroxina",
+        "thyroxine",
+        "thyroxin",
+        "euthyrox",
+        "levothyrox",
+        "synthroid",
+        "alendronate",
+        "alendronic",
+        "alendronato",
+        "risedronate",
+        "risedronic",
+        "ibandronate",
+        "ibandronic",
+        "fosamax",
+        "actonel",
+        "chloroquine",
+        "cloroquina",
+        "hydroxychloroquine",
+        "plaquenil"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "a": "class:nsaid",
+      "b": "class:vka",
+      "severity": "avoid",
+      "text_key": "ia.nsaid_vka",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "ibuprofen SmPC 4.5: NSAIDs may enhance the effect of anticoagulants such as warfarin (EMC 5936, rev. 16/06/2026); FR RCP Nurofen 400 mg 4.5: oral anticoagulants listed under 'associations deconseillees' (ANSM, updated 17/10/2024); aspirin RCP 4.5: oral anticoagulants with analgesic doses deconseille (Aspirine du Rhone 500 mg, ANSM 20/10/2023)"
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:doac",
+      "severity": "avoid",
+      "text_key": "ia.nsaid_doac",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "FR RCP Nurofen 400 mg 4.5: 'anticoagulants oraux' (the class, not only warfarin) deconseille (ANSM, updated 17/10/2024); ibuprofen SmPC 4.5 'anticoagulants' (EMC 5936). DOACs are not named in these texts; the rule applies the class wording."
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:heparin",
+      "severity": "avoid",
+      "text_key": "ia.nsaid_heparin",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "FR RCP Nurofen 400 mg 4.5: heparins at therapeutic dose or in elderly patients deconseille; prophylactic doses 'a prendre en compte' (ANSM, updated 17/10/2024). Dose unknown in the app, so the stricter wording is used."
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:antiplatelet",
+      "severity": "caution",
+      "text_key": "ia.nsaid_antiplatelet",
+      "source_url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+      "source": "Ibuprofen SmPC 4.5: antiplatelet agents and SSRIs, increased risk of gastrointestinal bleeding (EMC 5936, rev. 16/06/2026); FR RCP Nurofen 400 mg 4.5 'a prendre en compte' (ANSM 17/10/2024)"
+    },
+    {
+      "a": "ingredient:ibuprofen",
+      "b": "class:aspirin_low",
+      "severity": "avoid",
+      "text_key": "ia.nsaid_aspirin_low",
+      "source_url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+      "source": "Ibuprofen SmPC 4.5: concomitant use with aspirin not generally recommended; ibuprofen may competitively inhibit the antiplatelet effect of low-dose aspirin (EMC 5936, rev. 16/06/2026); FR RCP 4.5 low-dose aspirin 'a prendre en compte' and reduced cardioprotection (ANSM 17/10/2024)"
+    },
+    {
+      "a": "ingredient:acetylsalicylic_acid",
+      "b": "class:aspirin_low",
+      "severity": "duplicate",
+      "text_key": "ia.aspirin_dup",
+      "source_url": "https://agence-prd.ansm.sante.fr:443/php/ecodex/rcp/R0411311.htm",
+      "source": "Aspirin RCP 4.5: aspirin at analgesic dose together with antiplatelet-dose aspirin/antiplatelet agents adds bleeding risk (Aspirine du Rhone 500 mg, ANSM 20/10/2023); EMC 8627 4.5 anticoagulants/other NSAIDs"
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:ssri_snri",
+      "severity": "caution",
+      "text_key": "ia.nsaid_ssri",
+      "source_url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+      "source": "Ibuprofen SmPC 4.5 (EMC 5936): antiplatelet agents and SSRIs, increased risk of gastrointestinal bleeding; aspirin RCP 4.5 SSRIs 'a prendre en compte' (ANSM 20/10/2023). SNRIs are included by class analogy."
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:lithium",
+      "severity": "avoid",
+      "text_key": "ia.nsaid_lithium",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "FR RCP Nurofen 400 mg 4.5: lithium deconseille, plasma levels may become toxic (ANSM 17/10/2024); ibuprofen SmPC 4.5: potential increase of lithium levels, caution (EMC 5936). The stricter FR category is used."
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:methotrexate",
+      "severity": "avoid",
+      "text_key": "ia.nsaid_methotrexate",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "FR RCP Nurofen 400 mg 4.5: methotrexate above 20 mg/week deconseille, up to 20 mg/week precaution with weekly blood counts (ANSM 17/10/2024); aspirin RCP 4.3/4.5: methotrexate above 20 mg/week contre-indique with analgesic-dose aspirin (ANSM 20/10/2023); ibuprofen SmPC 4.5: caution (EMC 5936). The weekly dose is unknown to the app, so 'avoid' is used."
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:ace_arb",
+      "severity": "caution",
+      "text_key": "ia.nsaid_ace_arb",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "FR RCP Nurofen 400 mg 4.5: ACE inhibitors/ARBs, risk of acute kidney failure and reduced antihypertensive effect, precaution d'emploi (ANSM 17/10/2024); ibuprofen SmPC 4.5 (EMC 5936)"
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:diuretic",
+      "severity": "caution",
+      "text_key": "ia.nsaid_diuretic",
+      "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0425850.htm",
+      "source": "FR RCP Nurofen 400 mg 4.5: diuretics, risk of acute kidney failure and reduced effect, precaution d'emploi (ANSM 17/10/2024); ibuprofen SmPC 4.5 (EMC 5936)"
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:ace_arb",
+      "also": "class:diuretic",
+      "severity": "caution",
+      "text_key": "ia.nsaid_triple",
+      "source_url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+      "source": "Ibuprofen SmPC 4.5: ACE inhibitors/angiotensin II antagonists 'with diuretics or in renal compromise' - possible further deterioration of kidney function incl. acute failure, especially in the elderly (EMC 5936). Optional 'also' field: apply when all three classes are present; where unsupported, the two pairwise rules above still apply."
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:corticosteroid_systemic",
+      "severity": "caution",
+      "text_key": "ia.nsaid_corticoid",
+      "source_url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+      "source": "Ibuprofen SmPC 4.5: corticosteroids increase the risk of gastrointestinal ulceration or bleeding (EMC 5936); aspirin RCP 4.5 (ANSM 20/10/2023)"
+    },
+    {
+      "a": "class:nsaid",
+      "b": "class:nsaid",
+      "severity": "duplicate",
+      "text_key": "ia.nsaid_dup",
+      "source_url": "https://www.medicines.org.uk/emc/product/5936/smpc",
+      "source": "Ibuprofen SmPC 4.5: avoid concomitant use of two or more NSAIDs (EMC 5936); aspirin SmPC 4.5: concurrent use of aspirin and other NSAIDs should be avoided (EMC 8627); FR RCP Nurofen 400 mg 4.5 deconseille (ANSM 17/10/2024). Applies to two different items, never an item with itself."
+    },
+    {
+      "a": "ingredient:diclofenac_gel",
+      "b": "class:nsaid",
+      "severity": "caution",
+      "text_key": "ia.nsaid_topical_oral",
+      "source_url": "https://www.medicines.org.uk/emc/product/8773/smpc",
+      "source": "Voltarol Pain-eze Emulgel SmPC 4.4: concomitant use of systemic NSAIDs should be cautioned, systemic undesirable effects cannot be ruled out; 4.5: interactions very unlikely because systemic absorption is very low (EMC 8773, rev. 11/08/2026)"
+    },
+    {
+      "a": "ingredient:acetylsalicylic_acid",
+      "b": "class:alcohol",
+      "severity": "caution",
+      "text_key": "ia.aspirin_alcohol",
+      "source_url": "https://www.medicines.org.uk/emc/product/8627/smpc",
+      "source": "Aspirin SmPC 4.5: excessive alcohol with aspirin may increase the risk of gastrointestinal bleeding (EMC 8627)"
+    },
+    {
+      "a": "ingredient:paracetamol",
+      "b": "class:paracetamol_containing",
+      "severity": "duplicate",
+      "text_key": "ia.paracetamol_dup",
+      "source_url": "https://www.medicines.org.uk/emc/product/5164/smpc",
+      "source": "Paracetamol SmPC 4.4: do not take with any other paracetamol-containing products (EMC 5164, rev. 24/01/2025); Belgian SmPC 4.2: check that concomitant treatments, including over-the-counter ones, contain no paracetamol (Dafalgan Pediatrique, FAMHP 10/2025). Applies to two different items."
+    },
+    {
+      "a": "ingredient:paracetamol",
+      "b": "class:vka",
+      "severity": "caution",
+      "text_key": "ia.paracetamol_vka",
+      "source_url": "https://www.medicines.org.uk/emc/product/5164/smpc",
+      "source": "Paracetamol SmPC 4.5: prolonged regular daily use may enhance the anticoagulant effect of warfarin and coumarins and increase bleeding risk; occasional doses have no significant effect (EMC 5164, rev. 24/01/2025)"
+    },
+    {
+      "a": "ingredient:paracetamol",
+      "b": "class:alcohol",
+      "severity": "caution",
+      "text_key": "ia.paracetamol_alcohol",
+      "source_url": "https://www.medicines.org.uk/emc/product/5164/smpc",
+      "source": "Paracetamol SmPC 4.4: overdose hazard greater in non-cirrhotic alcoholic liver disease; chronic alcoholism a risk factor (EMC 5164); Belgian SmPC 4.2: maximum 2 g/day in chronic alcoholism (FAMHP 10/2025)"
+    },
+    {
+      "a": "ingredient:paracetamol",
+      "b": "class:flucloxacillin",
+      "severity": "caution",
+      "text_key": "ia.paracetamol_flucloxacillin",
+      "source_url": "https://www.medicines.org.uk/emc/product/5164/smpc",
+      "source": "Paracetamol SmPC 4.4/4.5: caution with flucloxacillin, risk of high anion gap metabolic acidosis, especially with risk factors (EMC 5164, rev. 24/01/2025)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:maoi",
+      "severity": "contraindicated",
+      "text_key": "ia.dxm_maoi",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.3/4.5: contraindicated with MAO inhibitors, also within 14 days of stopping: serotonin syndrome and hypertension (EMC 1523, rev. 09/2026); FR texts also contraindicate non-selective MAOIs (Vidal summary, not verified at RCP level)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:ssri_snri",
+      "severity": "avoid",
+      "text_key": "ia.dxm_ssri",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.3: contraindicated with serotonin reuptake inhibitors; 4.4 serotonin syndrome with serotonergic agents (EMC 1523). The UK text contraindicates; FR wording seen only in secondary sources lists serotonergic drugs as a precaution. 'Avoid' is used, the stricter being the UK 'contraindicated'; see docs/technical/clinical-data.md."
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:cyp2d6_inhibitor",
+      "severity": "caution",
+      "text_key": "ia.dxm_cyp2d6",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.5: potent CYP2D6 inhibitors (quinidine, amiodarone, bupropion, flecainide, propafenone, methadone, haloperidol...) raise dextromethorphan levels; monitor, dose may need reducing (EMC 1523)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:alcohol",
+      "severity": "avoid",
+      "text_key": "ia.alcohol_drowsy",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.4/4.5: advise to avoid alcoholic drinks, effects may be potentiated (EMC 1523)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:sedating_antihistamine",
+      "severity": "caution",
+      "text_key": "ia.sedating_additive",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.4/4.5: additive CNS depression with CNS depressants including antihistamines (EMC 1523)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:benzodiazepine",
+      "severity": "caution",
+      "text_key": "ia.cns_additive",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.4/4.5: additive CNS depression with CNS depressants and psychotropics (EMC 1523)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:opioid",
+      "severity": "caution",
+      "text_key": "ia.cns_additive",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.4/4.5: additive CNS depression with CNS depressants (EMC 1523)"
+    },
+    {
+      "a": "ingredient:dextromethorphan",
+      "b": "class:antitussive",
+      "severity": "duplicate",
+      "text_key": "ia.antitussive_dup",
+      "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "source": "Dextromethorphan SmPC 4.4: should not be taken with any other cough and cold medicines (EMC 1523). Applies to two different items."
+    },
+    {
+      "a": "ingredient:acetylcysteine",
+      "b": "class:antitussive",
+      "severity": "avoid",
+      "text_key": "ia.nac_antitussive",
+      "source_url": "https://www.medicines.org.uk/emc/product/13849/smpc",
+      "source": "Acetylcysteine SmPC 4.5: do not administer concomitantly with antitussives, cough suppression may cause dangerous secretory congestion (EMC 13849, Acepiro 600 mg, rev. 15/05/2025)"
+    },
+    {
+      "a": "ingredient:acetylcysteine",
+      "b": "class:nitrate",
+      "severity": "caution",
+      "text_key": "ia.nac_nitrate",
+      "source_url": "https://www.medicines.org.uk/emc/product/13849/smpc",
+      "source": "Acetylcysteine SmPC 4.5: may increase the vasodilating effect of nitroglycerin; monitor for hypotension if co-treatment is necessary (EMC 13849)"
+    },
+    {
+      "a": "ingredient:xylometazoline",
+      "b": "class:maoi",
+      "severity": "contraindicated",
+      "text_key": "ia.xylo_maoi",
+      "source_url": "https://www.medicines.org.uk/emc/product/3008/smpc",
+      "source": "Xylometazoline SmPC 4.3/4.5: contraindicated in patients on MAOIs or who took them in the last two weeks; blood pressure may rise (EMC 3008, Otrivine, rev. 10/11/2026)"
+    },
+    {
+      "a": "ingredient:xylometazoline",
+      "b": "class:tca",
+      "severity": "caution",
+      "text_key": "ia.xylo_tca",
+      "source_url": "https://www.medicines.org.uk/emc/product/3008/smpc",
+      "source": "Xylometazoline SmPC 4.4/4.5: tricyclic and tetracyclic antidepressants may increase blood pressure; caution (EMC 3008)"
+    },
+    {
+      "a": "ingredient:xylometazoline",
+      "b": "class:decongestant_sympathomimetic",
+      "severity": "duplicate",
+      "text_key": "ia.decongestant_dup",
+      "source_url": "https://www.medicines.org.uk/emc/product/3008/smpc",
+      "source": "Xylometazoline SmPC 4.3: do not take with other sympathomimetic decongestants (EMC 3008). Applies to two different items."
+    },
+    {
+      "a": "ingredient:cetirizine",
+      "b": "class:alcohol",
+      "severity": "caution",
+      "text_key": "ia.alcohol_drowsy",
+      "source_url": "https://www.medicines.org.uk/emc/product/6751/smpc",
+      "source": "Cetirizine SmPC 4.4/4.5: no clinically significant interaction at therapeutic doses, but caution advised with alcohol; in sensitive patients alcohol or other CNS depressants may reduce alertness (EMC 6751, Zirtek, rev. 12/2022)"
+    },
+    {
+      "a": "ingredient:cetirizine",
+      "b": "class:benzodiazepine",
+      "severity": "caution",
+      "text_key": "ia.cns_additive",
+      "source_url": "https://www.medicines.org.uk/emc/product/6751/smpc",
+      "source": "Cetirizine SmPC 4.5: in sensitive patients, other CNS depressants may further reduce alertness (EMC 6751)"
+    },
+    {
+      "a": "ingredient:cetirizine",
+      "b": "class:opioid",
+      "severity": "caution",
+      "text_key": "ia.cns_additive",
+      "source_url": "https://www.medicines.org.uk/emc/product/6751/smpc",
+      "source": "Cetirizine SmPC 4.5: in sensitive patients, other CNS depressants may further reduce alertness (EMC 6751)"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:maoi",
+      "severity": "contraindicated",
+      "text_key": "ia.dimen_maoi",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.5: must not be used together with MAO inhibitors (life-threatening intestinal paralysis, urinary retention, raised eye pressure, blood pressure drop) (Germany, 12/2020)"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:qt_prolonging",
+      "severity": "avoid",
+      "text_key": "ia.dimen_qt",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.4/4.5: concomitant use of drugs that also prolong the QT interval (class IA/III antiarrhythmics, antibiotics, antimalarials, neuroleptics) is to be avoided (Germany, 12/2020)"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:anticholinergic",
+      "severity": "caution",
+      "text_key": "ia.dimen_anticholinergic",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.5: anticholinergic effect may be increased unpredictably by atropine, biperiden or tricyclic antidepressants (Germany, 12/2020); R Calm leaflet, Belgium (01/2025): may increase the effect of antidepressants, antiparkinson drugs and atropinics"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:tca",
+      "severity": "caution",
+      "text_key": "ia.dimen_anticholinergic",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.5: tricyclic antidepressants named as anticholinergic substances that can unpredictably increase the effect (Germany, 12/2020)"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:diuretic",
+      "severity": "caution",
+      "text_key": "ia.dimen_diuretic",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.4/4.5: drugs that cause low potassium (certain diuretics) favour QT prolongation; combination to be avoided (Germany, 12/2020). Only 'certain' diuretics are meant, so 'caution' is used."
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:benzodiazepine",
+      "severity": "caution",
+      "text_key": "ia.cns_additive",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.5: mutual reinforcement with other centrally depressant drugs (psychotropics, hypnotics, sedatives, analgesics, narcotics) (Germany, 12/2020); R Calm leaflet, Belgium (01/2025)"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:opioid",
+      "severity": "caution",
+      "text_key": "ia.cns_additive",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.5: mutual reinforcement with centrally depressant analgesics and narcotics (Germany, 12/2020)"
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:sedating_antihistamine",
+      "severity": "duplicate",
+      "text_key": "ia.sedating_dup",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.3/4.5 (other antihistamines; additive central depression and anticholinergic effects) (Germany, 12/2020). Applies to two different items."
+    },
+    {
+      "a": "ingredient:dimenhydrinate",
+      "b": "class:alcohol",
+      "severity": "avoid",
+      "text_key": "ia.alcohol_drowsy",
+      "source_url": "https://www.fachinfo.de/fi/pdf/009305",
+      "source": "Vomex A Fachinformation 4.4/4.5: no alcohol during treatment, effect changed and reinforced unpredictably (Germany, 12/2020); R Calm leaflet, Belgium (01/2025): may increase the effect of alcohol"
+    },
+    {
+      "a": "ingredient:alginate_antacid",
+      "b": "class:chelation_spacing",
+      "severity": "caution",
+      "text_key": "ia.antacid_spacing",
+      "source_url": "https://www.medicines.org.uk/emc/product/11924/smpc",
+      "source": "Gaviscon Advance SmPC 4.5: a 2-hour interval should be considered between Gaviscon and other medicines, e.g. tetracyclines, fluoroquinolones, iron salts, thyroid hormones, chloroquine, bisphosphonates, estramustine (EMC 11924, rev. 07/02/2025)"
+    },
+    {
+      "a": "ingredient:alginate_antacid",
+      "b": "ingredient:acetylsalicylic_acid",
+      "severity": "caution",
+      "text_key": "ia.antacid_spacing",
+      "source_url": "https://agence-prd.ansm.sante.fr:443/php/ecodex/rcp/R0411311.htm",
+      "source": "Aspirin RCP 4.5: antacids and gastrointestinal topicals at least 2 hours apart from acetylsalicylic acid (Aspirine du Rhone 500 mg, ANSM 20/10/2023)"
+    },
+    {
+      "a": "ingredient:omeprazole",
+      "b": "class:clopidogrel",
+      "severity": "avoid",
+      "text_key": "ia.ppi_clopidogrel",
+      "source_url": "https://www.medicines.org.uk/emc/product/9154/smpc",
+      "source": "Omeprazole SmPC 4.4/4.5: concomitant use with clopidogrel should be discouraged; exposure to the active metabolite fell by about 46% (EMC 9154, rev. 30/11/2025)"
+    }
+  ]
+}
