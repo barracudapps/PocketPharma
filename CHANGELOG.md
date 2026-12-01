@@ -7,6 +7,20 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Added
 
 - **iOS build in CI**: the Xcode project is committed; release tags build the iOS app (signed and uploaded to TestFlight when the App Store Connect secrets exist, unsigned otherwise); every push checks the Tauri shell for `aarch64-apple-ios`. Opaque App Store icons, camera/photo/location permission texts.
+- **Side effects**, readable by everyone:
+  - possible side effects of the 25 knowledge-base ingredients, taken from the official leaflets (SmPC 4.8 and patient leaflet section 4) and written in plain language;
+  - serious ones first, with the signs to notice and what to do (stop and call 112 / see a doctor);
+  - the frequency is shown with a 5-bar scale and words ("common: up to 1 person in 10").
+- **Official leaflet** button on the medicine sheet. It opens the product's page from the catalogue (FR BDPM, ES CIMA, IT AIFA), else the national public medicines database, else the EMA search.
+- **"I noticed a side effect"** diary:
+  - each note records the person, date, effect and description; notes appear on the medicine sheet and on the emergency card;
+  - a link opens the national patient reporting form of the medicines agency (32 countries), and the user can mark the note as reported.
+- **Plain-language rewrite** of jargon in leaflet warnings and ingredient names: blood thinners, Reye's syndrome, glaucoma (an eye disease), "must not be taken"...
+- **Written emergency** for deaf, hard-of-hearing or speech-impaired people, and for anyone who cannot speak safely:
+  - an SMS pre-filled in the country's language with the situation, position, allergies and conditions; the user presses Send;
+  - the country's official accessible services: SMS numbers (registration needed or not), emergency apps, video calls with sign language;
+  - a full-screen card to show to bystanders;
+  - a "communicates in writing or sign language" flag on the emergency card makes this path prominent.
 - **Medicine sheet**: tapping a cabinet item now opens a read-only sheet instead of the editor. It shows a zoomable box photo; the stock with −/+ buttons, a pack gauge, a "new pack" refill and the days left at the current treatment rate; an expiry countdown with disposal advice; general ingredient information (ATC code, adult maximum per 24 h converted into units, minimum age, conditions to ask about, leaflet warnings, household members too young for it); other cabinet items with the same active ingredient; the linked treatments; the recent intakes; and the box details.
 - **Emergency hub** (*Emergency 112* on the home screen and under *More*, a tab in the professional profile):
   - a large 112 button;

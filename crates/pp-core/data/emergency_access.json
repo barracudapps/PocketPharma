@@ -1,0 +1,146 @@
+{
+  "_source": "EENA Accessibility Report Card (Feb 2026); BEREC emergency-means database (berec.europa.eu/en/emergency-means-export/json, regulator-submitted); Delegated Regulation (EU) 2023/444; national sources: oesterreich.gv.at + dec112.at; 112.be; BEREC (BG); procom.ch + bs.ch; hzscr.gov.cz + zachrankaapp.cz; nora-notruf.de + tess-relay-dienste.de; 112.ee; svisual.org + lamoncloa.gob.es + alertcops.ses.mir.es; 112.fi; service-public.gouv.fr + info.urgence114.fr; relayuk.bt.com + 999bsl.co.uk + ofcom.org.uk; civilprotection.gov.gr; civilna-zastita.gov.hr + gov.hr; katasztrofavedelem.hu + mentok.hu; 112.ie; 112.is; interno.gov.it + poliziadistato.it + where.areu.lombardia.it; landtag.li; 112.lt; hoergeschaedigt.lu + mesa.lu; vugd.gov.lv; pulizija.gov.mt + mca.org.mt + deafmalta.org; government.nl + rijksoverheid.nl + tolkcontact.nl; politiet.no + nodsms.no; gov.pl (MSWiA); gov.pt; 112.ro + sts.ro; sosalarm.se + texttelefoni.se + bildtelefoni.net; gov.si; minv.sk. Store links checked to resolve on 2026-12-01.",
+  "_verified": "2026-12-01",
+  "_pan_european": "No official pan-European accessible emergency app exists (PEMEA is only an interoperability framework; most national apps do not work while roaming). Native RTT on 112 is operational only in IE and SE; EU deadline for RTT is 28 June 2027.",
+  "_note_keys": {
+    "local_sim_only": "Works only with a SIM card from a mobile operator of this country, inside the country.",
+    "registration_recommended": "Works without registration but registered numbers are handled faster.",
+    "registration_unconfirmed": "Registration requirement could not be confirmed; register beforehand to be safe.",
+    "roaming_number": "Long number for SMS from a foreign SIM (roaming).",
+    "police_only": "Reaches the police only.",
+    "ambulance_only": "Reaches the ambulance service only.",
+    "chat_started_by_operator": "The app places a call; the control room opens the text chat (set hearing/speech impairment in the profile).",
+    "last_resort": "Slower than the other channels; use only if nothing else works.",
+    "write_in_local_language": "Write the message in the national language.",
+    "start_with_event_code": "Start the SMS with a code: 01 fire/rescue, 02 police, 03 ambulance, 04 gas; then the address and what happened.",
+    "call_then_sms": "First call 112 (the call is hung up), then send the SMS with the emergency and address.",
+    "relay_via_interpreter": "An interpreter or relay assistant connects you to the emergency service.",
+    "limited_hours_video": "Text is 24/7; sign-language video only during limited hours.",
+    "web_emergency_no_registration": "Emergency calls through the web page need no registration; the app requires an account.",
+    "deaf_users_only": "Reserved for deaf, hard-of-hearing or speech-impaired people.",
+    "new_app_check_status": "New app version released November 2026; check that it works before relying on it."
+  },
+  "countries": {
+    "AT": [
+      { "channel": "app", "name": "DEC112", "android": "https://play.google.com/store/apps/details?id=at.dec112.ema", "ios": "https://apps.apple.com/at/app/dec112/id6821972805", "registration": true, "sign_language": false, "features": ["chat", "location"], "languages": ["de"], "note_key": "new_app_check_status" },
+      { "channel": "sms", "number": "0800 133 133", "registration": false, "note_key": "police_only" }
+    ],
+    "BE": [
+      { "channel": "app", "name": "112 BE", "android": "https://play.google.com/store/apps/details?id=be.Nextel.EmergencyApp112", "ios": "https://apps.apple.com/be/app/112-be/id1249304307", "registration": true, "sign_language": false, "features": ["chat", "location"], "languages": ["nl", "fr", "de", "en"], "note_key": null }
+    ],
+    "BG": [
+      { "channel": "app", "name": "112 Bulgaria", "android": "https://play.google.com/store/apps/details?id=bg.mvr.help112", "ios": "https://apps.apple.com/bg/app/112-bulgaria/id1450618524", "registration": true, "sign_language": false, "features": ["chat", "location"], "note_key": "deaf_users_only" },
+      { "channel": "web", "url": "https://112.mvr.bg/", "registration": true, "sign_language": false, "features": ["chat"], "note_key": "deaf_users_only" }
+    ],
+    "CH": [
+      { "channel": "relay", "name": "Procom", "url": "https://procom.ch/g.php?go=notfall&lang=de", "number": "0844 844 041", "android": "https://play.google.com/store/apps/details?id=com.procom.webagentapp", "ios": "https://apps.apple.com/ch/app/myprocom/id6636473650", "registration": false, "sign_language": true, "features": ["chat", "video"], "languages": ["de", "fr", "it"], "note_key": "web_emergency_no_registration" }
+    ],
+    "CY": [],
+    "CZ": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms", "location"], "note_key": "local_sim_only" },
+      { "channel": "sms", "number": "155", "registration": false, "features": ["sms", "location"], "note_key": "ambulance_only" },
+      { "channel": "sms", "number": "+420 720 000 112", "registration": false, "features": ["sms"], "note_key": "roaming_number" },
+      { "channel": "app", "name": "Záchranka", "android": "https://play.google.com/store/apps/details?id=com.medicalit.zachranka", "ios": "https://apps.apple.com/cz/app/zachranka/id1071831457", "registration": false, "sign_language": false, "features": ["chat", "rtt", "video", "location", "sms"], "note_key": null }
+    ],
+    "DE": [
+      { "channel": "app", "name": "nora", "android": "https://play.google.com/store/apps/details?id=de.noranotruf", "ios": "https://apps.apple.com/de/app/nora-notruf-app/id1585173934", "registration": true, "sign_language": false, "features": ["chat", "location"], "languages": ["de", "en"], "note_key": null },
+      { "channel": "relay", "name": "Tess Relay-Dienste (TeSign / TeScript)", "url": "https://www.tess-relay-dienste.de/", "ios": "https://apps.apple.com/de/app/mymmx-tess-relay-dienste/id1056637235", "registration": true, "sign_language": true, "features": ["video", "chat"], "languages": ["de"], "note_key": "relay_via_interpreter" }
+    ],
+    "DK": [],
+    "EE": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "languages": ["et", "ru", "en"], "note_key": "registration_recommended" }
+    ],
+    "ES": [
+      { "channel": "video", "name": "SVisual (CNSE)", "url": "https://svisual.org/", "android": "https://play.google.com/store/apps/details?id=com.CESTEL.FCNSEMobileAppDroid", "ios": "https://apps.apple.com/es/app/svisual/id600574299", "registration": true, "sign_language": true, "features": ["video", "chat"], "languages": ["es"], "note_key": "relay_via_interpreter" },
+      { "channel": "relay", "name": "Servicio de Comunicación por Texto (SVisual)", "url": "https://svisual.org/", "registration": true, "sign_language": false, "features": ["chat"], "languages": ["es"], "note_key": "relay_via_interpreter" },
+      { "channel": "app", "name": "AlertCops", "android": "https://play.google.com/store/apps/details?id=com.alertcops4.app", "ios": "https://apps.apple.com/es/app/alertcops-5-0/id1273718252", "registration": true, "sign_language": false, "features": ["chat", "location"], "note_key": "police_only" }
+    ],
+    "FI": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "note_key": "local_sim_only" }
+    ],
+    "FR": [
+      { "channel": "sms", "number": "114", "registration": false, "features": ["sms"], "note_key": null },
+      { "channel": "video", "url": "https://www.urgence114.fr/", "registration": false, "sign_language": true, "features": ["video", "chat", "rtt"], "languages": ["fr"], "note_key": null },
+      { "channel": "app", "name": "Urgence 114", "android": "https://play.google.com/store/apps/details?id=fr.urgence114.urgence114", "ios": "https://apps.apple.com/fr/app/114/id1437499014", "registration": false, "sign_language": true, "features": ["chat", "video", "rtt", "location", "sms"], "languages": ["fr"], "note_key": null }
+    ],
+    "GB": [
+      { "channel": "video", "name": "999 BSL", "url": "https://999bsl.co.uk/", "android": "https://play.google.com/store/apps/details?id=com.sorenson.sli.bsl999", "ios": "https://apps.apple.com/gb/app/999-bsl/id1609981468", "registration": false, "sign_language": true, "features": ["video", "location"], "languages": ["en"], "note_key": "relay_via_interpreter" },
+      { "channel": "relay", "name": "Relay UK", "number": "18000", "url": "https://www.relayuk.bt.com/", "android": "https://play.google.com/store/apps/details?id=com.bt.relayuk", "ios": "https://apps.apple.com/gb/app/relay-uk/id1483202788", "registration": false, "sign_language": false, "features": ["chat", "rtt"], "languages": ["en"], "note_key": "relay_via_interpreter" },
+      { "channel": "sms", "name": "emergencySMS", "number": "999", "registration": true, "features": ["sms"], "note_key": "last_resort" }
+    ],
+    "GR": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms", "location"], "languages": ["el", "en", "fr"], "note_key": null }
+    ],
+    "HR": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "note_key": null },
+      { "channel": "sms", "number": "+385 98 8100 112", "registration": false, "features": ["sms"], "note_key": "roaming_number" }
+    ],
+    "HU": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "note_key": null },
+      { "channel": "app", "name": "ÉletMentő", "android": "https://play.google.com/store/apps/details?id=hu.mentok.eletmento", "ios": "https://apps.apple.com/hu/app/%C3%A9letment%C5%91/id1494226172", "registration": false, "sign_language": false, "features": ["chat", "location"], "languages": ["hu"], "note_key": "ambulance_only" }
+    ],
+    "IE": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms", "location"], "note_key": null },
+      { "channel": "rtt", "number": "112", "registration": false, "features": ["rtt"], "note_key": null }
+    ],
+    "IS": [
+      { "channel": "app", "name": "112 Neyðarlínan", "android": "https://play.google.com/store/apps/details?id=com.neydarlinan", "ios": "https://apps.apple.com/is/app/112-d%C3%B6ff/id1446263597", "registration": false, "sign_language": false, "features": ["chat", "location"], "note_key": null },
+      { "channel": "web", "url": "https://www.112.is/en/spjall", "registration": false, "sign_language": false, "features": ["chat"], "languages": ["is", "en"], "note_key": null }
+    ],
+    "IT": [
+      { "channel": "relay", "name": "112 Sordi", "number": "800 800 112", "url": "https://112sordi.it/", "registration": false, "sign_language": false, "features": ["chat", "location"], "note_key": "registration_recommended" },
+      { "channel": "app", "name": "112 Where ARE U", "android": "https://play.google.com/store/apps/details?id=it.Beta80Group.whereareu", "ios": "https://apps.apple.com/it/app/112-where-are-u/id888964800", "registration": false, "sign_language": false, "features": ["chat", "location"], "note_key": null }
+    ],
+    "LI": [],
+    "LT": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "languages": ["lt"], "note_key": "write_in_local_language" },
+      { "channel": "app", "name": "112 Lietuva", "android": "https://play.google.com/store/apps/details?id=lt.bpc112lietuva", "ios": "https://apps.apple.com/lt/app/112-lietuva/id1519165861", "registration": true, "sign_language": true, "features": ["video", "chat", "location"], "languages": ["lt"], "note_key": "local_sim_only" }
+    ],
+    "LU": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "note_key": "local_sim_only" },
+      { "channel": "sms", "number": "113", "registration": false, "features": ["sms"], "note_key": "police_only" }
+    ],
+    "LV": [
+      { "channel": "sms", "number": "112", "registration": true, "features": ["sms"], "languages": ["lv", "ru"], "note_key": "start_with_event_code" },
+      { "channel": "app", "name": "112 Latvija", "android": "https://play.google.com/store/apps/details?id=lv.latvija.p112", "ios": "https://apps.apple.com/lv/app/112-latvija/id1609918381", "registration": true, "sign_language": false, "features": ["sms", "location"], "note_key": null }
+    ],
+    "MT": [
+      { "channel": "sms", "number": "+356 7977 0112", "registration": true, "features": ["sms"], "note_key": "registration_unconfirmed" },
+      { "channel": "app", "name": "112mt", "android": "https://play.google.com/store/apps/details?id=mt.gov.my112", "ios": "https://apps.apple.com/mt/app/112mt/id1199470896", "registration": true, "sign_language": false, "features": ["sms", "location"], "note_key": "registration_unconfirmed" }
+    ],
+    "NL": [
+      { "channel": "sms", "number": "112", "registration": true, "features": ["sms", "location"], "note_key": "deaf_users_only" },
+      { "channel": "app", "name": "112NL", "android": "https://play.google.com/store/apps/details?id=org.landelijkemeldkamer.app112", "ios": "https://apps.apple.com/nl/app/112-nl/id1444115456", "registration": false, "sign_language": false, "features": ["chat", "location"], "note_key": "chat_started_by_operator" },
+      { "channel": "relay", "name": "Tolkcontact", "url": "https://www.tolkcontact.nl/", "android": "https://play.google.com/store/apps/details?id=se.nwise.mymmx.mobile.signcall", "ios": "https://apps.apple.com/nl/app/tolkcontact/id834821106", "registration": true, "sign_language": false, "features": ["chat"], "note_key": "relay_via_interpreter" }
+    ],
+    "NO": [
+      { "channel": "sms", "number": "112", "registration": true, "features": ["sms"], "note_key": "police_only" },
+      { "channel": "sms", "number": "113", "registration": true, "features": ["sms"], "note_key": "ambulance_only" },
+      { "channel": "sms", "number": "110", "registration": true, "features": ["sms"], "note_key": null },
+      { "channel": "web", "name": "Nød-SMS (registration)", "url": "https://www.nodsms.no/", "registration": true, "sign_language": false, "features": ["sms"], "note_key": null }
+    ],
+    "PL": [
+      { "channel": "app", "name": "Alarm112", "android": "https://play.google.com/store/apps/details?id=com.help.deafhelp", "ios": "https://apps.apple.com/pl/app/alarm-112/id1494297585", "registration": true, "sign_language": false, "features": ["chat", "sms", "location"], "languages": ["pl"], "note_key": null }
+    ],
+    "PT": [
+      { "channel": "app", "name": "MAI112", "android": "https://play.google.com/store/apps/details?id=pt.sgmai.mai112pt", "ios": "https://apps.apple.com/pt/app/mai112/id1486324916", "registration": true, "sign_language": true, "features": ["video", "chat", "location"], "languages": ["pt"], "note_key": "deaf_users_only" }
+    ],
+    "RO": [
+      { "channel": "app", "name": "Apel 112", "android": "https://play.google.com/store/apps/details?id=ro.sts.apel112", "ios": "https://apps.apple.com/ro/app/apel-112/id1444872263", "registration": true, "sign_language": true, "features": ["video", "rtt", "chat", "location"], "languages": ["ro"], "note_key": null },
+      { "channel": "sms", "number": "113", "registration": true, "features": ["sms"], "note_key": "call_then_sms" }
+    ],
+    "SE": [
+      { "channel": "rtt", "number": "112", "registration": false, "features": ["rtt", "location"], "note_key": null },
+      { "channel": "sms", "number": "112", "registration": true, "features": ["sms"], "note_key": "deaf_users_only" },
+      { "channel": "video", "name": "Bildtelefoni.net", "url": "https://www.bildtelefoni.net/", "number": "020-28 00 20", "registration": true, "sign_language": true, "features": ["video"], "languages": ["sv"], "note_key": "relay_via_interpreter" },
+      { "channel": "relay", "name": "Texttelefoni.se", "number": "020-600 650", "url": "https://kund.texttelefoni.se/webtc/", "registration": false, "sign_language": false, "features": ["rtt"], "languages": ["sv"], "note_key": "relay_via_interpreter" }
+    ],
+    "SI": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "note_key": null },
+      { "channel": "relay", "name": "Klicni center za osebe z okvaro sluha", "number": "031 777 600", "url": "https://kc.tolmaci.si/", "registration": true, "sign_language": true, "features": ["video", "chat", "sms"], "languages": ["sl"], "note_key": "relay_via_interpreter" }
+    ],
+    "SK": [
+      { "channel": "sms", "number": "112", "registration": false, "features": ["sms"], "note_key": "local_sim_only" }
+    ]
+  }
+}

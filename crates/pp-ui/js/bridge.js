@@ -413,3 +413,10 @@ export async function keepAwake(on) {
     if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
   } catch (_) { wakeLock = null; }
 }
+
+// ---- Emergency SMS with a pre-filled body (the user presses "send").
+export async function openSms(number, body) {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const n = String(number).replace(/[^0-9+]/g, "");
+  return openUrl(`sms:${n}${ios ? "&" : "?"}body=${encodeURIComponent(body)}`);
+}

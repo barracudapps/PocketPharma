@@ -70,6 +70,8 @@ struct Pa {
 #[derive(Default)]
 struct Pack {
     cn: String,
+    nregistro: String,
+    has_leaflet: bool,
     name: String,
     comercializado: bool,
     receta: bool,
@@ -114,6 +116,9 @@ pub fn parse<R: BufRead>(
                     (Some("listprescriptiondate"), _) => date = v.to_string(),
                     (Some(tag), Some(c)) => match tag {
                         "cod_nacion" => c.cn = v.to_string(),
+                        "nro_definitivo" => c.nregistro = v.to_string(),
+                        // "No Disponible" when CIMA has no leaflet for the product.
+                        "url_prosp" => c.has_leaflet = v.starts_with("http"),
                         "des_nomco" => c.name = v.to_string(),
                         "sw_comercializado" => c.comercializado = v == "1",
                         "sw_receta" => c.receta = v == "1",
@@ -199,6 +204,15 @@ fn finish(
         strength: strengths.join(" + "),
         form_text,
         rx: c.receta || c.special,
+        // Numeric nregistro, or alphanumeric for parallel imports ("3400935557506IP1").
+        leaflet: if c.has_leaflet
+            && !c.nregistro.is_empty()
+            && c.nregistro.bytes().all(|b| b.is_ascii_alphanumeric())
+        {
+            c.nregistro
+        } else {
+            String::new()
+        },
     })
 }
 
@@ -241,7 +255,7 @@ mod tests {
         let names = parse_dict(dict.as_bytes(), "nroprincipioactivo", "principioactivo").unwrap();
         assert_eq!(names["160"], "IBUPROFENO");
         let xml = r#"<?xml version="1.0"?><aemps_prescripcion xmlns="x"><header><listprescriptiondate>2026-11-30</listprescriptiondate></header>
-<prescription><cod_nacion>600000</cod_nacion><des_nomco>IBUPROFENO X 400 mg COMPRIMIDOS</des_nomco><sw_receta>1</sw_receta><sw_comercializado>1</sw_comercializado>
+<prescription><cod_nacion>600000</cod_nacion><nro_definitivo>66337</nro_definitivo><des_nomco>IBUPROFENO X 400 mg COMPRIMIDOS</des_nomco><sw_receta>1</sw_receta><sw_comercializado>1</sw_comercializado><url_prosp>https://cima.aemps.es/cima/pdfs/es/p/66337/66337_p.pdf</url_prosp>
 <formasfarmaceuticas><cod_forfar_simplificada>10</cod_forfar_simplificada><composicion_pa><cod_principio_activo>160</cod_principio_activo><dosis_pa>400</dosis_pa><unidad_dosis_pa>mg</unidad_dosis_pa></composicion_pa></formasfarmaceuticas></prescription>
 <prescription><cod_nacion>600017</cod_nacion><des_nomco>NO COMERC</des_nomco><sw_comercializado>0</sw_comercializado></prescription></aemps_prescripcion>"#;
         let forms = HashMap::from([("10".to_string(), "COMPRIMIDO".to_string())]);
@@ -251,6 +265,7 @@ mod tests {
         assert_eq!(rows[0].strength, "400 mg");
         assert_eq!(rows[0].ingredients, vec!["ibuprofeno"]);
         assert!(rows[0].rx);
+        assert_eq!(rows[0].leaflet, "66337");
     }
 
     #[test]

@@ -49,6 +49,8 @@ pub enum Page {
     More,
     /// Emergency hub (112, local numbers, first aid, emergency cards).
     Sos,
+    /// Written emergency (SMS, accessible services, card to show).
+    SosText,
     /// First-aid guide by id (see `pp_core::firstaid`).
     FirstAid(String),
 }

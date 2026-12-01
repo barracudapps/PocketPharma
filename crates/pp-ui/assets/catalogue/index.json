@@ -2,7 +2,8 @@
   {
     "country": "FR",
     "file": "fr.tsv.z",
-    "generated": "2026-11-30",
+    "format": 2,
+    "generated": "2026-12-01",
     "licence": "Licence Ouverte / Open Licence (Etalab 1.0)",
     "licence_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
     "products": 17179,
@@ -11,7 +12,8 @@
   {
     "country": "ES",
     "file": "es.tsv.z",
-    "generated": "2026-11-30",
+    "format": 2,
+    "generated": "2026-12-01",
     "licence": "Reutilización con cita de la fuente (Aviso legal AEMPS)",
     "licence_url": "https://www.aemps.gob.es/aviso-legal/",
     "products": 20741,
@@ -20,7 +22,8 @@
   {
     "country": "IT",
     "file": "it.tsv.z",
-    "generated": "2026-11-30",
+    "format": 2,
+    "generated": "2026-12-01",
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "products": 160086,

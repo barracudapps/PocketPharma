@@ -116,6 +116,7 @@ pub fn parse(cis: &[u8], cip: &[u8], compo: &[u8], cpd: &[u8]) -> (Vec<Row>, usi
             strength,
             form_text: form.clone(),
             rx: rx.contains(&c[0]),
+            leaflet: c[0].clone(),
         });
     }
     (rows, read)
@@ -147,6 +148,7 @@ mod tests {
         assert_eq!(read, 4);
         assert_eq!(rows.len(), 2);
         assert_eq!(rows[0].gtin14, "03400930000019");
+        assert_eq!(rows[0].leaflet, "61266250");
         assert_eq!(rows[0].ingredients, vec!["paracétamol (fraction)"]);
         assert_eq!(rows[0].strength, "1000 mg");
         assert!(!rows[0].rx);

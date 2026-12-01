@@ -6,7 +6,7 @@ mod es;
 mod fr;
 mod it;
 
-use common::{build_tsv, deflate, Built};
+use common::{build_tsv, deflate, Built, FORMAT};
 use std::fs;
 use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
@@ -104,7 +104,7 @@ fn build_fr(cache: &Path, date: &str) -> Result<Output, String> {
     }
     Ok(Output {
         country: "FR",
-        built: build_tsv(rows, read, fr::SOURCE, fr::LICENCE, date),
+        built: build_tsv(rows, read, fr::SOURCE, fr::LICENCE, date, "FR"),
         source: fr::SOURCE.into(),
         licence: fr::LICENCE,
         licence_url: fr::LICENCE_URL,
@@ -146,7 +146,7 @@ fn build_es(cache: &Path, date: &str) -> Result<Output, String> {
     let source = format!("{} (datos a fecha {listing})", es::SOURCE_PREFIX);
     Ok(Output {
         country: "ES",
-        built: build_tsv(rows, read, &source, es::LICENCE, date),
+        built: build_tsv(rows, read, &source, es::LICENCE, date, "ES"),
         source,
         licence: es::LICENCE,
         licence_url: es::LICENCE_URL,
@@ -165,7 +165,7 @@ fn build_it(cache: &Path, date: &str) -> Result<Output, String> {
     }
     Ok(Output {
         country: "IT",
-        built: build_tsv(rows, read, it::SOURCE, it::LICENCE, date),
+        built: build_tsv(rows, read, it::SOURCE, it::LICENCE, date, "IT"),
         source: it::SOURCE.into(),
         licence: it::LICENCE,
         licence_url: it::LICENCE_URL,
@@ -182,7 +182,14 @@ fn main() {
     };
     let date = chrono::Local::now().format("%Y-%m-%d").to_string();
     fs::create_dir_all(&args.out).expect("cannot create output dir");
-    let mut index = Vec::new();
+    // Previous index entries are kept for countries that are not rebuilt (or fail), so a
+    // partial run never drops a catalogue that is still shipped.
+    let index_path = args.out.join("index.json");
+    let mut index: Vec<serde_json::Value> = fs::read_to_string(&index_path)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default();
+    let mut built = 0;
     let mut failed = false;
     for cc in &args.only {
         println!("[{}]", cc.to_uppercase());
@@ -199,18 +206,25 @@ fn main() {
                 fs::write(args.out.join(&file), &z).expect("cannot write catalogue");
                 let s = &o.built.stats;
                 println!(
-                    "  packs read {} | kept {} | rx {} | with strength_mg {} | {} -> {} bytes",
+                    "  packs read {} | kept {} | rx {} | with strength_mg {} | with leaflet {} | {} -> {} bytes",
                     s.read,
                     s.kept,
                     s.rx,
                     s.with_strength_mg,
+                    s.with_leaflet,
                     o.built.tsv.len(),
                     z.len()
                 );
-                index.push(serde_json::json!({
+                let entry = serde_json::json!({
                     "country": o.country, "file": file, "products": s.kept, "source": o.source,
                     "licence": o.licence, "licence_url": o.licence_url, "generated": date,
-                }));
+                    "format": FORMAT,
+                });
+                match index.iter_mut().find(|e| e["country"] == o.country) {
+                    Some(e) => *e = entry,
+                    None => index.push(entry),
+                }
+                built += 1;
             }
             Err(e) => {
                 failed = true;
@@ -218,12 +232,13 @@ fn main() {
             }
         }
     }
-    if !index.is_empty() {
+    if built > 0 {
         let json = serde_json::to_string_pretty(&index).unwrap();
-        fs::write(args.out.join("index.json"), json + "\n").expect("cannot write index.json");
+        fs::write(&index_path, json + "\n").expect("cannot write index.json");
         println!(
-            "wrote {} ({} countries)",
-            args.out.join("index.json").display(),
+            "wrote {} ({} rebuilt, {} listed)",
+            index_path.display(),
+            built,
             index.len()
         );
     }

@@ -1,0 +1,961 @@
+{
+  "_source": "paracetamol: EMC Paracetamol 500 mg Tablets (PL, prod. 5164) + BDPM Doliprane 1000 mg RCP; ibuprofen: EMC Nurofen 200 mg Tablets (5936); acetylsalicylic_acid: EMC Nu-Seals/Aspirin 300 mg (8627); diclofenac_gel: EMC Voltarol Pain-eze Emulgel 1.16% (8773); throat_lozenge_antiseptic: EMC Strepsils Original (5638); dextromethorphan: EMC Benylin Dry Coughs 7.5 mg/5 ml (1523), serotonin syndrome from 4.4; acetylcysteine: EMC Acepiro 600 mg effervescent (13849); honey_syrup: no SmPC (food/medical device) - general allergy and infant botulism (<1 year) warnings; saline_nasal: no SmPC (medical device) - typical device leaflets; xylometazoline: EMC Otrivine Blocked Nose Relief 0.1% (3008); cetirizine: EMC Zirtek Allergy 10 mg (6751); loratadine: EMC Clarityn Allergy 10 mg (3505); alginate_antacid: EMC Gaviscon Advance Peppermint (11924); omeprazole: EMC Pyrocalm Control 20 mg (9154); oral_rehydration_salts: EMC Dioralyte Natural (2771, 4.8 'none stated') + 4.4 strength warning; loperamide: EMC Imodium Instants (367); macrogol: EMC Movicol 13.7 g (1025); dimenhydrinate: DE Vomex A Dragees 50 mg leaflet (frequencies) + FAMHP R Calm 50 mg SmPC; hydrocortisone_cream: EMC Hydrocortisone Cream 1% (14397); chlorhexidine: EMC Savlon Antiseptic Cream (6330); burn_gel: BDPM Biafine emulsion (trolamine) RCP; aciclovir_cream: EMC Zovirax Cold Sore Cream 5% (27); terbinafine_cream: EMC Lamisil AT 1% Cream (6325); clotrimazole: EMC Canesten Cream 1% (1282); artificial_tears: EMC Hypromellose Eye Drops BPC 0.3% (3537)",
+  "_reviewed": "2026-12-01",
+  "ingredients": {
+    "paracetamol": [
+      {
+        "effect": "rash",
+        "freq": "rare",
+        "serious": false
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "severe_skin_reaction",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "blood_disorder",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "liver_damage",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "ibuprofen": [
+      {
+        "effect": "stomach_pain",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "headache",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "stomach_bleeding",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "severe_skin_reaction",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "kidney_damage",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "liver_damage",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "blood_disorder",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "acetylsalicylic_acid": [
+      {
+        "effect": "indigestion",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "bleeding_easily",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "tinnitus",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "stomach_bleeding",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "brain_bleeding",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "blood_disorder",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "diclofenac_gel": [
+      {
+        "effect": "rash",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "itching",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "contact_dermatitis",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "skin_blisters",
+        "freq": "rare",
+        "serious": false
+      },
+      {
+        "effect": "hives",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "photosensitivity",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "angioedema",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "throat_lozenge_antiseptic": [
+      {
+        "effect": "mouth_discomfort",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "allergic_reaction",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "dextromethorphan": [
+      {
+        "effect": "drowsiness",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "dizziness",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "vomiting",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "confusion",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "drug_dependence",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "seizure",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "slow_breathing",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "serotonin_syndrome",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "acetylcysteine": [
+      {
+        "effect": "nausea",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "vomiting",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "diarrhoea",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "stomach_pain",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "headache",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "allergic_reaction",
+        "freq": "uncommon",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "uncommon",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "uncommon",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "severe_skin_reaction",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "honey_syrup": [
+      {
+        "effect": "allergic_reaction",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "infant_botulism",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "saline_nasal": [
+      {
+        "effect": "nasal_irritation",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "sneezing",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "nosebleed",
+        "freq": "unknown",
+        "serious": false
+      }
+    ],
+    "xylometazoline": [
+      {
+        "effect": "headache",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nasal_dryness",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nasal_irritation",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nosebleed",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "rebound_congestion",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "fast_heartbeat",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "blurred_vision",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "angioedema",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "cetirizine": [
+      {
+        "effect": "drowsiness",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "fatigue",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "dizziness",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "headache",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "dry_mouth",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "seizure",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "liver_damage",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "loratadine": [
+      {
+        "effect": "drowsiness",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "headache",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "increased_appetite",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "insomnia",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "fast_heartbeat",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "seizure",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "liver_damage",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "alginate_antacid": [
+      {
+        "effect": "diarrhoea",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "vomiting",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "hives",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "omeprazole": [
+      {
+        "effect": "headache",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "stomach_pain",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "diarrhoea",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "constipation",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "angioedema",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "liver_damage",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "kidney_damage",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "severe_skin_reaction",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "oral_rehydration_salts": [
+      {
+        "effect": "vomiting",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "allergic_reaction",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "salt_imbalance",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "loperamide": [
+      {
+        "effect": "constipation",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "flatulence",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "headache",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "dizziness",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "stomach_pain",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "bowel_blockage",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "severe_skin_reaction",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "pancreatitis",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "macrogol": [
+      {
+        "effect": "stomach_pain",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "bloating",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "diarrhoea",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "nausea",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "vomiting",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "flatulence",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "anal_discomfort",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "salt_imbalance",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "dimenhydrinate": [
+      {
+        "effect": "drowsiness",
+        "freq": "very_common",
+        "serious": false
+      },
+      {
+        "effect": "headache",
+        "freq": "very_common",
+        "serious": false
+      },
+      {
+        "effect": "dizziness",
+        "freq": "very_common",
+        "serious": false
+      },
+      {
+        "effect": "dry_mouth",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "fast_heartbeat",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "urinary_retention",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "blurred_vision",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "blood_disorder",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "hydrocortisone_cream": [
+      {
+        "effect": "skin_thinning",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "skin_infection_spread",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "acne",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "skin_colour_change",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "steroid_withdrawal_flare",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "blurred_vision",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "allergic_reaction",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "chlorhexidine": [
+      {
+        "effect": "skin_irritation",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "contact_dermatitis",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "hives",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "very_rare",
+        "serious": true
+      },
+      {
+        "effect": "eye_damage",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "burn_gel": [
+      {
+        "effect": "skin_irritation",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "allergic_reaction",
+        "freq": "rare",
+        "serious": true
+      },
+      {
+        "effect": "contact_dermatitis",
+        "freq": "very_rare",
+        "serious": false
+      }
+    ],
+    "aciclovir_cream": [
+      {
+        "effect": "skin_irritation",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "skin_peeling",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "itching",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "contact_dermatitis",
+        "freq": "rare",
+        "serious": false
+      },
+      {
+        "effect": "hives",
+        "freq": "very_rare",
+        "serious": false
+      },
+      {
+        "effect": "angioedema",
+        "freq": "very_rare",
+        "serious": true
+      }
+    ],
+    "terbinafine_cream": [
+      {
+        "effect": "skin_peeling",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "itching",
+        "freq": "common",
+        "serious": false
+      },
+      {
+        "effect": "skin_irritation",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "skin_colour_change",
+        "freq": "uncommon",
+        "serious": false
+      },
+      {
+        "effect": "eye_irritation",
+        "freq": "rare",
+        "serious": false
+      },
+      {
+        "effect": "contact_dermatitis",
+        "freq": "rare",
+        "serious": false
+      },
+      {
+        "effect": "allergic_reaction",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "clotrimazole": [
+      {
+        "effect": "skin_irritation",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "itching",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "rash",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "skin_blisters",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "anaphylaxis",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "angioedema",
+        "freq": "unknown",
+        "serious": true
+      },
+      {
+        "effect": "bronchospasm",
+        "freq": "unknown",
+        "serious": true
+      }
+    ],
+    "artificial_tears": [
+      {
+        "effect": "eye_irritation",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "blurred_vision",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "eye_pain",
+        "freq": "unknown",
+        "serious": false
+      },
+      {
+        "effect": "red_eye",
+        "freq": "unknown",
+        "serious": false
+      }
+    ]
+  }
+}

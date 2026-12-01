@@ -2,8 +2,12 @@
 //! `tools/catalogue-builder` and `docs/technical/catalogue.md`).
 //!
 //! Shipped per country as a DEFLATE-compressed TSV:
-//! `gtin14 \t name \t ingredients(;) \t strength \t form \t rx(0|1) \t strength_mg`
-//! The first line is a `#` header with source and date.
+//! `gtin14 \t name \t ingredients(;) \t strength \t form \t rx(0|1) \t strength_mg \t leaflet`
+//! The first line is a `#` header with source and date (format 2 adds `| country XX`).
+//!
+//! `leaflet` (format 2, optional: older files stop at `strength_mg`) is the source identifier
+//! of the official patient leaflet, see [`leaflet_url`]:
+//! FR = CIS code, ES = CIMA `nregistro`, IT = `<codice SIS>/<AIC6>`.
 
 use crate::model::{DosageForm, StockItem};
 use crate::text::{fold, matches};
@@ -18,9 +22,18 @@ pub struct Product {
     pub form: DosageForm,
     pub prescription_only: bool,
     pub strength_mg: Option<f64>,
+    /// Source identifier of the official patient leaflet (empty when unknown).
+    pub leaflet: String,
+    /// ISO country of the catalogue the product comes from ("FR", "ES", "IT"; "" if unknown).
+    pub country: &'static str,
 }
 
 impl Product {
+    /// URL of the official patient leaflet (notice / prospecto / foglio illustrativo).
+    pub fn leaflet_url(&self) -> Option<String> {
+        leaflet_url(self.country, &self.leaflet)
+    }
+
     pub fn to_item(&self, now: chrono::NaiveDateTime) -> StockItem {
         let mut it = StockItem::new(self.name.clone(), now);
         it.gtin = self.gtin.clone();
@@ -36,9 +49,78 @@ impl Product {
 #[derive(Debug, Default)]
 pub struct Catalogue {
     pub header: String,
+    /// ISO country ("FR", "ES", "IT") read from the header; "" if unknown.
+    pub country: &'static str,
     products: Vec<Product>,
     folded: Vec<String>,
     by_gtin: HashMap<String, usize>,
+}
+
+/// Countries whose leaflet links are known.
+pub fn country_code(cc: &str) -> Option<&'static str> {
+    match cc.trim().to_ascii_uppercase().as_str() {
+        "FR" => Some("FR"),
+        "ES" => Some("ES"),
+        "IT" => Some("IT"),
+        _ => None,
+    }
+}
+
+/// Country from a catalogue header: explicit `| country XX` (format 2), otherwise the source.
+fn country_from_header(h: &str) -> &'static str {
+    let explicit = h
+        .split('|')
+        .find_map(|p| p.trim().strip_prefix("country "))
+        .and_then(country_code);
+    explicit.unwrap_or_else(|| {
+        let h = h.trim_start();
+        if h.starts_with("ANSM") {
+            "FR"
+        } else if h.starts_with("AEMPS") {
+            "ES"
+        } else if h.starts_with("AIFA") {
+            "IT"
+        } else {
+            ""
+        }
+    })
+}
+
+fn digits(s: &str, min: usize, max: usize) -> bool {
+    (min..=max).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit())
+}
+
+fn alnum(s: &str, max: usize) -> bool {
+    (1..=max).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_alphanumeric())
+}
+
+/// Official patient leaflet URL for a catalogue `leaflet` identifier.
+/// - FR (ANSM BDPM, CIS code): `…/medicament/<CIS>/extrait#tab-notice`
+/// - ES (AEMPS CIMA, nregistro): `…/cima/dochtml/p/<nregistro>/P_<nregistro>.html`; parallel
+///   imports (`…IP1`, non-numeric nregistro) only have the PDF `…/cima/pdfs/es/p/<n>/<n>_p.pdf`
+/// - IT (AIFA Banca dati farmaci, `<SIS>/<AIC6>`): PDF from the AIFA "stampati" service.
+pub fn leaflet_url(country: &str, id: &str) -> Option<String> {
+    let id = id.trim();
+    match country_code(country)? {
+        "FR" if digits(id, 8, 8) => Some(format!(
+            "https://base-donnees-publique.medicaments.gouv.fr/medicament/{id}/extrait#tab-notice"
+        )),
+        "ES" if digits(id, 1, 12) => Some(format!(
+            "https://cima.aemps.es/cima/dochtml/p/{id}/P_{id}.html"
+        )),
+        "ES" if alnum(id, 24) => Some(format!(
+            "https://cima.aemps.es/cima/pdfs/es/p/{id}/{id}_p.pdf"
+        )),
+        "IT" => {
+            let (sis, aic6) = id.split_once('/')?;
+            (digits(sis, 1, 8) && digits(aic6, 6, 6)).then(|| {
+                format!(
+                    "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/{sis}/farmaci/{aic6}/stampati?ts=FI"
+                )
+            })
+        }
+        _ => None,
+    }
 }
 
 pub fn form_code(f: DosageForm) -> &'static str {
@@ -190,6 +272,7 @@ impl Catalogue {
         for line in tsv.lines() {
             if let Some(h) = line.strip_prefix('#') {
                 c.header = h.trim().to_string();
+                c.country = country_from_header(&c.header);
                 continue;
             }
             let f: Vec<&str> = line.split('\t').collect();
@@ -208,6 +291,8 @@ impl Catalogue {
                 form: form_from_code(f[4]),
                 prescription_only: f[5] == "1",
                 strength_mg: f.get(6).and_then(|x| x.parse().ok()),
+                leaflet: f.get(7).map(|x| x.trim().to_string()).unwrap_or_default(),
+                country: c.country,
             };
             if !p.gtin.is_empty() {
                 c.by_gtin.insert(p.gtin.clone(), c.products.len());
@@ -223,6 +308,14 @@ impl Catalogue {
         let raw =
             miniz_oxide::inflate::decompress_to_vec_with_limit(bytes, 512 * 1024 * 1024).ok()?;
         Some(Self::from_tsv(std::str::from_utf8(&raw).ok()?))
+    }
+
+    /// Override the country (e.g. for an old file whose header does not name it).
+    pub fn set_country(&mut self, cc: &str) {
+        self.country = country_code(cc).unwrap_or("");
+        for p in &mut self.products {
+            p.country = self.country;
+        }
     }
 
     pub fn len(&self) -> usize {
@@ -269,6 +362,70 @@ mod tests {
         );
         assert!(c.by_code("8470007127296").unwrap().prescription_only);
         assert_eq!(c.search("doli 1000", 5).len(), 1);
+    }
+
+    #[test]
+    fn leaflet_column_is_optional() {
+        // Format 1 (no leaflet column, no country token): country guessed from the source.
+        let old = "# ANSM – Base | Licence | generated 2026-11-30 | 1 products\n03400930000019\tDOLIPRANE\tparacetamol\t1000 mg\ttab\t0\t1000\n";
+        let c = Catalogue::from_tsv(old);
+        let p = c.by_code("3400930000019").unwrap();
+        assert_eq!((c.country, p.country, p.leaflet.as_str()), ("FR", "FR", ""));
+        assert_eq!(p.strength_mg, Some(1000.0));
+        assert_eq!(p.leaflet_url(), None);
+
+        // Format 2: trailing leaflet column (also with an empty strength_mg) + country token.
+        let new = "# Src | Lic | generated 2026-12-01 | 2 products | country ES\n08470007127296\tIBUPROFENO 400\tibuprofeno\t400 mg\ttab\t1\t400\t75395\n08470006000006\tX\t\t\toth\t0\t\t1171251010\n";
+        let c = Catalogue::from_tsv(new);
+        assert_eq!(c.country, "ES");
+        let p = c.by_code("8470007127296").unwrap();
+        assert_eq!(p.leaflet, "75395");
+        assert_eq!(p.strength_mg, Some(400.0));
+        assert_eq!(
+            p.leaflet_url().as_deref(),
+            Some("https://cima.aemps.es/cima/dochtml/p/75395/P_75395.html")
+        );
+        let q = c.by_code("08470006000006").unwrap();
+        assert_eq!((q.strength_mg, q.leaflet.as_str()), (None, "1171251010"));
+
+        let mut c = Catalogue::from_tsv(old);
+        c.set_country("it");
+        assert_eq!(c.by_code("3400930000019").unwrap().country, "IT");
+        // A product still converts to a stock item.
+        let now = chrono::NaiveDate::from_ymd_opt(2026, 1, 1)
+            .unwrap()
+            .and_hms_opt(0, 0, 0)
+            .unwrap();
+        assert_eq!(p.to_item(now).gtin, "08470007127296");
+    }
+
+    #[test]
+    fn leaflet_urls() {
+        assert_eq!(
+            leaflet_url("FR", "61266250").as_deref(),
+            Some("https://base-donnees-publique.medicaments.gouv.fr/medicament/61266250/extrait#tab-notice")
+        );
+        assert_eq!(
+            leaflet_url("es", "1171251010").as_deref(),
+            Some("https://cima.aemps.es/cima/dochtml/p/1171251010/P_1171251010.html")
+        );
+        assert_eq!(
+            leaflet_url("IT", "219/012745").as_deref(),
+            Some("https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/012745/stampati?ts=FI")
+        );
+        assert_eq!(
+            leaflet_url("ES", "3400935557506IP1").as_deref(),
+            Some("https://cima.aemps.es/cima/pdfs/es/p/3400935557506IP1/3400935557506IP1_p.pdf")
+        );
+        assert_eq!(leaflet_url("FR", ""), None);
+        assert_eq!(leaflet_url("FR", "6126625"), None);
+        assert_eq!(leaflet_url("ES", "75395/../x"), None);
+        assert_eq!(leaflet_url("IT", "012745"), None);
+        assert_eq!(leaflet_url("IT", "219/12745"), None);
+        assert_eq!(leaflet_url("BE", "61266250"), None);
+        assert_eq!(country_from_header("AIFA – x | CC BY 4.0"), "IT");
+        assert_eq!(country_from_header("x | country fr"), "FR");
+        assert_eq!(country_from_header("unknown"), "");
     }
 
     #[test]

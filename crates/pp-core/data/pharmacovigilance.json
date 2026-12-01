@@ -1,0 +1,190 @@
+{
+  "_source": "EMA QRD Appendix V (EMA/67830/2013 v36, 27 Oct 2026), EMA 'National registers of authorised medicines' page, and each national competent authority's website. Each URL was fetched on the verification date (HTTP 200 or a normal redirect unless a note says otherwise).",
+  "_verified": "2026-12-01",
+  "eu": {
+    "report_info_url": "https://www.ema.europa.eu/en/about-us/what-we-do/safety-medicines/reporting-suspected-side-effects",
+    "eu_db_url": "https://www.ema.europa.eu/en/medicines"
+  },
+  "countries": {
+    "AT": {
+      "authority": "BASG",
+      "report_url": "https://nebenwirkung.basg.gv.at/",
+      "medicines_db_url": "https://medikamente.basg.gv.at/de/medicinal-products/"
+    },
+    "BE": {
+      "authority": "FAMHP / AFMPS / FAGG",
+      "report_url": "https://www.notifieruneffetindesirable.be/",
+      "medicines_db_url": "https://medicinesdatabase.be/",
+      "note": "Dutch version of the patient form: https://www.eenbijwerkingmelden.be/",
+      "report_url_lang": {
+        "nl": "https://www.eenbijwerkingmelden.be/"
+      }
+    },
+    "BG": {
+      "authority": "BDA (ИАЛ)",
+      "report_url": "https://www.bda.bg/bg/%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D1%8F%D1%80-%D0%B7%D0%B0-%D1%81%D1%8A%D0%BE%D0%B1%D1%89%D0%B0%D0%B2%D0%B0%D0%BD%D0%B5-%D0%BD%D0%B0-%D0%BD%D0%B5%D0%B6%D0%B5%D0%BB%D0%B0%D0%BD%D0%B8-%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B8-%D1%80%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D0%B8-%D0%BE%D1%82-%D0%BD%D0%B5%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B8-%D0%BB%D0%B8%D1%86%D0%B0",
+      "medicines_db_url": "https://www.bda.bg/bg/%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B8/%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B8-%D0%BD%D0%B0-%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B8-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%B8"
+    },
+    "CH": {
+      "authority": "Swissmedic",
+      "report_url": "https://nebenwirkung-melden.swissmedic.ch/",
+      "medicines_db_url": "https://www.swissmedicinfo.ch/",
+      "note": "Patient form blocks automated fetches (HTTP 403); info page: https://www.swissmedic.ch/de/product-safety/report-problems/report-adverse-reactions/patientinnen-und-patienten.html"
+    },
+    "CY": {
+      "authority": "Pharmaceutical Services, Ministry of Health",
+      "report_url": "https://www.kitrinikarta.gov.cy/",
+      "medicines_db_url": null,
+      "note": "kitrinikarta.gov.cy (national Yellow Card system, open to patients) redirects to https://www.phs.moh.gov.cy/yellowcard/index.jsf. The Cyprus government sites only answered intermittently from the verification host (connection resets). EMA lists https://www.phs.moh.gov.cy/index_en.html as the national register entry point, but it could not be checked, so the database is null."
+    },
+    "CZ": {
+      "authority": "SÚKL",
+      "report_url": "https://nezadouciucinky.sukl.cz/",
+      "medicines_db_url": "https://prehledy.sukl.cz/prehled_leciv.html"
+    },
+    "DE": {
+      "authority": "BfArM / PEI",
+      "report_url": "https://nebenwirkungen.bund.de/",
+      "medicines_db_url": "https://www.pharmnet-bund.de/PharmNet/DE/Oeffentlichkeit/Arzneimittel-Informationssystem/_node.html",
+      "note": "nebenwirkungen.bund.de blocks automated fetches (HTTP 403) but is the official BfArM/PEI portal. PharmNet.Bund AMIce is publicly searchable, but package leaflets are not available for every product."
+    },
+    "DK": {
+      "authority": "Lægemiddelstyrelsen (DKMA)",
+      "report_url": "https://www.meldenbivirkning.dk/",
+      "medicines_db_url": "https://xnet.dkma.dk/indlaegsseddel/leaflets/leaflets.faces",
+      "note": "Official short URL from the EMA QRD Appendix V. It redirects to https://laegemiddelstyrelsen.dk/da/bivirkninger/bivirkninger-ved-medicin/meld-en-bivirkning, which was slow or timed out at times during verification."
+    },
+    "EE": {
+      "authority": "Ravimiamet",
+      "report_url": "https://www.ravimiamet.ee/teata-ravimi-voi-vaktsiini-korvaltoimest-inimesel",
+      "medicines_db_url": "https://www.ravimiregister.ee/"
+    },
+    "ES": {
+      "authority": "AEMPS",
+      "report_url": "https://www.notificaram.es/",
+      "medicines_db_url": "https://cima.aemps.es/cima/publico/home.html"
+    },
+    "FI": {
+      "authority": "Fimea",
+      "report_url": "https://fimea.fi/en/for_public/safety_of_medicines/submitting-a-report-on-an-adverse-reaction",
+      "medicines_db_url": "https://fimea.fi/laakehaut_ja_luettelot/laakehaku",
+      "note": "Information page, not the form itself: the online form (haittavaikutusilmoitus.easiointi.fimea.fi) requires Suomi.fi identification. fimea.fi returns HTTP 403 to curl, but WebFetch could read it."
+    },
+    "FR": {
+      "authority": "ANSM",
+      "report_url": "https://signalement.social-sante.gouv.fr/",
+      "medicines_db_url": "https://base-donnees-publique.medicaments.gouv.fr/"
+    },
+    "GB": {
+      "authority": "MHRA",
+      "report_url": "https://yellowcard.mhra.gov.uk/",
+      "medicines_db_url": "https://products.mhra.gov.uk/"
+    },
+    "GR": {
+      "authority": "EOF",
+      "report_url": "https://www.eof.gr/kitrini-karta/",
+      "medicines_db_url": "https://services.eof.gr/human-search/home.xhtml",
+      "note": "EOF Yellow Card page for patients and professionals. Its electronic submission button opens www.kitrinikarta.gr, which was unreachable from the verification host."
+    },
+    "HR": {
+      "authority": "HALMED",
+      "report_url": "https://vigiflow-eforms.who-umc.org/hr/adr",
+      "medicines_db_url": "https://www.halmed.hr/Lijekovi/Baza-lijekova/",
+      "note": "HALMED's 'On-line prijava' form (hosted on WHO-UMC VigiFlow), linked from https://www.halmed.hr/Farmakovigilancija/Kako-prijaviti-nuspojavu/"
+    },
+    "HU": {
+      "authority": "NNGYK (formerly OGYÉI)",
+      "report_url": "https://mellekhatas.nngyk.gov.hu/",
+      "medicines_db_url": "https://ogyei.gov.hu/gyogyszeradatbazis",
+      "note": "The report URL redirects to mellekhatas.ogyei.gov.hu (HTTP 200). ogyei.gov.hu refused connections from the verification host. The database URL comes from the EMA national-registers list and is linked from nngyk.gov.hu."
+    },
+    "IE": {
+      "authority": "HPRA",
+      "report_url": "https://www.hpra.ie/report-an-issue/medicines-for-human-use/side-effects",
+      "medicines_db_url": "https://www.hpra.ie/find-a-medicine/for-human-use/authorised-medicines"
+    },
+    "IS": {
+      "authority": "Lyfjastofnun (IMA)",
+      "report_url": "https://www.lyfjastofnun.is/lyf/lyfjagat/tilkynna-aukaverkun-lyfs/",
+      "medicines_db_url": "https://www.serlyfjaskra.is/",
+      "note": "Information page, not the form itself: the e-service (e-service.hava.ima.is) requires island.is login. The page also links paper forms."
+    },
+    "IT": {
+      "authority": "AIFA",
+      "report_url": "https://servizionline.aifa.gov.it/schedasegnalazioni/",
+      "medicines_db_url": "https://medicinali.aifa.gov.it/",
+      "note": "Information page: https://www.aifa.gov.it/content/segnalazioni-reazioni-avverse"
+    },
+    "LI": {
+      "authority": "Amt für Gesundheit (LLV)",
+      "report_url": "https://www.llv.li/en/business/industry-professional-associations/health-professions-and-therapeutic-products/pharmaceuticals/drug-monitoring",
+      "medicines_db_url": "https://www.swissmedicinfo.ch/",
+      "note": "No national patient form. Reports on Swiss-authorised medicines (most products in LI, under the customs treaty) go to Swissmedic (patient form https://nebenwirkung-melden.swissmedic.ch/). The LLV page blocks automated fetches (HTTP 403). The database is Swissmedic's, since LI has no national leaflet database."
+    },
+    "LT": {
+      "authority": "VVKT",
+      "report_url": "https://vapris.vvkt.lt/vvkt-web/public/nrv/PATIENT_PUBLIC",
+      "medicines_db_url": "https://vapris.vvkt.lt/vvkt-web/public/medications"
+    },
+    "LU": {
+      "authority": "Direction de la santé (DPM) / CRPV Nancy",
+      "report_url": "https://guichet.public.lu/fr/citoyens/sante/notification-effets-indesirables-medicaments.html",
+      "medicines_db_url": null,
+      "note": "Information page with a downloadable patient form (PDF/Word, FR/DE/EN), sent by e-mail or post. No online form. There is no public leaflet database: the Direction de la santé only publishes an Excel list of authorised medicines."
+    },
+    "LV": {
+      "authority": "ZVA",
+      "report_url": "https://dati.zva.gov.lv/pharmvg/pa/",
+      "medicines_db_url": "https://dati.zva.gov.lv/zalu-registrs/"
+    },
+    "MT": {
+      "authority": "Malta Medicines Authority",
+      "report_url": "https://medicinesauthority.gov.mt/adrportal",
+      "medicines_db_url": "https://medicinesauthority.gov.mt/advanced-search"
+    },
+    "NL": {
+      "authority": "Lareb (for CBG-MEB)",
+      "report_url": "https://meldformulier.lareb.nl/Forms/reportform",
+      "medicines_db_url": "https://www.geneesmiddeleninformatiebank.nl/"
+    },
+    "NO": {
+      "authority": "DMP",
+      "report_url": "https://www.dmp.no/pasientmelding",
+      "medicines_db_url": "https://www.legemiddelsok.no/",
+      "note": "DMP patient page. It links the helsenorge.no e-form (https://tjenester.helsenorge.no/skjemautfyller-v2/SLV-PasRapp-2020), which requires ID-porten login."
+    },
+    "PL": {
+      "authority": "URPL",
+      "report_url": "https://smz.ezdrowie.gov.pl/",
+      "medicines_db_url": "https://rejestrymedyczne.ezdrowie.gov.pl/rpl/search/public",
+      "note": "SMZ: choose 'Pacjent', then 'Wypełnij bez logowania' to report without logging in. The site announces migration to smz2.ezdrowie.gov.pl, which returned HTTP 500 at verification time."
+    },
+    "PT": {
+      "authority": "INFARMED",
+      "report_url": "https://www.infarmed.pt/web/infarmed/submissaoram",
+      "medicines_db_url": "https://extranet.infarmed.pt/INFOMED-fo/"
+    },
+    "RO": {
+      "authority": "ANMDMR",
+      "report_url": "https://www.anm.ro/medicamente-de-uz-uman/farmacovigilenta/raporteaza-o-reactie-adversa/",
+      "medicines_db_url": "https://nomenclator.anm.ro/medicamente"
+    },
+    "SE": {
+      "authority": "Läkemedelsverket",
+      "report_url": "https://www.lakemedelsverket.se/sv/rapportera-biverkningar",
+      "medicines_db_url": "https://www.lakemedelsverket.se/sv/sok-lakemedelsfakta"
+    },
+    "SI": {
+      "authority": "JAZMP",
+      "report_url": "https://vigiflow-eforms.who-umc.org/si/primary",
+      "medicines_db_url": "https://www.cbz.si/cbz/bazazdr2.nsf/Search/$searchForm?SearchView",
+      "note": "JAZMP online form (hosted on WHO-UMC VigiFlow), linked from https://www.jazmp.si/humana-zdravila/farmakovigilanca/porocanje-o-nezelenih-ucinkih-zdravil/"
+    },
+    "SK": {
+      "authority": "ŠÚKL",
+      "report_url": "https://portal.sukl.sk/eskadra/",
+      "medicines_db_url": "https://www.sukl.sk/rozsirene-vyhladavanie",
+      "note": "Patient information page: https://www.sukl.sk/pre-verejnost-pacientov-a-media/sluzby-pre-verejnost/hlasenie-podozreni-na-neziaduce-ucinky-liekov"
+    }
+  }
+}

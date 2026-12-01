@@ -11,8 +11,10 @@ pub mod i18n;
 pub mod kb;
 pub mod merge;
 pub mod model;
+pub mod pharmacovigilance;
 pub mod schedule;
 pub mod share;
+pub mod sideeffects;
 pub mod text;
 
 pub use i18n::{t, tf, Lang};

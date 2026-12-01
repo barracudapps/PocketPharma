@@ -307,6 +307,10 @@ pub struct Person {
     /// Emergency card: anything first responders should know.
     #[serde(default)]
     pub medical_notes: String,
+    /// Communicates in writing or sign language (deaf, hard of hearing,
+    /// speech impaired): the emergency hub puts the text/SMS options first.
+    #[serde(default)]
+    pub text_only: bool,
 }
 
 impl Person {
@@ -325,6 +329,7 @@ impl Person {
             || !self.blood_type.trim().is_empty()
             || !self.ice_phone.trim().is_empty()
             || !self.medical_notes.trim().is_empty()
+            || self.text_only
     }
     pub fn is_child(&self, today: NaiveDate) -> bool {
         self.age_years(today).is_some_and(|a| a < 12)
@@ -396,6 +401,28 @@ pub struct Intake {
     pub at: NaiveDateTime,
     pub amount: f64,
     pub status: IntakeStatus,
+}
+
+/// A side effect the user noticed and wrote down ("I felt dizzy after X").
+/// Kept on the device to show a doctor or pharmacist; never interpreted.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EffectNote {
+    pub id: String,
+    pub person_id: String,
+    /// Cabinet item, if still present.
+    #[serde(default)]
+    pub item_id: Option<String>,
+    /// Medicine name at the time of the note (kept when the item is deleted).
+    pub medicine_name: String,
+    pub date: NaiveDate,
+    /// Known effect id from the side-effect list, if the user picked one.
+    #[serde(default)]
+    pub effect: Option<String>,
+    #[serde(default)]
+    pub description: String,
+    /// The user says they reported it to the medicines agency.
+    #[serde(default)]
+    pub reported: bool,
 }
 
 /// A health professional in the user's address book (GP, radiologist...).
@@ -481,6 +508,8 @@ pub struct Vault {
     #[serde(default)]
     pub learned: Vec<LearnedProduct>,
     #[serde(default)]
+    pub effect_notes: Vec<EffectNote>,
+    #[serde(default)]
     pub transfer: Option<PendingTransfer>,
     /// Alert ids the user dismissed (re-raised if the situation changes).
     #[serde(default)]
@@ -522,6 +551,7 @@ impl Vault {
             patients: vec![],
             attachments: vec![],
             learned: vec![],
+            effect_notes: vec![],
             transfer: None,
             dismissed_alerts: vec![],
         }
@@ -554,6 +584,11 @@ impl Vault {
                 i.item_id = None;
             }
         }
+        for n in &mut self.effect_notes {
+            if n.item_id.as_deref() == Some(item_id) {
+                n.item_id = None;
+            }
+        }
     }
 
     /// Remove a household member and everything tied to them.
@@ -569,6 +604,7 @@ impl Vault {
         self.intakes.retain(|i| {
             i.person_id != person_id && !i.regimen_id.as_ref().is_some_and(|r| regs.contains(r))
         });
+        self.effect_notes.retain(|n| n.person_id != person_id);
     }
 
     /// Definitive deletion of a patient (professional profile). Removes the

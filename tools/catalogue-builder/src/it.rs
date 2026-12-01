@@ -44,6 +44,26 @@ pub fn strength_from_description(d: &str) -> String {
     String::new()
 }
 
+/// Leaflet id `<codice SIS>/<AIC6>` (the company code of the open data is the AIFA SIS code).
+fn leaflet_id(ditta: &str, farmaco: &str, aic: &str) -> String {
+    let sis = ditta.trim().trim_start_matches('0');
+    let farmaco = farmaco.trim();
+    let aic6 = if farmaco.is_empty() {
+        aic.get(..6).unwrap_or("")
+    } else {
+        farmaco
+    };
+    if sis.is_empty()
+        || !sis.bytes().all(|b| b.is_ascii_digit())
+        || aic6.is_empty()
+        || aic6.len() > 6
+        || !aic6.bytes().all(|b| b.is_ascii_digit())
+    {
+        return String::new();
+    }
+    format!("{sis}/{aic6:0>6}")
+}
+
 /// Returns (rows, rows read).
 pub fn parse(bytes: &[u8]) -> Result<(Vec<Row>, usize), String> {
     let text = decode_text(bytes);
@@ -55,6 +75,7 @@ pub fn parse(bytes: &[u8]) -> Result<(Vec<Row>, usize), String> {
             .position(|h| h.trim() == n)
             .ok_or(format!("missing column {n}"))
     };
+    let (c_farmaco, c_ditta) = (col("COD_FARMACO")?, col("CODICE_DITTA")?);
     let (c_aic, c_den, c_desc, c_stat, c_forma, c_pa) = (
         col("CODICE_AIC")?,
         col("DENOMINAZIONE")?,
@@ -97,6 +118,7 @@ pub fn parse(bytes: &[u8]) -> Result<(Vec<Row>, usize), String> {
                 .to_lowercase()
                 .replace("compressa", "compresse"),
             rx: false,
+            leaflet: leaflet_id(f[c_ditta], f[c_farmaco], aic),
         });
     }
     Ok((rows, read))
@@ -121,5 +143,7 @@ mod tests {
         assert_eq!(rows[1].strength, "250 mg");
         assert_eq!(rows[2].strength, "");
         assert_eq!(rows[0].ingredients, vec!["paracetamolo"]);
+        assert_eq!(rows[0].leaflet, "219/012745");
+        assert_eq!(rows[2].leaflet, "3399/000527");
     }
 }

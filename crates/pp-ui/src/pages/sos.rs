@@ -82,6 +82,11 @@ pub fn SosPage() -> impl IntoView {
     locate();
 
     let country = move || directory().country(&code.get()).cloned();
+    // Someone in the household communicates in writing: make that path prominent.
+    let text_first = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .is_some_and(|v| v.people.iter().any(|p| p.text_only))
+    });
 
     view! {
         <div class="page sos">
@@ -89,6 +94,10 @@ pub fn SosPage() -> impl IntoView {
             <section class="stack-sm">
                 <CallButton number="112".to_string() label=Signal::derive(move || tr("sos.call_112")) big=true/>
                 <p class="small muted center">{move || tr("sos.call_112_hint")}</p>
+                <button class=move || if text_first { "btn btn-block btn-xl btn-primary" } else { "btn btn-block" } type="button"
+                    on:click=move |_| st.go(Page::SosText)>
+                    <Icon name="mail"/><span>{move || tr("sos.text_btn")}</span>
+                </button>
             </section>
 
             <section class="card stack" aria-labelledby="sos-pos">
@@ -229,7 +238,24 @@ fn EmergencyCards() -> impl IntoView {
                             )
                         })
                         .collect();
-                    (p.clone(), p.age_years(today), treatments)
+                    let effects: Vec<String> = v
+                        .effect_notes
+                        .iter()
+                        .filter(|n| n.person_id == p.id)
+                        .map(|n| {
+                            let what = n
+                                .effect
+                                .as_ref()
+                                .map(|e| tr(&format!("se.{e}")))
+                                .unwrap_or_else(|| n.description.clone());
+                            format!(
+                                "{} — {what} ({})",
+                                n.medicine_name,
+                                crate::state::fmt_date(n.date)
+                            )
+                        })
+                        .collect();
+                    (p.clone(), p.age_years(today), treatments, effects)
                 })
                 .collect::<Vec<_>>()
         })
@@ -240,7 +266,7 @@ fn EmergencyCards() -> impl IntoView {
                 <h2 id="sos-cards" class="section-title">{move || tr("sos.cards")}</h2>
                 <p class="small muted">{move || tr("sos.cards_hint")}</p>
             </div>
-            {move || cards().into_iter().map(|(p, age, treatments)| {
+            {move || cards().into_iter().map(|(p, age, treatments, effects)| {
                 let empty = !p.has_emergency_info() && treatments.is_empty();
                 let conds: Vec<String> = p.conditions.iter()
                     .filter(|c| kb().conditions.iter().any(|k| k == *c))
@@ -257,6 +283,7 @@ fn EmergencyCards() -> impl IntoView {
                                     {p.weight_kg.map(|w| format!(" · {} kg", fmt_num(w)))}
                                 </span>
                             </div>
+                            {p.text_only.then(|| view! { <span class="badge badge-info">{move || tr("sos.text_only_badge")}</span> })}
                             {(!p.blood_type.trim().is_empty()).then(|| view! {
                                 <span class="badge badge-danger" title=move || tr("field.blood_type")>{p.blood_type.clone()}</span>
                             })}
@@ -276,6 +303,11 @@ fn EmergencyCards() -> impl IntoView {
                         {(!treatments.is_empty()).then(|| view! {
                             <div class="small"><strong>{move || tr("sos.treatments")}": "</strong>
                                 <ul class="facts">{treatments.into_iter().map(|t| view! { <li>{t}</li> }).collect_view()}</ul>
+                            </div>
+                        })}
+                        {(!effects.is_empty()).then(|| view! {
+                            <div class="small"><strong>{move || tr("sos.effects")}": "</strong>
+                                <ul class="facts">{effects.into_iter().map(|t| view! { <li>{t}</li> }).collect_view()}</ul>
                             </div>
                         })}
                         {(!p.medical_notes.trim().is_empty()).then(|| view! {
@@ -402,5 +434,201 @@ fn Metronome() -> impl IntoView {
             </button>
             <p class="small muted">{move || tr("fa.metronome_hint")}</p>
         </section>
+    }
+}
+
+fn lang_name(l: pp_core::Lang) -> &'static str {
+    use pp_core::Lang::*;
+    match l {
+        Fr => "français",
+        Nl => "Nederlands",
+        En => "English",
+        De => "Deutsch",
+        It => "italiano",
+        Pt => "português",
+        Es => "español",
+    }
+}
+
+/// Written emergency: pre-filled SMS in the country's language, accessible
+/// services (apps, video with sign language) and a card to show to someone.
+#[component]
+pub fn SosTextPage() -> impl IntoView {
+    use pp_core::emergency::{access, message_lang, sms_text, SmsRequest, SITUATIONS};
+    let st = state();
+    let code = current_country();
+    let ui = st.lang.get_untracked();
+    let lang = message_lang(&code, ui);
+    let situation = RwSignal::new("other".to_string());
+    let for_other = RwSignal::new(false);
+    let details = RwSignal::new(String::new());
+    let pos = RwSignal::new(None::<(f64, f64)>);
+    let show = RwSignal::new(false);
+    spawn_local(async move {
+        if let Some(p) = bridge::get_position().await {
+            pos.set(Some(p));
+        }
+    });
+    let me = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .and_then(|v| v.people.iter().find(|p| p.is_self).cloned())
+    });
+    let (allergies, conditions) = me.map(|p| (p.allergies, p.conditions)).unwrap_or_default();
+    let allergies = StoredValue::new(allergies);
+    let conditions = StoredValue::new(conditions);
+    let message = Memo::new(move |_| {
+        let sit = situation.get();
+        let d = details.get();
+        let other = for_other.get();
+        let p = pos.get();
+        allergies.with_value(|a| {
+            conditions.with_value(|c| {
+                sms_text(
+                    lang,
+                    &SmsRequest {
+                        situation: &sit,
+                        for_other: other,
+                        position: p,
+                        details: &d,
+                        allergies: a,
+                        conditions: c,
+                    },
+                )
+            })
+        })
+    });
+    let channels = access(&code);
+    let sms: Vec<_> = channels
+        .iter()
+        .filter(|a| a.channel == "sms" && a.number.is_some())
+        .cloned()
+        .collect();
+    let others: Vec<_> = channels
+        .into_iter()
+        .filter(|a| a.channel != "sms")
+        .collect();
+    let has_sms = !sms.is_empty();
+    let show_lines = {
+        let local = pp_core::t(lang, "sos.show_text").to_string();
+        let mine = pp_core::t(ui, "sos.show_text").to_string();
+        if local == mine {
+            vec![local]
+        } else {
+            vec![local, mine]
+        }
+    };
+
+    view! {
+        <div class="page sos-text">
+            <PageHeader title=Signal::derive(move || tr("sos.text_title")) back=true/>
+            <p class="small">{move || tr("sos.text_intro")}</p>
+            <button class="btn btn-block btn-xl show-btn" type="button" on:click=move |_| show.set(true)>
+                <Icon name="users"/><span>{move || tr("sos.show")}</span>
+            </button>
+
+            <section class="card stack" aria-labelledby="sms-sit">
+                <h2 id="sms-sit" class="card-title">{move || tr("sos.text_situation")}</h2>
+                <div class="seg" role="radiogroup" aria-labelledby="sms-sit">
+                    {SITUATIONS.iter().map(|s| {
+                        let s = *s;
+                        view! {
+                            <button type="button" role="radio" class="chip" class:on=move || situation.get() == s
+                                aria-checked=move || (situation.get() == s).to_string()
+                                on:click=move |_| situation.set(s.to_string())>
+                                {move || pp_core::t(ui, &format!("sms.sit.{s}")).trim_end_matches('.').to_string()}
+                            </button>
+                        }
+                    }).collect_view()}
+                </div>
+                <span id="sms-for" class="small muted">{move || tr("sos.text_for")}</span>
+                <div class="seg" role="radiogroup" aria-labelledby="sms-for">
+                    <button type="button" role="radio" class="chip" class:on=move || !for_other.get()
+                        aria-checked=move || (!for_other.get()).to_string() on:click=move |_| for_other.set(false)>{move || tr("sos.text_me")}</button>
+                    <button type="button" role="radio" class="chip" class:on=move || for_other.get()
+                        aria-checked=move || for_other.get().to_string() on:click=move |_| for_other.set(true)>{move || tr("sos.text_other")}</button>
+                </div>
+                <crate::components::TextArea label=Signal::derive(move || tr("sos.text_details")) value=details/>
+            </section>
+
+            <section class="card stack" aria-labelledby="sms-prev">
+                <h2 id="sms-prev" class="card-title">{move || tr("sos.text_preview")}</h2>
+                <p class="sms-preview" aria-live="polite">{move || message.get()}</p>
+                <p class="small muted">{trf("sos.text_lang", &[("lang", lang_name(lang))])}</p>
+                {if has_sms {
+                    sms.into_iter().map(|a| {
+                        let n = a.number.clone().unwrap_or_default();
+                        let n2 = n.clone();
+                        let reg = a.registration;
+                        view! {
+                            <button class="btn btn-danger btn-block btn-xl" type="button"
+                                on:click=move |_| bridge::open_sms(n.clone(), message.get_untracked())>
+                                <Icon name="mail"/><span>{trf("sos.send_sms", &[("number", &n2)])}</span>
+                            </button>
+                            {reg.then(|| view! { <p class="warn-box small">{move || tr("sos.sms_registration")}</p> })}
+                            {a.note_key.clone().map(|k| view! { <p class="small muted">{move || tr(&format!("sos.note.{k}"))}</p> })}
+                        }
+                    }).collect_view().into_any()
+                } else {
+                    view! { <p class="warn-box small">{move || tr("sos.no_sms")}</p> }.into_any()
+                }}
+                {has_sms.then(|| view! { <p class="small muted">{move || tr("sos.sms_hint")}</p> })}
+                <button class="btn btn-small" type="button" on:click=move |_| {
+                    let m = message.get_untracked();
+                    spawn_local(async move {
+                        if bridge::copy_text(&m).await { state().toast(tr_now("common.copied")); }
+                    });
+                }><Icon name="copy"/>" "{move || tr("common.copy")}</button>
+            </section>
+
+            {(!others.is_empty()).then(|| view! {
+                <section class="stack" aria-labelledby="sms-services">
+                    <h2 id="sms-services" class="section-title">{move || tr("sos.services")}</h2>
+                    <ul class="list">
+                        {others.into_iter().map(|a| {
+                            let ch = a.channel.clone();
+                            let title = a.name.clone().unwrap_or_default();
+                            let url = a.url.clone();
+                            let number = a.number.clone();
+                            view! {
+                                <li class="list-item stack-sm access-item">
+                                    <div class="row between gap wrap">
+                                        <strong>{move || tr(&format!("sos.channel.{ch}"))}</strong>
+                                        <span class="row gap wrap">
+                                            {a.sign_language.then(|| view! { <span class="badge badge-info">{move || tr("sos.sign_language")}</span> })}
+                                            {a.registration.then(|| view! { <span class="badge badge-warn">{move || tr("sos.registration_needed")}</span> })}
+                                        </span>
+                                    </div>
+                                    {(!title.is_empty()).then(|| view! { <span class="small">{title.clone()}</span> })}
+                                    {a.note_key.clone().map(|k| view! { <span class="small muted">{move || tr(&format!("sos.note.{k}"))}</span> })}
+                                    <div class="row gap wrap">
+                                        {url.map(|u| view! {
+                                            <button class="btn btn-small btn-primary" type="button" on:click=move |_| bridge::open_url(u.clone())>{move || tr("sos.open")}</button>
+                                        })}
+                                        {number.map(|n| { let uri = tel_uri(&n); view! {
+                                            <button class="btn btn-small" type="button" on:click=move |_| bridge::open_url(uri.clone())>{n.clone()}</button>
+                                        }})}
+                                        {a.android.clone().map(|u| view! {
+                                            <button class="btn btn-small" type="button" on:click=move |_| bridge::open_url(u.clone())>"Google Play"</button>
+                                        })}
+                                        {a.ios.clone().map(|u| view! {
+                                            <button class="btn btn-small" type="button" on:click=move |_| bridge::open_url(u.clone())>"App Store"</button>
+                                        })}
+                                    </div>
+                                </li>
+                            }
+                        }).collect_view()}
+                    </ul>
+                </section>
+            })}
+
+            <Show when=move || show.get()>
+                <div class="show-card" role="dialog" aria-modal="true" aria-label=move || tr("sos.show")
+                    on:click=move |_| show.set(false)>
+                    {show_lines.iter().map(|l| view! { <p>{l.clone()}</p> }).collect_view()}
+                    <p class="show-112">"112"</p>
+                    <button class="btn btn-light" type="button" on:click=move |_| show.set(false)>{move || tr("common.close")}</button>
+                </div>
+            </Show>
+        </div>
     }
 }

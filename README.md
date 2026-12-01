@@ -218,9 +218,40 @@ C'est de l'information générale : aucun diagnostic, aucun calcul de dose. Dema
   - brûlure, hypoglycémie, fracture, coup de chaleur, hypothermie, saignement de nez.
 - **Fiches d'urgence** par personne : allergies, problèmes de santé, groupe sanguin, traitements en cours, contact d'urgence à appeler d'un geste.
 
+#### Urgence par écrit (personnes sourdes, malentendantes ou sans voix)
+
+| SMS d'urgence prêt à envoyer | À montrer à quelqu'un |
+|---|---|
+| <img src="docs/assets/screenshots/sos-text.png" width="240" alt="SMS d'urgence prérempli"> | <img src="docs/assets/screenshots/sos-show.png" width="240" alt="Carte à montrer : appelez le 112"> |
+
+- Le bouton **« Je ne peux pas parler ou entendre »** prépare un **SMS d'urgence** :
+  - écrit dans la langue des secours du pays, avec la situation, la position GPS, et vos allergies et problèmes de santé ;
+  - il s'ouvre dans votre messagerie, il ne reste qu'à appuyer sur Envoyer (114 en France, 112 dans de nombreux pays).
+- Il liste les **services accessibles officiels** du pays : applications de secours (Urgence 114, nora, 112 BE…), **appel vidéo en langue des signes**, services de relais, avec la mention « inscription préalable » quand elle est nécessaire.
+- Il affiche une **carte plein écran** à montrer aux personnes autour : « Je suis sourd(e) ou je ne peux pas parler. Appelez le 112. »
+- Sur la fiche d'urgence, l'option « communique par écrit ou en langue des signes » met ce parcours en avant.
+- L'app ne demande aucune autorisation supplémentaire : la messagerie ou l'application officielle gère le SMS, la caméra et le micro.
+
 | Alerte allergie sur une fiche médicament |
 |---|
 | <img src="docs/assets/screenshots/item-sheet-allergy.png" width="240" alt="Allergie déclarée"> |
+
+### Effets indésirables, notice officielle et déclaration
+
+| Effets possibles | Noter un effet ressenti | Déclarer à l'agence du médicament |
+|---|---|---|
+| <img src="docs/assets/screenshots/item-side-effects.png" width="240" alt="Effets indésirables possibles"> | <img src="docs/assets/screenshots/side-effect-note.png" width="240" alt="J'ai ressenti un effet"> | <img src="docs/assets/screenshots/side-effect-report.png" width="240" alt="Effets notés et déclaration"> |
+
+- Pour les 25 principes actifs de la base, la fiche liste les **effets indésirables possibles** d'après les notices officielles (RCP, rubrique 4.8) :
+  - en **langage simple**, avec les signes à repérer entre parenthèses ;
+  - la **fréquence** en mots (« fréquent : jusqu'à 1 personne sur 10 ») et en barres ;
+  - les **effets rares mais graves** dans un encadré rouge, avec la conduite à tenir (« Arrêtez le médicament et appelez le 112 »).
+- Le bouton **Notice officielle** ouvre la notice du produit :
+  - via la base publique du médicament en France, CIMA en Espagne ou l'AIFA en Italie, pour près de 200 000 produits du catalogue ;
+  - sinon la base publique des médicaments du pays.
+- **« J'ai ressenti un effet »** note l'effet, la personne, la date et une description, à montrer au médecin. L'app ne dit jamais si le médicament en est la cause.
+- Un lien ouvre le **formulaire officiel de déclaration** (pharmacovigilance) de l'agence du médicament du pays, pour 32 pays. En Belgique, il existe en version francophone et néerlandophone.
+- Les avertissements et les noms des substances ont été **réécrits sans jargon** : « médicament qui fluidifie le sang » plutôt que « antiagrégant plaquettaire », « glaucome (maladie de l'œil) »…
 
 ### Carte santé
 

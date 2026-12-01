@@ -6,7 +6,8 @@ use pp_core::kb::kb;
 use pp_core::model::{IntakeStatus, StockItem};
 use pp_core::text::fold;
 
-use crate::components::{Confirm, FormArt, Icon, Modal, PageHeader};
+use crate::bridge;
+use crate::components::{Confirm, FormArt, Icon, Modal, PageHeader, TextArea, TextField};
 use crate::pages::people::Avatar;
 use crate::pages::treatments::frequency_text;
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, Page};
@@ -124,6 +125,7 @@ pub fn ItemPage(id: String) -> impl IntoView {
                         <ExpiryCard item=it.clone() today=today/>
                         <DuplicatesCard item=it.clone()/>
                         <IngredientCard item=it.clone() unit=unit.clone()/>
+                        <SideEffectsCard item=it.clone()/>
                         <TreatmentsCard item=it.clone() unit=unit.clone()/>
                         <DetailsCard item=it.clone()/>
                         <div class="row gap wrap">
@@ -572,4 +574,300 @@ fn DetailsCard(item: StockItem) -> impl IntoView {
             </section>
         }
     })
+}
+
+/// Official leaflet: the catalogue product's page, else the national
+/// medicines database (search), else the EMA search.
+fn leaflet_link(item: &StockItem) -> (String, bool) {
+    let st = state();
+    let direct = (!item.gtin.is_empty())
+        .then(|| {
+            st.catalogue.with_untracked(|c| {
+                c.as_ref()
+                    .and_then(|c| c.by_code(&item.gtin).and_then(|p| p.leaflet_url()))
+            })
+        })
+        .flatten();
+    match direct {
+        Some(u) => (u, true),
+        None => {
+            let country = st.vault.with_untracked(|v| {
+                v.as_ref()
+                    .map(|v| v.settings.country.clone())
+                    .unwrap_or_default()
+            });
+            (
+                pp_core::pharmacovigilance::medicines_db_url(&country).to_string(),
+                false,
+            )
+        }
+    }
+}
+
+/// Frequency bars (visual) + the plain-language band.
+#[component]
+fn FreqScale(freq: pp_core::sideeffects::Freq) -> impl IntoView {
+    let bars = freq.bars();
+    view! {
+        <span class="freq" title=move || tr(freq.key())>
+            <span class="freq-bars" aria-hidden="true">
+                {(1..=5u8).map(|i| view! { <span class:on=i <= bars></span> }).collect_view()}
+            </span>
+            <span class="small muted">{move || tr(freq.key())}</span>
+        </span>
+    }
+}
+
+#[component]
+fn SideEffectsCard(item: StockItem) -> impl IntoView {
+    let st = state();
+    let effects = pp_core::sideeffects::of_item(&item);
+    let multi = effects.len() > 1;
+    let (leaflet, direct) = leaflet_link(&item);
+    let item_id = StoredValue::new(item.id.clone());
+    let item_name = StoredValue::new(item.name.clone());
+    let known: Vec<String> = {
+        // Common, mild effects first: they are what people usually notice.
+        let mut all: Vec<&pp_core::sideeffects::Effect> =
+            effects.iter().flat_map(|(_, e)| e.iter()).collect();
+        all.sort_by_key(|e| (e.serious, e.freq));
+        let mut v: Vec<String> = vec![];
+        for e in all {
+            if !v.contains(&e.effect) {
+                v.push(e.effect.clone());
+            }
+        }
+        v
+    };
+    let known = StoredValue::new(known);
+    // "I noticed a side effect" form
+    let open = RwSignal::new(false);
+    let who = RwSignal::new(String::new());
+    let date = RwSignal::new(String::new());
+    let which = RwSignal::new(None::<String>);
+    let describe = RwSignal::new(String::new());
+    let start = move || {
+        let today = now().date();
+        let default_person = st.vault.with_untracked(|v| {
+            v.as_ref()
+                .and_then(|v| {
+                    v.regimens
+                        .iter()
+                        .find(|r| {
+                            r.item_id.as_deref() == Some(item_id.get_value().as_str())
+                                && r.is_running(today)
+                        })
+                        .map(|r| r.person_id.clone())
+                        .or_else(|| v.people.iter().find(|p| p.is_self).map(|p| p.id.clone()))
+                        .or_else(|| v.people.first().map(|p| p.id.clone()))
+                })
+                .unwrap_or_default()
+        });
+        who.set(default_person);
+        date.set(today.to_string());
+        which.set(None);
+        describe.set(String::new());
+        open.set(true);
+    };
+    let save = move || {
+        let note = pp_core::model::EffectNote {
+            id: pp_core::model::new_id(),
+            person_id: who.get_untracked(),
+            item_id: Some(item_id.get_value()),
+            medicine_name: item_name.get_value(),
+            date: chrono::NaiveDate::parse_from_str(&date.get_untracked(), "%Y-%m-%d")
+                .unwrap_or_else(|_| now().date()),
+            effect: which.get_untracked(),
+            description: describe.get_untracked().trim().to_string(),
+            reported: false,
+        };
+        st.mutate(move |v| v.effect_notes.push(note));
+        open.set(false);
+        st.toast(tr_now("se.saved"));
+    };
+    let report_url = move || {
+        let country = st.vault.with_untracked(|v| {
+            v.as_ref()
+                .map(|v| v.settings.country.clone())
+                .unwrap_or_default()
+        });
+        let lang = st.lang.get_untracked().code();
+        pp_core::pharmacovigilance::report_url_for(&country, lang).to_string()
+    };
+    let notes = move || {
+        st.vault.with(|v| {
+            v.as_ref()
+                .map(|v| {
+                    let mut n: Vec<(pp_core::model::EffectNote, String)> = v
+                        .effect_notes
+                        .iter()
+                        .filter(|n| n.item_id.as_deref() == Some(item_id.get_value().as_str()))
+                        .map(|n| {
+                            (
+                                n.clone(),
+                                v.person(&n.person_id)
+                                    .map(|p| p.name.clone())
+                                    .unwrap_or_default(),
+                            )
+                        })
+                        .collect();
+                    n.sort_by_key(|x| std::cmp::Reverse(x.0.date));
+                    n
+                })
+                .unwrap_or_default()
+        })
+    };
+    let people = move || {
+        st.vault.with_untracked(|v| {
+            v.as_ref()
+                .map(|v| {
+                    v.people
+                        .iter()
+                        .map(|p| (p.id.clone(), p.name.clone()))
+                        .collect::<Vec<_>>()
+                })
+                .unwrap_or_default()
+        })
+    };
+    let has = !effects.is_empty();
+    view! {
+        <section class="card stack" aria-labelledby="sheet-se">
+            <h3 id="sheet-se" class="card-title">{move || tr("se.title")}</h3>
+            {if has {
+                view! {
+                    <p class="small">{move || tr("se.intro")}</p>
+                    {effects.into_iter().map(|(ing, list)| {
+                        let (serious, mild): (Vec<_>, Vec<_>) = list.into_iter().partition(|e| e.serious);
+                        let ing_key = format!("ing.{ing}");
+                        view! {
+                            {multi.then(|| view! { <strong class="small">{move || tr(&ing_key)}</strong> })}
+                            {(!mild.is_empty()).then(|| view! {
+                                <div class="stack-sm">
+                                    <span class="small muted">{move || tr("se.other_title")}</span>
+                                    <ul class="se-list">
+                                        {mild.into_iter().map(|e| {
+                                            let name = format!("se.{}", e.effect);
+                                            view! { <li><span class="se-name">{move || tr(&name)}</span><FreqScale freq=e.freq/></li> }
+                                        }).collect_view()}
+                                    </ul>
+                                </div>
+                            })}
+                            {(!serious.is_empty()).then(|| view! {
+                                <div class="danger-box stack-sm">
+                                    <strong><Icon name="alert"/>" "{move || tr("se.serious_title")}</strong>
+                                    <ul class="se-list">
+                                        {serious.into_iter().map(|e| {
+                                            let name = format!("se.{}", e.effect);
+                                            let action = format!("se.{}.action", e.effect);
+                                            view! {
+                                                <li>
+                                                    <span class="se-name">{move || tr(&name)}</span>
+                                                    <FreqScale freq=e.freq/>
+                                                    <span class="small se-action">{move || tr(&action)}</span>
+                                                </li>
+                                            }
+                                        }).collect_view()}
+                                    </ul>
+                                </div>
+                            })}
+                        }
+                    }).collect_view()}
+                    <p class="small muted">{move || tr("se.source")}</p>
+                }.into_any()
+            } else {
+                view! { <p class="small muted">{move || tr("se.none")}</p> }.into_any()
+            }}
+            <div class="row gap wrap">
+                <button class="btn btn-small" type="button" on:click=move |_| bridge::open_url(leaflet.clone())>
+                    <Icon name="file"/>" "{move || tr(if direct { "se.leaflet" } else { "se.leaflet_search" })}
+                </button>
+                <button class="btn btn-small btn-primary" type="button" on:click=move |_| start()>
+                    <Icon name="plus"/>" "{move || tr("se.felt")}
+                </button>
+            </div>
+            <p class="small muted">{move || tr("se.leaflet_hint")}</p>
+            {move || {
+                let list = notes();
+                (!list.is_empty()).then(|| view! {
+                    <h4 class="small muted sub-title">{move || tr("se.notes_title")}</h4>
+                    <ul class="list compact">
+                        {list.into_iter().map(|(n, who_name)| {
+                            let nid = n.id.clone();
+                            let nid2 = n.id.clone();
+                            let label = n.effect.as_ref().map(|e| tr(&format!("se.{e}"))).unwrap_or_else(|| tr("se.other"));
+                            view! {
+                                <li class="list-item stack-sm">
+                                    <div class="row between gap wrap">
+                                        <strong>{label}</strong>
+                                        <span class="small muted">{format!("{} · {who_name}", fmt_date(n.date))}</span>
+                                    </div>
+                                    {(!n.description.is_empty()).then(|| view! { <p class="small notes">{n.description.clone()}</p> })}
+                                    <div class="row gap wrap">
+                                        {if n.reported {
+                                            view! { <span class="badge badge-ok">{move || tr("se.reported")}</span> }.into_any()
+                                        } else {
+                                            view! {
+                                                <button class="btn btn-small" type="button" on:click=move |_| bridge::open_url(report_url())>
+                                                    {move || tr("se.report")}
+                                                </button>
+                                                <button class="btn btn-small btn-ghost" type="button" on:click=move |_| {
+                                                    let id = nid.clone();
+                                                    st.mutate(move |v| if let Some(x) = v.effect_notes.iter_mut().find(|x| x.id == id) { x.reported = true; });
+                                                }>{move || tr("se.mark_reported")}</button>
+                                            }.into_any()
+                                        }}
+                                        <button class="icon-btn" type="button" aria-label=move || tr("common.delete") on:click=move |_| {
+                                            let id = nid2.clone();
+                                            st.mutate(move |v| v.effect_notes.retain(|x| x.id != id));
+                                        }><Icon name="trash"/></button>
+                                    </div>
+                                </li>
+                            }
+                        }).collect_view()}
+                    </ul>
+                    <p class="small muted">{move || tr("se.report_hint")}</p>
+                })
+            }}
+            <Modal open=open title=Signal::derive(move || tr("se.felt_title"))>
+                <form class="stack" on:submit=move |ev| { ev.prevent_default(); save(); }>
+                    <p class="small">{move || tr("se.felt_hint")}</p>
+                    <p class="danger-box small row between gap wrap">
+                        <span>{move || tr("se.serious_now")}</span>
+                        <button class="btn btn-danger btn-small" type="button" on:click=move |_| bridge::open_url("tel:112".into())>"112"</button>
+                    </p>
+                    <div class="field">
+                        <label for="se-who">{move || tr("field.person")}</label>
+                        <select id="se-who" on:change=move |ev| who.set(event_target_value(&ev))>
+                            {people().into_iter().map(|(id, name)| {
+                                let id2 = id.clone();
+                                view! { <option value=id selected=move || who.get() == id2>{name}</option> }
+                            }).collect_view()}
+                        </select>
+                    </div>
+                    <TextField label=Signal::derive(move || tr("se.date")) value=date kind="date"/>
+                    <div class="field">
+                        <span id="se-which">{move || tr("se.which")}</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="se-which">
+                            {known.get_value().into_iter().map(|e| {
+                                let (e1, e2, e3) = (e.clone(), e.clone(), e.clone());
+                                view! {
+                                    <button type="button" role="radio" class="chip" class:on=move || which.get().as_deref() == Some(e1.as_str())
+                                        aria-checked=move || (which.get().as_deref() == Some(e2.as_str())).to_string()
+                                        on:click=move |_| which.set(Some(e3.clone()))>{move || tr(&format!("se.{e}"))}</button>
+                                }
+                            }).collect_view()}
+                            <button type="button" role="radio" class="chip" class:on=move || which.get().is_none()
+                                aria-checked=move || which.get().is_none().to_string()
+                                on:click=move |_| which.set(None)>{move || tr("se.other")}</button>
+                        </div>
+                    </div>
+                    <TextArea label=Signal::derive(move || tr("se.describe")) value=describe/>
+                    <div class="row end gap">
+                        <button class="btn" type="button" on:click=move |_| open.set(false)>{move || tr("common.cancel")}</button>
+                        <button class="btn btn-primary" type="submit">{move || tr("common.save")}</button>
+                    </div>
+                </form>
+            </Modal>
+        </section>
+    }
 }

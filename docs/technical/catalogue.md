@@ -22,13 +22,19 @@ Before enabling any new source, record the licence text, attribution wording and
 Per country, `<cc>.tsv.z` is a DEFLATE-compressed TSV; `index.json` lists countries, product counts, source, licence and generation date. First line is a header:
 
 ```
-# <source> | <licence> | generated <date> | <n> products
-gtin14 \t name \t ingredients(;) \t strength \t form_code \t rx(0|1) \t strength_mg
+# <source> | <licence> | generated <date> | <n> products | country <CC>
+gtin14 \t name \t ingredients(;) \t strength \t form_code \t rx(0|1) \t strength_mg \t leaflet
 ```
+
+Format 2 (`"format": 2` in `index.json`) adds the `leaflet` column and the `country` header field; format-1 files (7 columns) still parse with an empty leaflet.
 
 - `gtin14`: 14 digits, unique per row (`build_tsv` drops duplicates and non-14-digit codes).
 - `form_code`: three-letter code (`tab cap syr drp sac spr crm oin gel sup inj inh pat loz eye oth`), from `catalogue::guess_form` on the free-text form (FR/ES/IT/EN/NL/DE keywords).
 - `strength_mg`: parsed by `parse_strength_mg` for plain mg/g/ug strengths; empty for ratios and percentages (`mg/ml`, `%`). It feeds the mg/24 h alert, so empty means "no mg check for this product".
+- `leaflet`: identifier of the official patient leaflet; `Product::leaflet_url()` builds the URL (identifiers are validated, a bad value gives `None`):
+  - FR: CIS → `https://base-donnees-publique.medicaments.gouv.fr/medicament/<CIS>/extrait#tab-notice`;
+  - ES: nregistro → `https://cima.aemps.es/cima/dochtml/p/<n>/P_<n>.html` (parallel imports, non-numeric: PDF `https://cima.aemps.es/cima/pdfs/es/p/<n>/<n>_p.pdf`); empty when CIMA has no leaflet;
+  - IT: `<SIS>/<AIC6>` → `https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/<SIS>/farmaci/<AIC6>/stampati?ts=FI` (PDF; about 1 product in 5, e.g. homeopathic, has none and returns 404).
 - `Catalogue::from_deflated` inflates (cap 512 MiB), `by_code` looks up by normalised GTIN-14, `search` matches accent-folded name + ingredients where every query word is a prefix of a word (minimum 2 characters).
 
 A monthly CI job reruns the builder and opens a pull request with the refreshed files (see [build-and-release](build-and-release.md)).

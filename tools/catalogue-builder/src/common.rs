@@ -13,6 +13,8 @@ pub struct Row {
     /// Free-text pharmaceutical form; mapped through `guess_form`.
     pub form_text: String,
     pub rx: bool,
+    /// Patient leaflet identifier (see `pp_core::catalogue::leaflet_url`), may be empty.
+    pub leaflet: String,
 }
 
 #[derive(Debug, Default)]
@@ -21,6 +23,7 @@ pub struct Stats {
     pub kept: usize,
     pub rx: usize,
     pub with_strength_mg: usize,
+    pub with_leaflet: usize,
 }
 
 pub struct Built {
@@ -49,8 +52,18 @@ pub fn norm_strength(s: &str) -> String {
     format!("{trimmed}{rest}")
 }
 
+/// Catalogue format: 2 = trailing `leaflet` column and `| country XX` in the header.
+pub const FORMAT: u32 = 2;
+
 /// Build the TSV text (header + one line per unique-GTIN row).
-pub fn build_tsv(rows: Vec<Row>, read: usize, source: &str, licence: &str, date: &str) -> Built {
+pub fn build_tsv(
+    rows: Vec<Row>,
+    read: usize,
+    source: &str,
+    licence: &str,
+    date: &str,
+    country: &str,
+) -> Built {
     let mut seen = HashSet::new();
     let mut body = String::new();
     let mut stats = Stats {
@@ -73,21 +86,23 @@ pub fn build_tsv(rows: Vec<Row>, read: usize, source: &str, licence: &str, date:
         let mg = parse_strength_mg(&r.strength);
         let mg_s = mg.map(|v| format!("{v}")).unwrap_or_default();
         body.push_str(&format!(
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
             r.gtin14,
             clean(&r.name),
             ingredients.join(";"),
             clean(&r.strength),
             form_code(guess_form(&r.form_text)),
             if r.rx { 1 } else { 0 },
-            mg_s
+            mg_s,
+            clean(&r.leaflet)
         ));
+        stats.with_leaflet += !r.leaflet.trim().is_empty() as usize;
         stats.kept += 1;
         stats.rx += r.rx as usize;
         stats.with_strength_mg += mg.is_some() as usize;
     }
     let tsv = format!(
-        "# {source} | {licence} | generated {date} | {} products\n{body}",
+        "# {source} | {licence} | generated {date} | {} products | country {country}\n{body}",
         stats.kept
     );
     Built { tsv, stats }
@@ -149,6 +164,7 @@ mod tests {
                 strength: "1000 mg".into(),
                 form_text: "comprimé".into(),
                 rx: false,
+                leaflet: "61266250".into(),
             },
             Row {
                 gtin14: "03400930000019".into(),
@@ -157,6 +173,7 @@ mod tests {
                 strength: "".into(),
                 form_text: "".into(),
                 rx: false,
+                leaflet: String::new(),
             },
             Row {
                 gtin14: "08470007127296".into(),
@@ -165,10 +182,12 @@ mod tests {
                 strength: "400 mg + 5 mg".into(),
                 form_text: "COMPRIMIDO".into(),
                 rx: true,
+                leaflet: String::new(),
             },
         ];
-        let b = build_tsv(rows, 3, "Src", "Lic", "2026-01-01");
+        let b = build_tsv(rows, 3, "Src", "Lic", "2026-01-01", "FR");
         assert_eq!(b.stats.kept, 2);
+        assert_eq!(b.stats.with_leaflet, 1);
         let c = Catalogue::from_deflated(&deflate(&b.tsv)).unwrap();
         assert_eq!(c.len(), 2);
         assert!(c
@@ -177,9 +196,15 @@ mod tests {
         let p = c.by_code("3400930000019").unwrap();
         assert_eq!(p.strength_mg, Some(1000.0));
         assert_eq!(p.name, "DOLIPRANE 1000 mg, comprimé");
+        assert_eq!(c.country, "FR");
+        assert_eq!(
+            p.leaflet_url().as_deref(),
+            Some("https://base-donnees-publique.medicaments.gouv.fr/medicament/61266250/extrait#tab-notice")
+        );
         let q = c.by_code("08470007127296").unwrap();
         assert!(q.prescription_only);
         assert_eq!(q.ingredients, vec!["ibuprofeno", "x,y"]);
         assert_eq!(q.strength_mg, Some(400.0));
+        assert_eq!((q.leaflet.as_str(), q.leaflet_url()), ("", None));
     }
 }

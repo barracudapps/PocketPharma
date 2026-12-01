@@ -9,6 +9,8 @@
 use serde::Deserialize;
 use std::sync::OnceLock;
 
+use crate::i18n::{t, tf, Lang};
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct Service {
     /// general, ambulance, fire, police, poison, doctor_on_call, health_line,
@@ -140,6 +142,156 @@ pub fn format_position(lat: f64, lon: f64) -> (String, String) {
     )
 }
 
+/// Accessible ways to reach the emergency services (deaf, hard of hearing,
+/// speech impaired, or anyone who cannot talk). Data: `data/emergency_access.json`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Access {
+    /// sms, app, video, web, rtt, relay.
+    pub channel: String,
+    #[serde(default)]
+    pub number: Option<String>,
+    #[serde(default)]
+    pub url: Option<String>,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub android: Option<String>,
+    #[serde(default)]
+    pub ios: Option<String>,
+    /// Prior registration required before it works.
+    #[serde(default)]
+    pub registration: bool,
+    #[serde(default)]
+    pub sign_language: bool,
+    #[serde(default)]
+    pub features: Vec<String>,
+    /// Extra information (i18n key `sos.note.<key>`).
+    #[serde(default)]
+    pub note_key: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct AccessData {
+    countries: std::collections::HashMap<String, Vec<Access>>,
+}
+
+fn access_data() -> &'static AccessData {
+    static D: OnceLock<AccessData> = OnceLock::new();
+    D.get_or_init(|| {
+        serde_json::from_str(include_str!("../data/emergency_access.json"))
+            .expect("valid emergency_access.json")
+    })
+}
+
+/// Accessible channels of a country (SMS first).
+pub fn access(country: &str) -> Vec<Access> {
+    let mut v = access_data()
+        .countries
+        .get(&country.to_ascii_uppercase())
+        .cloned()
+        .unwrap_or_default();
+    let rank = |c: &str| match c {
+        "sms" => 0,
+        "video" => 1,
+        "app" => 2,
+        "web" => 3,
+        _ => 4,
+    };
+    v.sort_by_key(|a| rank(&a.channel));
+    v
+}
+
+/// Situations offered for the emergency SMS (keys `sms.sit.<id>`).
+pub const SITUATIONS: [&str; 8] = [
+    "unconscious",
+    "breathing",
+    "chest_pain",
+    "bleeding",
+    "accident",
+    "fire",
+    "violence",
+    "other",
+];
+
+/// Language in which to write to the dispatcher: the user's language if it
+/// is spoken in the country, else the country's main language among ours,
+/// else English.
+pub fn message_lang(country: &str, ui: Lang) -> Lang {
+    let spoken: &[Lang] = match country.to_ascii_uppercase().as_str() {
+        "FR" | "MC" => &[Lang::Fr],
+        "BE" => &[Lang::Fr, Lang::Nl, Lang::De],
+        "LU" => &[Lang::Fr, Lang::De],
+        "CH" => &[Lang::De, Lang::Fr, Lang::It],
+        "NL" => &[Lang::Nl],
+        "DE" | "AT" | "LI" => &[Lang::De],
+        "IT" | "SM" | "VA" => &[Lang::It],
+        "ES" | "AD" => &[Lang::Es],
+        "PT" => &[Lang::Pt],
+        _ => &[],
+    };
+    if spoken.contains(&ui) {
+        ui
+    } else {
+        spoken.first().copied().unwrap_or(Lang::En)
+    }
+}
+
+/// What the emergency SMS says. Everything is shown to the user before sending.
+pub struct SmsRequest<'a> {
+    pub situation: &'a str,
+    pub for_other: bool,
+    pub position: Option<(f64, f64)>,
+    pub details: &'a str,
+    pub allergies: &'a [String],
+    pub conditions: &'a [String],
+}
+
+pub fn sms_text(lang: Lang, r: &SmsRequest) -> String {
+    let mut out = vec![
+        t(lang, "sms.header").to_string(),
+        t(lang, &format!("sms.sit.{}", r.situation)).to_string(),
+        t(
+            lang,
+            if r.for_other {
+                "sms.for_other"
+            } else {
+                "sms.for_me"
+            },
+        )
+        .to_string(),
+    ];
+    match r.position {
+        Some((lat, lon)) => {
+            let (dec, _) = format_position(lat, lon);
+            out.push(tf(lang, "sms.position", &[("position", &dec)]));
+        }
+        None => out.push(t(lang, "sms.no_position").to_string()),
+    }
+    if !r.for_other {
+        if !r.allergies.is_empty() {
+            out.push(tf(
+                lang,
+                "sms.allergies",
+                &[("list", &r.allergies.join(", "))],
+            ));
+        }
+        if !r.conditions.is_empty() {
+            let c: Vec<&str> = r
+                .conditions
+                .iter()
+                .map(|c| t(lang, &format!("cond.{c}")))
+                .collect();
+            out.push(tf(lang, "sms.conditions", &[("list", &c.join(", "))]));
+        }
+    }
+    let d = r.details.trim();
+    if !d.is_empty() {
+        out.push(d.to_string());
+    }
+    out.push(t(lang, "sms.reply").to_string());
+    out.join("\n")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -184,6 +336,38 @@ mod tests {
         assert_eq!(at(38.72, -9.14), Some("PT")); // Lisbon
         assert_eq!(at(41.90, 12.50), Some("IT")); // Rome
         assert_eq!(at(40.0, -30.0), None); // mid-Atlantic
+    }
+
+    #[test]
+    fn sms_language_and_text() {
+        assert_eq!(message_lang("BE", Lang::Nl), Lang::Nl);
+        assert_eq!(message_lang("FR", Lang::En), Lang::Fr);
+        assert_eq!(message_lang("PL", Lang::Fr), Lang::En);
+        let txt = sms_text(
+            Lang::Fr,
+            &SmsRequest {
+                situation: "breathing",
+                for_other: false,
+                position: Some((50.28, 4.5)),
+                details: "3e étage",
+                allergies: &["pénicilline".to_string()],
+                conditions: &["asthma".to_string()],
+            },
+        );
+        assert!(txt.contains("50.28000, 4.50000"));
+        assert!(txt.contains("pénicilline"));
+        assert!(txt.contains("3e étage"));
+        for c in &directory().countries {
+            for a in access(&c.code) {
+                if a.channel == "sms" {
+                    assert!(a.number.is_some(), "{} sms without number", c.code);
+                }
+                if let Some(k) = &a.note_key {
+                    let key = format!("sos.note.{k}");
+                    assert_ne!(t(Lang::En, &key), key, "missing {key}");
+                }
+            }
+        }
     }
 
     #[test]

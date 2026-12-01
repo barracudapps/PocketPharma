@@ -3,9 +3,19 @@
 Downloads official open medicine datasets and writes the compact per-country catalogue files
 that PocketPharma ships (`crates/pp-ui/assets/catalogue/<cc>.tsv.z` plus `index.json`).
 The output format is defined by `pp_core::catalogue` (DEFLATE-compressed TSV:
-`gtin14 name ingredients(;) strength form rx strength_mg`, first line a `#` header with
-source, licence, date and product count). Only commercialised / active packs are kept and
-rows are de-duplicated by GTIN.
+`gtin14 name ingredients(;) strength form rx strength_mg leaflet`, first line a `#` header with
+source, licence, date, product count and `country XX`). Only commercialised / active packs are
+kept and rows are de-duplicated by GTIN. `index.json` carries `"format": 2` (format 1 files, without
+the `leaflet` column and the country token, are still read by `pp_core::catalogue`). A partial
+run (`--only`, or a failed source) keeps the previous `index.json` entries of the other countries.
+
+## Patient leaflet links (`leaflet` column, `Product::leaflet_url`)
+
+| Country | Identifier stored | Official leaflet URL |
+|---|---|---|
+| FR | CIS code | `https://base-donnees-publique.medicaments.gouv.fr/medicament/<CIS>/extrait#tab-notice` |
+| ES | CIMA `nregistro` (`nro_definitivo`; empty when `url_prosp` is "No Disponible") | `https://cima.aemps.es/cima/dochtml/p/<n>/P_<n>.html`; parallel imports (non-numeric, e.g. `…IP1`) only have `https://cima.aemps.es/cima/pdfs/es/p/<n>/<n>_p.pdf` |
+| IT | `<CODICE_DITTA = codice SIS>/<COD_FARMACO = AIC6>` | `https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/<SIS>/farmaci/<AIC6>/stampati?ts=FI` (PDF, the link opened by medicinali.aifa.gov.it) |
 
 ## Sources and licences
 

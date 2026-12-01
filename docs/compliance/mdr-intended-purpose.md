@@ -54,6 +54,17 @@ None of these arguments is certain. The line between "information" and "decision
 - **Emergency numbers** are public directory information.
 - **Emergency cards** store what the user declares (allergies, conditions, blood group, contact) and display it. The medicine sheet shows "declared allergy" when a declared allergy matches the item by name, by ingredient alias or by a drug family (penicillins, NSAIDs, sulfonamides). It also lists household members whose declared conditions appear in the leaflet's "ask for advice" list. This is the same posture as the self-medication helper (section 3): a reminder of the user's own data next to leaflet facts, with no recommendation and no blocking. The matching is not exhaustive (cross-allergies, other families), so the wording stays a reminder. It must never say that a medicine is "safe" or "allergen-free".
 
+### Side effects, leaflets, side-effect notes and pharmacovigilance (added 2026-12-01)
+
+- **Side-effect lists** reproduce section 4.8 of the SmPC and section 4 of the patient leaflet of the 25 knowledge-base ingredients, rewritten in plain language and sourced in `data/side_effects.json`. They are the same for everybody and use the EMA frequency bands. Serious effects show the leaflet's own action ("stop and call 112 / see a doctor"). The list is labelled as not complete, and the leaflet in the pack remains the reference.
+- **Official leaflet links** open the competent authority's public page. This is navigation, not content generation.
+- **Side-effect notes** are a diary: the user writes what they felt, for which medicine and when. The app never says whether the medicine caused it (the form says so explicitly), never scores causality, and gives no advice beyond "a serious sign: call 112".
+- **Reporting**: a link to the national patient reporting form (Directive 2010/84/EU encourages patient reporting). Nothing is sent by the app.
+
+### Accessible emergency access (added 2026-12-01)
+
+Pre-written SMS to an official emergency text number, with the situation, the position and the user's own emergency-card data. The user sees the full text and sends it from their messaging app. There are also links to official accessible services (apps, video with sign language) and a full-screen card asking bystanders to call 112. All of this is communication support, not a medical function.
+
 ## 5. Gaps found during analysis
 
 - People without a birth date are treated as adults by the mg alert, and the "child" threshold differs between the alert (12) and the knowledge base (16) ([alerts-and-scheduling](../technical/alerts-and-scheduling.md)). Align or document.

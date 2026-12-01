@@ -4,7 +4,9 @@ use chrono::NaiveDate;
 use leptos::prelude::*;
 use pp_core::model::{new_id, Person};
 
-use crate::components::{parse_f64, Confirm, Empty, Icon, Modal, PageHeader, TextArea, TextField};
+use crate::components::{
+    parse_f64, Confirm, Empty, Icon, Modal, PageHeader, TextArea, TextField, Toggle,
+};
 use crate::state::{fmt_num, now, state, tr, tr_now, trf};
 use pp_core::kb::kb;
 
@@ -58,6 +60,7 @@ pub fn PeoplePage() -> impl IntoView {
     let ice_name = RwSignal::new(String::new());
     let ice_phone = RwSignal::new(String::new());
     let notes = RwSignal::new(String::new());
+    let text_only = RwSignal::new(false);
     let error = RwSignal::new(None::<String>);
     let del_open = RwSignal::new(false);
     let del_id = RwSignal::new(String::new());
@@ -91,6 +94,7 @@ pub fn PeoplePage() -> impl IntoView {
                 ice_name.set(p.ice_name);
                 ice_phone.set(p.ice_phone);
                 notes.set(p.medical_notes);
+                text_only.set(p.text_only);
             }
             None => {
                 // Pick the first preset colour not used yet.
@@ -114,6 +118,7 @@ pub fn PeoplePage() -> impl IntoView {
                 ice_name.set(String::new());
                 ice_phone.set(String::new());
                 notes.set(String::new());
+                text_only.set(false);
             }
         }
         open.set(true);
@@ -153,7 +158,9 @@ pub fn PeoplePage() -> impl IntoView {
             ice_phone.get_untracked().trim().to_string(),
             notes.get_untracked().trim().to_string(),
         );
+        let txt_only = text_only.get_untracked();
         let apply = move |p: &mut Person| {
+            p.text_only = txt_only;
             let (a, c, b, n, ph, no) = card.clone();
             p.allergies = a;
             p.conditions = c;
@@ -279,7 +286,7 @@ pub fn PeoplePage() -> impl IntoView {
                             }).collect_view()}
                         </div>
                     </div>
-                    <details class="card" open=move || !allergies.get().is_empty() || !blood.get().is_empty()>
+                    <details class="card" open=move || !allergies.get().is_empty() || !blood.get().is_empty() || text_only.get()>
                         <summary>{move || tr("people.emergency_card")}</summary>
                         <div class="stack">
                             <p class="small muted">{move || tr("people.emergency_card_hint")}</p>
@@ -312,6 +319,7 @@ pub fn PeoplePage() -> impl IntoView {
                             <TextField label=Signal::derive(|| tr("field.ice_name")) value=ice_name autocomplete="off"/>
                             <TextField label=Signal::derive(|| tr("field.ice_phone")) value=ice_phone kind="tel" inputmode="tel" autocomplete="off"/>
                             <TextArea label=Signal::derive(|| tr("field.medical_notes")) value=notes/>
+                            <Toggle label=Signal::derive(|| tr("field.text_only")) value=text_only/>
                         </div>
                     </details>
                     {move || error.get().map(|e| view! { <p class="emergency" role="alert">{e}</p> })}

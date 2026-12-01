@@ -66,6 +66,8 @@ extern "C" {
     pub fn announce(msg: &str);
     pub fn registerServiceWorker();
     pub fn beep(accent: bool);
+    #[wasm_bindgen(catch)]
+    async fn openSms(number: &str, body: &str) -> Result<JsValue, JsValue>;
     #[wasm_bindgen(js_name = keepAwake)]
     fn keep_awake_js(on: bool) -> js_sys::Promise;
 }
@@ -201,5 +203,12 @@ pub fn keepAwake(on: bool) {
     let p = keep_awake_js(on);
     wasm_bindgen_futures::spawn_local(async move {
         let _ = wasm_bindgen_futures::JsFuture::from(p).await;
+    });
+}
+
+/// Open the messaging app with a pre-filled SMS (the user sends it).
+pub fn open_sms(number: String, body: String) {
+    wasm_bindgen_futures::spawn_local(async move {
+        let _ = openSms(&number, &body).await;
     });
 }
