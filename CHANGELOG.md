@@ -4,6 +4,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-01
+
+### Fixed
+
+- **Android: the app closed when scanning a box.** The release build's code shrinker (R8) broke Google ML Kit, the barcode reader: the app crashed on the first camera frame (`NullPointerException` in `mlkit_vision_common`). ML Kit and CameraX are now kept intact (`src-tauri/gen/android/app/proguard-rules.pro`).
+
 ## [1.0.1] - 2026-12-01
 
 ### Added
@@ -76,5 +82,6 @@ Complete rewrite in Rust, replacing the former Flutter prototype. One code base 
 - The Flutter prototype. Data from the prototype is not migrated.
 
 [Unreleased]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...HEAD
+[1.0.2]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/barracudapps/PocketPharma/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/barracudapps/PocketPharma/releases/tag/v1.0.0

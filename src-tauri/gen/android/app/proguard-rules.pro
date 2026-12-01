@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Barcode scanner (tauri-plugin-barcode-scanner): ML Kit and CameraX rely on reflection and
+# break when R8 optimises them (NullPointerException in mlkit_vision_common on the first frame).
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_** { *; }
+-keep class com.google.android.gms.vision.** { *; }
+-keep class androidx.camera.** { *; }
+-dontwarn com.google.mlkit.**
