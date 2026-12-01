@@ -124,18 +124,60 @@ pub fn is_supplement(categories_tags: &str) -> bool {
 /// Brands that mostly sell pharmacy supplements: with no category at all, their products are
 /// kept unless the name looks like food.
 const PHARMA_BRANDS: &[&str] = &[
-    "pileje", "pilèje", "arkopharma", "nutergia", "granions", "juvamine", "forté pharma",
-    "forte pharma", "solgar", "supradyn", "vitavea", "ergyphilus", "biocodex", "ladrôme",
+    "pileje",
+    "pilèje",
+    "arkopharma",
+    "nutergia",
+    "granions",
+    "juvamine",
+    "forté pharma",
+    "forte pharma",
+    "solgar",
+    "supradyn",
+    "vitavea",
+    "ergyphilus",
+    "biocodex",
+    "ladrôme",
 ];
 const FOOD_WORDS: &[&str] = &[
-    "barre", "galette", "pain", "velout", "hachis", "gressin", "chocolat", "saveur", "portions",
-    "préparation", "preparation", "pétales", "petales", "céréales", "cereales", "biscuit",
+    "barre",
+    "galette",
+    "pain",
+    "velout",
+    "hachis",
+    "gressin",
+    "chocolat",
+    "saveur",
+    "portions",
+    "préparation",
+    "preparation",
+    "pétales",
+    "petales",
+    "céréales",
+    "cereales",
+    "biscuit",
 ];
 /// Words that identify a supplement presentation in a product name.
 const FORM_WORDS: &[&str] = &[
-    "gélule", "gelule", "capsule", "comprimé", "comprime", "softgel", "gummies", "ampoule",
-    "probio", "vitamin", "oméga", "omega", "magnés", "magnes", "complément", "supplement",
-    "nahrungsergänzung", "integratore", "complemento alimenticio",
+    "gélule",
+    "gelule",
+    "capsule",
+    "comprimé",
+    "comprime",
+    "softgel",
+    "gummies",
+    "ampoule",
+    "probio",
+    "vitamin",
+    "oméga",
+    "omega",
+    "magnés",
+    "magnes",
+    "complément",
+    "supplement",
+    "nahrungsergänzung",
+    "integratore",
+    "complemento alimenticio",
 ];
 
 /// Fallback for products without any category tag (common for pharmacy products whose
@@ -149,7 +191,9 @@ pub fn supplement_by_name(categories_tags: &str, name: &str, brands: &str) -> bo
         return false;
     }
     let b = brands.to_lowercase();
-    PHARMA_BRANDS.iter().any(|x| b.contains(x) || n.starts_with(x))
+    PHARMA_BRANDS
+        .iter()
+        .any(|x| b.contains(x) || n.starts_with(x))
         || FORM_WORDS.iter().any(|w| n.contains(w))
 }
 
@@ -206,10 +250,7 @@ pub fn parse<R: BufRead>(mut r: R) -> Result<(Vec<Row>, usize), String> {
         read += 1;
         let line = String::from_utf8_lossy(&buf);
         let f: Vec<&str> = line.trim_end_matches(['\n', '\r']).split('\t').collect();
-        if f.len() <= need
-            || !sold_in_europe(f[c_ctry])
-            || !valid_gtin(f[c_code])
-        {
+        if f.len() <= need || !sold_in_europe(f[c_ctry]) || !valid_gtin(f[c_code]) {
             continue;
         }
         let base = if f[c_name].trim().is_empty() {
