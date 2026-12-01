@@ -1,0 +1,501 @@
+{
+  "_source": "Plain-language texts for the interaction rules (data/interactions.json, key ia.*) and the dosing notes (data/dosing.json, key dose.*). Each text is one short sentence on what can happen followed by what to do, written from the SmPC/leaflet statements cited in those files. Not medical advice. Native-speaker health-professional review is required before release (see docs/technical/self-medication-kb.md, Review process).",
+  "_reviewed": "2026-12-01",
+  "texts": {
+    "ia.nsaid_vka": {
+      "fr": "Un anti-inflammatoire contre la douleur (comme l'ibuprofène ou l'aspirine) pris avec un anticoagulant (médicament qui fluidifie le sang) peut provoquer de graves saignements. Ne les associez pas sans l'avis de votre médecin ou pharmacien.",
+      "nl": "Een ontstekingsremmende pijnstiller (zoals ibuprofen of aspirine) samen met een bloedverdunner kan ernstige bloedingen veroorzaken. Combineer ze niet zonder het advies van uw arts of apotheker.",
+      "en": "An anti-inflammatory painkiller (such as ibuprofen or aspirin) taken with a blood thinner can cause serious bleeding. Do not combine them without asking your doctor or pharmacist.",
+      "de": "Ein entzündungshemmendes Schmerzmittel (z. B. Ibuprofen oder Aspirin) zusammen mit einem Blutverdünner kann zu schweren Blutungen führen. Nehmen Sie sie nicht ohne Rücksprache mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke zusammen ein.",
+      "es": "Un analgésico antiinflamatorio (como el ibuprofeno o la aspirina) junto con un anticoagulante (medicamento que hace la sangre más fluida) puede causar hemorragias graves. No los combine sin consultar a su médico o farmacéutico.",
+      "it": "Un antidolorifico antinfiammatorio (come ibuprofene o aspirina) assunto con un anticoagulante (farmaco che rende il sangue più fluido) può causare gravi emorragie. Non associarli senza il parere del medico o del farmacista.",
+      "pt": "Um analgésico anti-inflamatório (como o ibuprofeno ou a aspirina) tomado com um anticoagulante (medicamento que torna o sangue mais fluido) pode causar hemorragias graves. Não os combine sem falar com o seu médico ou farmacêutico."
+    },
+    "ia.nsaid_doac": {
+      "fr": "Un anti-inflammatoire contre la douleur pris avec un anticoagulant moderne (rivaroxaban, apixaban, dabigatran, édoxaban) peut provoquer de graves saignements. Demandez l'avis de votre médecin ou pharmacien avant de les associer.",
+      "nl": "Een ontstekingsremmende pijnstiller samen met een moderne bloedverdunner (rivaroxaban, apixaban, dabigatran, edoxaban) kan ernstige bloedingen veroorzaken. Vraag het advies van uw arts of apotheker voordat u ze combineert.",
+      "en": "An anti-inflammatory painkiller taken with a modern blood thinner (rivaroxaban, apixaban, dabigatran, edoxaban) can cause serious bleeding. Ask your doctor or pharmacist before combining them.",
+      "de": "Ein entzündungshemmendes Schmerzmittel zusammen mit einem modernen Blutverdünner (Rivaroxaban, Apixaban, Dabigatran, Edoxaban) kann zu schweren Blutungen führen. Fragen Sie vorher Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Un analgésico antiinflamatorio junto con un anticoagulante moderno (rivaroxabán, apixabán, dabigatrán, edoxabán) puede causar hemorragias graves. Consulte a su médico o farmacéutico antes de combinarlos.",
+      "it": "Un antidolorifico antinfiammatorio assunto con un anticoagulante moderno (rivaroxaban, apixaban, dabigatran, edoxaban) può causare gravi emorragie. Chieda il parere del medico o del farmacista prima di associarli.",
+      "pt": "Um analgésico anti-inflamatório tomado com um anticoagulante moderno (rivaroxabano, apixabano, dabigatrano, edoxabano) pode causar hemorragias graves. Fale com o seu médico ou farmacêutico antes de os combinar."
+    },
+    "ia.nsaid_heparin": {
+      "fr": "Un anti-inflammatoire contre la douleur pris avec une héparine (anticoagulant en injection) augmente le risque de saignement. Demandez l'avis de votre médecin ou pharmacien avant de les associer.",
+      "nl": "Een ontstekingsremmende pijnstiller samen met heparine (een bloedverdunner in spuitvorm) verhoogt het risico op bloedingen. Vraag het advies van uw arts of apotheker voordat u ze combineert.",
+      "en": "An anti-inflammatory painkiller taken with heparin (a blood thinner given by injection) increases the risk of bleeding. Ask your doctor or pharmacist before combining them.",
+      "de": "Ein entzündungshemmendes Schmerzmittel zusammen mit Heparin (ein Blutverdünner als Spritze) erhöht das Blutungsrisiko. Fragen Sie vorher Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Un analgésico antiinflamatorio junto con heparina (anticoagulante en inyección) aumenta el riesgo de hemorragia. Consulte a su médico o farmacéutico antes de combinarlos.",
+      "it": "Un antidolorifico antinfiammatorio assunto con eparina (anticoagulante in iniezione) aumenta il rischio di emorragia. Chieda il parere del medico o del farmacista prima di associarli.",
+      "pt": "Um analgésico anti-inflamatório tomado com heparina (anticoagulante em injeção) aumenta o risco de hemorragia. Fale com o seu médico ou farmacêutico antes de os combinar."
+    },
+    "ia.nsaid_antiplatelet": {
+      "fr": "Un anti-inflammatoire contre la douleur pris avec un médicament qui empêche les plaquettes de s'agglutiner (comme le clopidogrel) augmente le risque de saignement de l'estomac. Demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Een ontstekingsremmende pijnstiller samen met een middel dat het samenklonteren van bloedplaatjes tegengaat (zoals clopidogrel) verhoogt het risico op maagbloedingen. Vraag advies aan uw arts of apotheker.",
+      "en": "An anti-inflammatory painkiller taken with a medicine that stops blood platelets from clumping (such as clopidogrel) increases the risk of stomach bleeding. Ask your doctor or pharmacist for advice.",
+      "de": "Ein entzündungshemmendes Schmerzmittel zusammen mit einem Mittel, das das Verklumpen der Blutplättchen hemmt (z. B. Clopidogrel), erhöht das Risiko für Magenblutungen. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Un analgésico antiinflamatorio junto con un medicamento que impide que las plaquetas se agrupen (como el clopidogrel) aumenta el riesgo de hemorragia en el estómago. Pida consejo a su médico o farmacéutico.",
+      "it": "Un antidolorifico antinfiammatorio assunto con un farmaco che impedisce alle piastrine di aggregarsi (come il clopidogrel) aumenta il rischio di sanguinamento allo stomaco. Chieda consiglio al medico o al farmacista.",
+      "pt": "Um analgésico anti-inflamatório tomado com um medicamento que impede as plaquetas de se agruparem (como o clopidogrel) aumenta o risco de hemorragia no estômago. Peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.nsaid_aspirin_low": {
+      "fr": "L'ibuprofène peut réduire l'effet protecteur de l'aspirine à faible dose prise pour le cœur ou contre les caillots, et augmente le risque de saignement de l'estomac. Demandez conseil à votre médecin ou pharmacien avant de les prendre ensemble.",
+      "nl": "Ibuprofen kan het beschermende effect van lage dosis aspirine (voor hart en bloedvaten) verminderen en verhoogt het risico op maagbloedingen. Vraag advies aan uw arts of apotheker voordat u ze samen inneemt.",
+      "en": "Ibuprofen can weaken the protective effect of low-dose aspirin taken for the heart or against blood clots, and increases the risk of stomach bleeding. Ask your doctor or pharmacist before taking them together.",
+      "de": "Ibuprofen kann die schützende Wirkung von niedrig dosiertem Aspirin (für Herz und Gefäße) abschwächen und erhöht das Risiko für Magenblutungen. Fragen Sie vor der gemeinsamen Einnahme Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "El ibuprofeno puede reducir el efecto protector de la aspirina a dosis bajas que se toma para el corazón o contra los coágulos, y aumenta el riesgo de hemorragia en el estómago. Consulte a su médico o farmacéutico antes de tomarlos juntos.",
+      "it": "L'ibuprofene può ridurre l'effetto protettivo dell'aspirina a basso dosaggio assunta per il cuore o contro i coaguli e aumenta il rischio di sanguinamento allo stomaco. Chieda consiglio al medico o al farmacista prima di assumerli insieme.",
+      "pt": "O ibuprofeno pode reduzir o efeito protetor da aspirina em dose baixa tomada para o coração ou contra os coágulos e aumenta o risco de hemorragia no estômago. Fale com o seu médico ou farmacêutico antes de os tomar juntos."
+    },
+    "ia.aspirin_dup": {
+      "fr": "Vous avez de l'aspirine contre la douleur et de l'aspirine à faible dose : les deux contiennent la même substance, ce qui augmente le risque de saignement. Ne les prenez pas ensemble sans l'avis de votre médecin ou pharmacien.",
+      "nl": "U heeft aspirine tegen pijn en aspirine in lage dosis: beide bevatten dezelfde stof, wat het risico op bloedingen verhoogt. Neem ze niet samen zonder het advies van uw arts of apotheker.",
+      "en": "You have aspirin for pain and low-dose aspirin: both contain the same substance, which increases the risk of bleeding. Do not take them together without asking your doctor or pharmacist.",
+      "de": "Sie haben Aspirin gegen Schmerzen und niedrig dosiertes Aspirin: beide enthalten denselben Wirkstoff, was das Blutungsrisiko erhöht. Nehmen Sie sie nicht ohne Rücksprache mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke zusammen ein.",
+      "es": "Tiene aspirina para el dolor y aspirina a dosis bajas: ambas contienen la misma sustancia, lo que aumenta el riesgo de hemorragia. No las tome juntas sin consultar a su médico o farmacéutico.",
+      "it": "Ha dell'aspirina per il dolore e dell'aspirina a basso dosaggio: contengono la stessa sostanza, il che aumenta il rischio di sanguinamento. Non assumerle insieme senza il parere del medico o del farmacista.",
+      "pt": "Tem aspirina para a dor e aspirina em dose baixa: ambas contêm a mesma substância, o que aumenta o risco de hemorragia. Não as tome juntas sem falar com o seu médico ou farmacêutico."
+    },
+    "ia.nsaid_ssri": {
+      "fr": "Un anti-inflammatoire contre la douleur pris avec certains antidépresseurs (comme la sertraline ou la fluoxétine) augmente le risque de saignement de l'estomac. Demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Een ontstekingsremmende pijnstiller samen met bepaalde antidepressiva (zoals sertraline of fluoxetine) verhoogt het risico op maagbloedingen. Vraag advies aan uw arts of apotheker.",
+      "en": "An anti-inflammatory painkiller taken with certain antidepressants (such as sertraline or fluoxetine) increases the risk of stomach bleeding. Ask your doctor or pharmacist for advice.",
+      "de": "Ein entzündungshemmendes Schmerzmittel zusammen mit bestimmten Antidepressiva (z. B. Sertralin oder Fluoxetin) erhöht das Risiko für Magenblutungen. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Un analgésico antiinflamatorio junto con ciertos antidepresivos (como la sertralina o la fluoxetina) aumenta el riesgo de hemorragia en el estómago. Pida consejo a su médico o farmacéutico.",
+      "it": "Un antidolorifico antinfiammatorio assunto con alcuni antidepressivi (come sertralina o fluoxetina) aumenta il rischio di sanguinamento allo stomaco. Chieda consiglio al medico o al farmacista.",
+      "pt": "Um analgésico anti-inflamatório tomado com certos antidepressivos (como a sertralina ou a fluoxetina) aumenta o risco de hemorragia no estômago. Peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.nsaid_lithium": {
+      "fr": "Un anti-inflammatoire contre la douleur peut faire monter le taux de lithium dans le sang jusqu'à un niveau toxique. Ne les associez pas sans l'avis de votre médecin ou pharmacien.",
+      "nl": "Een ontstekingsremmende pijnstiller kan de lithiumspiegel in het bloed tot een giftig niveau laten stijgen. Combineer ze niet zonder het advies van uw arts of apotheker.",
+      "en": "An anti-inflammatory painkiller can raise the level of lithium in the blood to a toxic level. Do not combine them without asking your doctor or pharmacist.",
+      "de": "Ein entzündungshemmendes Schmerzmittel kann den Lithiumspiegel im Blut bis in den giftigen Bereich erhöhen. Kombinieren Sie sie nicht ohne Rücksprache mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "Un analgésico antiinflamatorio puede elevar el nivel de litio en la sangre hasta un valor tóxico. No los combine sin consultar a su médico o farmacéutico.",
+      "it": "Un antidolorifico antinfiammatorio può far salire il livello di litio nel sangue fino a valori tossici. Non associarli senza il parere del medico o del farmacista.",
+      "pt": "Um analgésico anti-inflamatório pode aumentar o nível de lítio no sangue até um valor tóxico. Não os combine sem falar com o seu médico ou farmacêutico."
+    },
+    "ia.nsaid_methotrexate": {
+      "fr": "Un anti-inflammatoire contre la douleur peut augmenter la quantité de méthotrexate dans le sang et ses effets toxiques, notamment sur le sang. Ne les associez pas sans l'avis de votre médecin ou pharmacien.",
+      "nl": "Een ontstekingsremmende pijnstiller kan de hoeveelheid methotrexaat in het bloed en de giftige effecten ervan, vooral op het bloed, verhogen. Combineer ze niet zonder het advies van uw arts of apotheker.",
+      "en": "An anti-inflammatory painkiller can raise the amount of methotrexate in the blood and its toxic effects, especially on the blood cells. Do not combine them without asking your doctor or pharmacist.",
+      "de": "Ein entzündungshemmendes Schmerzmittel kann die Menge an Methotrexat im Blut und dessen giftige Wirkungen, vor allem auf das Blut, erhöhen. Kombinieren Sie sie nicht ohne Rücksprache mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "Un analgésico antiinflamatorio puede aumentar la cantidad de metotrexato en la sangre y sus efectos tóxicos, sobre todo en las células de la sangre. No los combine sin consultar a su médico o farmacéutico.",
+      "it": "Un antidolorifico antinfiammatorio può aumentare la quantità di metotrexato nel sangue e i suoi effetti tossici, soprattutto sulle cellule del sangue. Non associarli senza il parere del medico o del farmacista.",
+      "pt": "Um analgésico anti-inflamatório pode aumentar a quantidade de metotrexato no sangue e os seus efeitos tóxicos, sobretudo nas células do sangue. Não os combine sem falar com o seu médico ou farmacêutico."
+    },
+    "ia.nsaid_ace_arb": {
+      "fr": "Un anti-inflammatoire contre la douleur peut diminuer l'effet d'un médicament contre l'hypertension (IEC ou sartan) et abîmer les reins, surtout si vous êtes déshydraté ou âgé. Demandez conseil à votre médecin ou pharmacien et buvez suffisamment.",
+      "nl": "Een ontstekingsremmende pijnstiller kan de werking van een middel tegen hoge bloeddruk (ACE-remmer of sartan) verminderen en de nieren beschadigen, vooral bij uitdroging of op hogere leeftijd. Vraag advies aan uw arts of apotheker en drink voldoende.",
+      "en": "An anti-inflammatory painkiller can weaken a blood pressure medicine (ACE inhibitor or sartan) and harm the kidneys, especially if you are dehydrated or older. Ask your doctor or pharmacist for advice and drink enough fluids.",
+      "de": "Ein entzündungshemmendes Schmerzmittel kann die Wirkung eines Blutdruckmittels (ACE-Hemmer oder Sartan) abschwächen und die Nieren schädigen, vor allem bei Flüssigkeitsmangel oder höherem Alter. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke und trinken Sie ausreichend.",
+      "es": "Un analgésico antiinflamatorio puede reducir el efecto de un medicamento para la tensión (IECA o sartán) y dañar los riñones, sobre todo si está deshidratado o es mayor. Pida consejo a su médico o farmacéutico y beba suficiente líquido.",
+      "it": "Un antidolorifico antinfiammatorio può ridurre l'effetto di un farmaco per la pressione (ACE-inibitore o sartano) e danneggiare i reni, soprattutto se è disidratato o anziano. Chieda consiglio al medico o al farmacista e beva a sufficienza.",
+      "pt": "Um analgésico anti-inflamatório pode reduzir o efeito de um medicamento para a tensão (IECA ou sartano) e prejudicar os rins, sobretudo se estiver desidratado ou for idoso. Peça conselho ao seu médico ou farmacêutico e beba líquidos suficientes."
+    },
+    "ia.nsaid_diuretic": {
+      "fr": "Un anti-inflammatoire contre la douleur peut diminuer l'effet d'un diurétique (médicament qui fait uriner) et abîmer les reins, surtout si vous êtes déshydraté ou âgé. Demandez conseil à votre médecin ou pharmacien et buvez suffisamment.",
+      "nl": "Een ontstekingsremmende pijnstiller kan de werking van een plaspil (diureticum) verminderen en de nieren beschadigen, vooral bij uitdroging of op hogere leeftijd. Vraag advies aan uw arts of apotheker en drink voldoende.",
+      "en": "An anti-inflammatory painkiller can weaken a diuretic (a water pill) and harm the kidneys, especially if you are dehydrated or older. Ask your doctor or pharmacist for advice and drink enough fluids.",
+      "de": "Ein entzündungshemmendes Schmerzmittel kann die Wirkung eines Entwässerungsmittels (Diuretikum) abschwächen und die Nieren schädigen, vor allem bei Flüssigkeitsmangel oder höherem Alter. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke und trinken Sie ausreichend.",
+      "es": "Un analgésico antiinflamatorio puede reducir el efecto de un diurético (medicamento que hace orinar) y dañar los riñones, sobre todo si está deshidratado o es mayor. Pida consejo a su médico o farmacéutico y beba suficiente líquido.",
+      "it": "Un antidolorifico antinfiammatorio può ridurre l'effetto di un diuretico (farmaco che fa urinare) e danneggiare i reni, soprattutto se è disidratato o anziano. Chieda consiglio al medico o al farmacista e beva a sufficienza.",
+      "pt": "Um analgésico anti-inflamatório pode reduzir o efeito de um diurético (medicamento que faz urinar) e prejudicar os rins, sobretudo se estiver desidratado ou for idoso. Peça conselho ao seu médico ou farmacêutico e beba líquidos suficientes."
+    },
+    "ia.nsaid_triple": {
+      "fr": "Prendre un anti-inflammatoire avec à la fois un médicament contre l'hypertension (IEC ou sartan) et un diurétique expose particulièrement les reins : ils risquent de s'arrêter de fonctionner. Demandez l'avis de votre médecin ou pharmacien avant de prendre l'anti-inflammatoire.",
+      "nl": "Een ontstekingsremmende pijnstiller samen met zowel een middel tegen hoge bloeddruk (ACE-remmer of sartan) als een plaspil brengt de nieren in gevaar: ze kunnen uitvallen. Vraag het advies van uw arts of apotheker voordat u de pijnstiller neemt.",
+      "en": "Taking an anti-inflammatory painkiller together with both a blood pressure medicine (ACE inhibitor or sartan) and a diuretic puts the kidneys at particular risk: they can stop working. Ask your doctor or pharmacist before taking the painkiller.",
+      "de": "Ein entzündungshemmendes Schmerzmittel zusammen mit einem Blutdruckmittel (ACE-Hemmer oder Sartan) und einem Entwässerungsmittel gefährdet die Nieren besonders: Sie können ihre Funktion verlieren. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke, bevor Sie das Schmerzmittel nehmen.",
+      "es": "Tomar un analgésico antiinflamatorio junto con un medicamento para la tensión (IECA o sartán) y además un diurético pone en especial riesgo los riñones: pueden dejar de funcionar. Consulte a su médico o farmacéutico antes de tomar el analgésico.",
+      "it": "Assumere un antidolorifico antinfiammatorio insieme sia a un farmaco per la pressione (ACE-inibitore o sartano) sia a un diuretico mette particolarmente a rischio i reni: possono smettere di funzionare. Chieda il parere del medico o del farmacista prima di assumere l'antidolorifico.",
+      "pt": "Tomar um analgésico anti-inflamatório juntamente com um medicamento para a tensão (IECA ou sartano) e também um diurético põe os rins em especial risco: podem deixar de funcionar. Fale com o seu médico ou farmacêutico antes de tomar o analgésico."
+    },
+    "ia.nsaid_corticoid": {
+      "fr": "Un anti-inflammatoire contre la douleur pris avec un corticoïde (comme la prednisolone) augmente le risque d'ulcère et de saignement de l'estomac. Demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Een ontstekingsremmende pijnstiller samen met een corticosteroïd (zoals prednisolon) verhoogt het risico op maagzweren en maagbloedingen. Vraag advies aan uw arts of apotheker.",
+      "en": "An anti-inflammatory painkiller taken with a corticosteroid (such as prednisolone) increases the risk of stomach ulcers and bleeding. Ask your doctor or pharmacist for advice.",
+      "de": "Ein entzündungshemmendes Schmerzmittel zusammen mit einem Kortison-Präparat (z. B. Prednisolon) erhöht das Risiko für Magengeschwüre und Magenblutungen. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Un analgésico antiinflamatorio junto con un corticoide (como la prednisolona) aumenta el riesgo de úlcera y hemorragia en el estómago. Pida consejo a su médico o farmacéutico.",
+      "it": "Un antidolorifico antinfiammatorio assunto con un cortisonico (come il prednisolone) aumenta il rischio di ulcera e sanguinamento allo stomaco. Chieda consiglio al medico o al farmacista.",
+      "pt": "Um analgésico anti-inflamatório tomado com um corticoide (como a prednisolona) aumenta o risco de úlcera e hemorragia no estômago. Peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.nsaid_dup": {
+      "fr": "Vous avez deux médicaments de la même famille (anti-inflammatoires contre la douleur, comme l'ibuprofène ou l'aspirine). Les prendre ensemble n'apporte rien de plus et augmente les effets indésirables, surtout sur l'estomac et les reins. N'en prenez qu'un seul.",
+      "nl": "U heeft twee middelen uit dezelfde groep (ontstekingsremmende pijnstillers, zoals ibuprofen of aspirine). Ze samen innemen helpt niet beter en verhoogt de bijwerkingen, vooral voor maag en nieren. Neem er maar één.",
+      "en": "You have two medicines of the same family (anti-inflammatory painkillers, such as ibuprofen or aspirin). Taking them together does not work better and increases side effects, especially on the stomach and kidneys. Take only one of them.",
+      "de": "Sie haben zwei Arzneimittel aus derselben Gruppe (entzündungshemmende Schmerzmittel, z. B. Ibuprofen oder Aspirin). Beide zusammen wirken nicht besser und verstärken die Nebenwirkungen, vor allem an Magen und Nieren. Nehmen Sie nur eines davon.",
+      "es": "Tiene dos medicamentos de la misma familia (analgésicos antiinflamatorios, como el ibuprofeno o la aspirina). Tomarlos juntos no alivia más y aumenta los efectos adversos, sobre todo en el estómago y los riñones. Tome solo uno.",
+      "it": "Ha due medicinali della stessa famiglia (antidolorifici antinfiammatori, come ibuprofene o aspirina). Assumerli insieme non aumenta l'effetto e peggiora gli effetti indesiderati, soprattutto su stomaco e reni. Ne assuma uno solo.",
+      "pt": "Tem dois medicamentos da mesma família (analgésicos anti-inflamatórios, como o ibuprofeno ou a aspirina). Tomá-los juntos não alivia mais e aumenta os efeitos indesejáveis, sobretudo no estômago e nos rins. Tome apenas um."
+    },
+    "ia.nsaid_topical_oral": {
+      "fr": "Le gel anti-inflammatoire passe très peu dans le sang, mais en prenant en plus un anti-inflammatoire par la bouche, les effets indésirables sur l'estomac et les reins ne peuvent pas être exclus. Demandez conseil à votre pharmacien.",
+      "nl": "De ontstekingsremmende gel komt nauwelijks in het bloed, maar als u er ook een ontstekingsremmer via de mond bij neemt, kunnen bijwerkingen op maag en nieren niet worden uitgesloten. Vraag advies aan uw apotheker.",
+      "en": "The anti-inflammatory gel passes very little into the blood, but if you also take an anti-inflammatory by mouth, side effects on the stomach and kidneys cannot be ruled out. Ask your pharmacist for advice.",
+      "de": "Das entzündungshemmende Gel gelangt kaum ins Blut. Wenn Sie zusätzlich ein entzündungshemmendes Mittel zum Einnehmen anwenden, sind Nebenwirkungen an Magen und Nieren aber nicht auszuschließen. Fragen Sie Ihre Apotheke.",
+      "es": "El gel antiinflamatorio pasa muy poco a la sangre, pero si además toma un antiinflamatorio por vía oral, no se pueden descartar efectos adversos en el estómago y los riñones. Pida consejo a su farmacéutico.",
+      "it": "Il gel antinfiammatorio passa pochissimo nel sangue, ma se assume anche un antinfiammatorio per bocca non si possono escludere effetti indesiderati a stomaco e reni. Chieda consiglio al farmacista.",
+      "pt": "O gel anti-inflamatório passa muito pouco para o sangue, mas se tomar também um anti-inflamatório por via oral, não se podem excluir efeitos indesejáveis no estômago e nos rins. Peça conselho ao seu farmacêutico."
+    },
+    "ia.aspirin_alcohol": {
+      "fr": "L'alcool pris en excès avec de l'aspirine augmente le risque de saignement de l'estomac. Évitez l'alcool pendant que vous prenez de l'aspirine.",
+      "nl": "Veel alcohol samen met aspirine verhoogt het risico op maagbloedingen. Drink geen alcohol terwijl u aspirine neemt.",
+      "en": "Too much alcohol together with aspirin increases the risk of stomach bleeding. Avoid alcohol while you take aspirin.",
+      "de": "Viel Alkohol zusammen mit Aspirin erhöht das Risiko für Magenblutungen. Trinken Sie keinen Alkohol, solange Sie Aspirin einnehmen.",
+      "es": "El exceso de alcohol junto con la aspirina aumenta el riesgo de hemorragia en el estómago. Evite el alcohol mientras tome aspirina.",
+      "it": "L'alcol in eccesso insieme all'aspirina aumenta il rischio di sanguinamento allo stomaco. Eviti l'alcol mentre assume aspirina.",
+      "pt": "O excesso de álcool juntamente com a aspirina aumenta o risco de hemorragia no estômago. Evite o álcool enquanto tomar aspirina."
+    },
+    "ia.paracetamol_dup": {
+      "fr": "Vous avez deux produits qui contiennent du paracétamol (certains médicaments contre le rhume en contiennent aussi). Les prendre ensemble peut dépasser la dose maximale et abîmer gravement le foie. N'utilisez qu'un seul produit à la fois et comptez le total sur 24 heures.",
+      "nl": "U heeft twee producten die paracetamol bevatten (sommige middelen tegen verkoudheid ook). Samen innemen kan de maximale dosis overschrijden en de lever ernstig beschadigen. Gebruik maar één product tegelijk en tel het totaal over 24 uur.",
+      "en": "You have two products that contain paracetamol (some cold and flu remedies do too). Taking them together can exceed the maximum dose and seriously damage the liver. Use only one product at a time and count the total over 24 hours.",
+      "de": "Sie haben zwei Produkte, die Paracetamol enthalten (manche Erkältungsmittel auch). Zusammen eingenommen kann die Höchstdosis überschritten und die Leber schwer geschädigt werden. Verwenden Sie nur ein Produkt auf einmal und zählen Sie die Gesamtmenge über 24 Stunden.",
+      "es": "Tiene dos productos que contienen paracetamol (algunos medicamentos para el resfriado también). Tomarlos juntos puede superar la dosis máxima y dañar gravemente el hígado. Use solo un producto a la vez y cuente el total en 24 horas.",
+      "it": "Ha due prodotti che contengono paracetamolo (anche alcuni rimedi contro il raffreddore). Assumerli insieme può superare la dose massima e danneggiare gravemente il fegato. Usi un solo prodotto alla volta e conti il totale nelle 24 ore.",
+      "pt": "Tem dois produtos que contêm paracetamol (alguns medicamentos para a constipação também). Tomá-los juntos pode ultrapassar a dose máxima e prejudicar gravemente o fígado. Use apenas um produto de cada vez e some o total em 24 horas."
+    },
+    "ia.paracetamol_vka": {
+      "fr": "Pris tous les jours pendant longtemps, le paracétamol peut renforcer l'effet des anticoagulants de type warfarine et augmenter le risque de saignement. Une prise de temps en temps ne pose pas de problème. Si vous en prenez régulièrement, parlez-en à votre médecin ou pharmacien.",
+      "nl": "Als u paracetamol langdurig elke dag neemt, kan het de werking van bloedverdunners zoals warfarine versterken en het risico op bloedingen verhogen. Af en toe een dosis is geen probleem. Neemt u het regelmatig, praat er dan over met uw arts of apotheker.",
+      "en": "Taken every day for a long time, paracetamol can strengthen the effect of warfarin-type blood thinners and increase the risk of bleeding. An occasional dose is not a problem. If you take it regularly, talk to your doctor or pharmacist.",
+      "de": "Bei täglicher Einnahme über längere Zeit kann Paracetamol die Wirkung von Blutverdünnern wie Warfarin verstärken und das Blutungsrisiko erhöhen. Eine gelegentliche Dosis ist unproblematisch. Wenn Sie es regelmäßig nehmen, sprechen Sie mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "Tomado a diario durante mucho tiempo, el paracetamol puede reforzar el efecto de los anticoagulantes tipo warfarina y aumentar el riesgo de hemorragia. Una dosis ocasional no es un problema. Si lo toma con regularidad, consúltelo con su médico o farmacéutico.",
+      "it": "Assunto ogni giorno per molto tempo, il paracetamolo può rafforzare l'effetto degli anticoagulanti tipo warfarin e aumentare il rischio di sanguinamento. Una dose occasionale non è un problema. Se lo assume regolarmente, ne parli con il medico o il farmacista.",
+      "pt": "Tomado todos os dias durante muito tempo, o paracetamol pode reforçar o efeito dos anticoagulantes do tipo varfarina e aumentar o risco de hemorragia. Uma dose ocasional não é problema. Se o tomar regularmente, fale com o seu médico ou farmacêutico."
+    },
+    "ia.paracetamol_alcohol": {
+      "fr": "L'alcool, surtout régulier, rend le foie plus fragile : le paracétamol peut alors l'abîmer plus facilement. Évitez l'alcool pendant le traitement et ne dépassez pas la dose indiquée ; parlez-en à votre médecin ou pharmacien si vous buvez régulièrement.",
+      "nl": "Alcohol, vooral als u regelmatig drinkt, maakt de lever kwetsbaarder: paracetamol kan haar dan sneller beschadigen. Drink geen alcohol tijdens de behandeling en overschrijd de dosis niet; praat met uw arts of apotheker als u regelmatig drinkt.",
+      "en": "Alcohol, especially regular drinking, makes the liver more fragile: paracetamol can then damage it more easily. Avoid alcohol during treatment and do not exceed the stated dose; talk to your doctor or pharmacist if you drink regularly.",
+      "de": "Alkohol, besonders bei regelmäßigem Konsum, macht die Leber empfindlicher: Paracetamol kann sie dann leichter schädigen. Meiden Sie Alkohol während der Behandlung und überschreiten Sie die angegebene Dosis nicht; sprechen Sie mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke, wenn Sie regelmäßig trinken.",
+      "es": "El alcohol, sobre todo si se bebe con regularidad, hace el hígado más frágil: el paracetamol puede dañarlo con más facilidad. Evite el alcohol durante el tratamiento y no supere la dosis indicada; consulte a su médico o farmacéutico si bebe con regularidad.",
+      "it": "L'alcol, soprattutto se bevuto regolarmente, rende il fegato più fragile: il paracetamolo può danneggiarlo più facilmente. Eviti l'alcol durante il trattamento e non superi la dose indicata; ne parli con il medico o il farmacista se beve regolarmente.",
+      "pt": "O álcool, sobretudo se bebido com regularidade, torna o fígado mais frágil: o paracetamol pode então prejudicá-lo mais facilmente. Evite o álcool durante o tratamento e não ultrapasse a dose indicada; fale com o seu médico ou farmacêutico se bebe com regularidade."
+    },
+    "ia.paracetamol_flucloxacillin": {
+      "fr": "Le paracétamol pris avec la flucloxacilline (un antibiotique) peut, rarement, rendre le sang trop acide, surtout chez les personnes fragiles. Demandez conseil à votre médecin ou pharmacien avant de les associer.",
+      "nl": "Paracetamol samen met flucloxacilline (een antibioticum) kan zelden het bloed te zuur maken, vooral bij kwetsbare personen. Vraag advies aan uw arts of apotheker voordat u ze combineert.",
+      "en": "Paracetamol taken with flucloxacillin (an antibiotic) can, rarely, make the blood too acidic, especially in frail people. Ask your doctor or pharmacist before combining them.",
+      "de": "Paracetamol zusammen mit Flucloxacillin (ein Antibiotikum) kann selten das Blut übersäuern, vor allem bei geschwächten Personen. Fragen Sie vor der Kombination Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "El paracetamol junto con la flucloxacilina (un antibiótico) puede, rara vez, volver la sangre demasiado ácida, sobre todo en personas frágiles. Consulte a su médico o farmacéutico antes de combinarlos.",
+      "it": "Il paracetamolo assunto con la flucloxacillina (un antibiotico) può, raramente, rendere il sangue troppo acido, soprattutto nelle persone fragili. Chieda il parere del medico o del farmacista prima di associarli.",
+      "pt": "O paracetamol tomado com a flucloxacilina (um antibiótico) pode, raramente, tornar o sangue demasiado ácido, sobretudo em pessoas frágeis. Fale com o seu médico ou farmacêutico antes de os combinar."
+    },
+    "ia.dxm_maoi": {
+      "fr": "Le dextrométhorphane (contre la toux sèche) avec un antidépresseur de type IMAO peut provoquer une réaction grave : forte fièvre, agitation, tension très haute. Ne les prenez jamais ensemble, ni dans les 14 jours après l'arrêt de l'IMAO. Parlez-en à votre médecin ou pharmacien.",
+      "nl": "Dextromethorfan (tegen droge hoest) samen met een antidepressivum van het type MAO-remmer kan een ernstige reactie geven: hoge koorts, onrust, zeer hoge bloeddruk. Neem ze nooit samen, ook niet binnen 14 dagen na het stoppen van de MAO-remmer. Praat erover met uw arts of apotheker.",
+      "en": "Dextromethorphan (for dry cough) with an MAO-inhibitor antidepressant can cause a serious reaction: high fever, agitation, very high blood pressure. Never take them together, nor within 14 days after stopping the MAO inhibitor. Talk to your doctor or pharmacist.",
+      "de": "Dextromethorphan (gegen trockenen Husten) zusammen mit einem Antidepressivum vom Typ MAO-Hemmer kann eine schwere Reaktion auslösen: hohes Fieber, Unruhe, sehr hoher Blutdruck. Nehmen Sie sie nie zusammen ein, auch nicht innerhalb von 14 Tagen nach dem Absetzen des MAO-Hemmers. Sprechen Sie mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "El dextrometorfano (para la tos seca) junto con un antidepresivo de tipo IMAO puede causar una reacción grave: fiebre alta, agitación, tensión muy alta. No los tome nunca juntos, ni en los 14 días posteriores a dejar el IMAO. Consulte a su médico o farmacéutico.",
+      "it": "Il destrometorfano (per la tosse secca) con un antidepressivo di tipo IMAO può causare una reazione grave: febbre alta, agitazione, pressione molto alta. Non li assuma mai insieme, né nei 14 giorni successivi alla sospensione dell'IMAO. Ne parli con il medico o il farmacista.",
+      "pt": "O dextrometorfano (para a tosse seca) com um antidepressivo do tipo IMAO pode causar uma reação grave: febre alta, agitação, tensão muito alta. Nunca os tome juntos, nem nos 14 dias após parar o IMAO. Fale com o seu médico ou farmacêutico."
+    },
+    "ia.dxm_ssri": {
+      "fr": "Le dextrométhorphane (contre la toux sèche) avec certains antidépresseurs (comme la sertraline, la fluoxétine ou la venlafaxine) peut provoquer une réaction grave : agitation, fièvre, tremblements. Évitez de les prendre ensemble et demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Dextromethorfan (tegen droge hoest) samen met bepaalde antidepressiva (zoals sertraline, fluoxetine of venlafaxine) kan een ernstige reactie geven: onrust, koorts, trillen. Neem ze liever niet samen en vraag advies aan uw arts of apotheker.",
+      "en": "Dextromethorphan (for dry cough) with certain antidepressants (such as sertraline, fluoxetine or venlafaxine) can cause a serious reaction: agitation, fever, shaking. Avoid taking them together and ask your doctor or pharmacist for advice.",
+      "de": "Dextromethorphan (gegen trockenen Husten) zusammen mit bestimmten Antidepressiva (z. B. Sertralin, Fluoxetin oder Venlafaxin) kann eine schwere Reaktion auslösen: Unruhe, Fieber, Zittern. Nehmen Sie sie möglichst nicht zusammen ein und fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "El dextrometorfano (para la tos seca) junto con ciertos antidepresivos (como la sertralina, la fluoxetina o la venlafaxina) puede causar una reacción grave: agitación, fiebre, temblores. Evite tomarlos juntos y pida consejo a su médico o farmacéutico.",
+      "it": "Il destrometorfano (per la tosse secca) con alcuni antidepressivi (come sertralina, fluoxetina o venlafaxina) può causare una reazione grave: agitazione, febbre, tremori. Eviti di assumerli insieme e chieda consiglio al medico o al farmacista.",
+      "pt": "O dextrometorfano (para a tosse seca) com certos antidepressivos (como a sertralina, a fluoxetina ou a venlafaxina) pode causar uma reação grave: agitação, febre, tremores. Evite tomá-los juntos e peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.dxm_cyp2d6": {
+      "fr": "Certains médicaments (par exemple l'amiodarone ou le bupropion) ralentissent l'élimination du dextrométhorphane : ses effets sont alors plus forts et durent plus longtemps. Demandez conseil à votre médecin ou pharmacien avant de le prendre.",
+      "nl": "Sommige geneesmiddelen (bijvoorbeeld amiodaron of bupropion) vertragen de afbraak van dextromethorfan: de effecten zijn dan sterker en houden langer aan. Vraag advies aan uw arts of apotheker voordat u het inneemt.",
+      "en": "Some medicines (for example amiodarone or bupropion) slow down the way the body clears dextromethorphan: its effects are then stronger and last longer. Ask your doctor or pharmacist for advice before taking it.",
+      "de": "Manche Arzneimittel (zum Beispiel Amiodaron oder Bupropion) verlangsamen den Abbau von Dextromethorphan: Seine Wirkungen sind dann stärker und halten länger an. Fragen Sie vor der Einnahme Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Algunos medicamentos (por ejemplo, la amiodarona o el bupropión) frenan la eliminación del dextrometorfano: sus efectos son entonces más fuertes y duran más. Pida consejo a su médico o farmacéutico antes de tomarlo.",
+      "it": "Alcuni farmaci (per esempio amiodarone o bupropione) rallentano l'eliminazione del destrometorfano: i suoi effetti sono allora più forti e durano più a lungo. Chieda consiglio al medico o al farmacista prima di assumerlo.",
+      "pt": "Alguns medicamentos (por exemplo, a amiodarona ou o bupropião) atrasam a eliminação do dextrometorfano: os seus efeitos ficam mais fortes e duram mais. Peça conselho ao seu médico ou farmacêutico antes de o tomar."
+    },
+    "ia.alcohol_drowsy": {
+      "fr": "L'alcool peut augmenter la somnolence et les vertiges et diminuer la vigilance avec ce médicament. Évitez l'alcool, ne conduisez pas et n'utilisez pas de machines si vous vous sentez somnolent.",
+      "nl": "Alcohol kan met dit geneesmiddel de slaperigheid en duizeligheid verergeren en u minder alert maken. Drink geen alcohol en rijd niet en gebruik geen machines als u zich slaperig voelt.",
+      "en": "Alcohol can increase drowsiness and dizziness and reduce alertness with this medicine. Avoid alcohol, and do not drive or use machines if you feel drowsy.",
+      "de": "Alkohol kann mit diesem Arzneimittel Schläfrigkeit und Schwindel verstärken und die Aufmerksamkeit verringern. Meiden Sie Alkohol und fahren Sie kein Fahrzeug und bedienen Sie keine Maschinen, wenn Sie sich schläfrig fühlen.",
+      "es": "El alcohol puede aumentar la somnolencia y los mareos y reducir la atención con este medicamento. Evite el alcohol y no conduzca ni use máquinas si se siente somnoliento.",
+      "it": "L'alcol può aumentare la sonnolenza e le vertigini e ridurre la vigilanza con questo medicinale. Eviti l'alcol e non guidi né usi macchinari se si sente assonnato.",
+      "pt": "O álcool pode aumentar a sonolência e as tonturas e reduzir a atenção com este medicamento. Evite o álcool e não conduza nem use máquinas se se sentir sonolento."
+    },
+    "ia.sedating_additive": {
+      "fr": "Un antihistaminique qui rend somnolent pris avec ce médicament additionne les effets sur le système nerveux : somnolence, vertiges, moindre vigilance. Soyez prudent, ne conduisez pas et demandez conseil à votre pharmacien.",
+      "nl": "Een antihistaminicum dat slaperig maakt, samen met dit geneesmiddel versterkt de effecten op het zenuwstelsel: slaperigheid, duizeligheid, minder alertheid. Wees voorzichtig, rijd niet en vraag advies aan uw apotheker.",
+      "en": "An antihistamine that makes you drowsy, taken with this medicine, adds up the effects on the nervous system: drowsiness, dizziness, reduced alertness. Be careful, do not drive and ask your pharmacist for advice.",
+      "de": "Ein Antihistaminikum, das müde macht, verstärkt zusammen mit diesem Arzneimittel die Wirkungen auf das Nervensystem: Schläfrigkeit, Schwindel, geringere Aufmerksamkeit. Seien Sie vorsichtig, fahren Sie nicht und fragen Sie Ihre Apotheke.",
+      "es": "Un antihistamínico que produce somnolencia junto con este medicamento suma los efectos sobre el sistema nervioso: somnolencia, mareos, menor atención. Tenga cuidado, no conduzca y pida consejo a su farmacéutico.",
+      "it": "Un antistaminico che provoca sonnolenza assunto con questo medicinale somma gli effetti sul sistema nervoso: sonnolenza, vertigini, minore vigilanza. Faccia attenzione, non guidi e chieda consiglio al farmacista.",
+      "pt": "Um anti-histamínico que dá sonolência tomado com este medicamento soma os efeitos no sistema nervoso: sonolência, tonturas, menor atenção. Tenha cuidado, não conduza e peça conselho ao seu farmacêutico."
+    },
+    "ia.cns_additive": {
+      "fr": "Associé à un somnifère, un calmant ou un antidouleur fort, ce médicament peut renforcer la somnolence, les vertiges et ralentir la respiration. Ne conduisez pas et demandez conseil à votre médecin ou pharmacien avant de les prendre ensemble.",
+      "nl": "Samen met een slaapmiddel, kalmeringsmiddel of sterke pijnstiller kan dit geneesmiddel de slaperigheid en duizeligheid versterken en de ademhaling vertragen. Rijd niet en vraag advies aan uw arts of apotheker voordat u ze samen inneemt.",
+      "en": "Together with a sleeping pill, a sedative or a strong painkiller, this medicine can increase drowsiness and dizziness and slow your breathing. Do not drive and ask your doctor or pharmacist before taking them together.",
+      "de": "Zusammen mit einem Schlafmittel, Beruhigungsmittel oder starken Schmerzmittel kann dieses Arzneimittel Schläfrigkeit und Schwindel verstärken und die Atmung verlangsamen. Fahren Sie nicht und fragen Sie vor der gemeinsamen Einnahme Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Junto con un somnífero, un calmante o un analgésico fuerte, este medicamento puede aumentar la somnolencia y los mareos y enlentecer la respiración. No conduzca y consulte a su médico o farmacéutico antes de tomarlos juntos.",
+      "it": "Insieme a un sonnifero, un calmante o un antidolorifico forte, questo medicinale può aumentare la sonnolenza e le vertigini e rallentare il respiro. Non guidi e chieda al medico o al farmacista prima di assumerli insieme.",
+      "pt": "Juntamente com um comprimido para dormir, um calmante ou um analgésico forte, este medicamento pode aumentar a sonolência e as tonturas e abrandar a respiração. Não conduza e fale com o seu médico ou farmacêutico antes de os tomar juntos."
+    },
+    "ia.antitussive_dup": {
+      "fr": "Vous avez deux produits contre la toux ou le rhume qui agissent de la même façon. Les prendre ensemble peut donner trop de somnolence et d'effets indésirables. N'en utilisez qu'un seul à la fois.",
+      "nl": "U heeft twee middelen tegen hoest of verkoudheid die op dezelfde manier werken. Samen innemen kan te veel slaperigheid en bijwerkingen geven. Gebruik er maar één tegelijk.",
+      "en": "You have two cough or cold products that work in the same way. Taking them together can cause too much drowsiness and side effects. Use only one at a time.",
+      "de": "Sie haben zwei Mittel gegen Husten oder Erkältung, die auf dieselbe Weise wirken. Zusammen eingenommen können sie zu viel Schläfrigkeit und Nebenwirkungen verursachen. Verwenden Sie immer nur eines.",
+      "es": "Tiene dos productos para la tos o el resfriado que actúan del mismo modo. Tomarlos juntos puede causar demasiada somnolencia y efectos adversos. Use solo uno a la vez.",
+      "it": "Ha due prodotti per la tosse o il raffreddore che agiscono allo stesso modo. Assumerli insieme può causare troppa sonnolenza ed effetti indesiderati. Ne usi uno solo alla volta.",
+      "pt": "Tem dois produtos para a tosse ou a constipação que atuam da mesma forma. Tomá-los juntos pode causar sonolência excessiva e efeitos indesejáveis. Use apenas um de cada vez."
+    },
+    "ia.nac_antitussive": {
+      "fr": "L'acétylcystéine fluidifie les mucosités pour qu'on les crache ; un médicament qui bloque la toux les empêche de sortir et elles peuvent encombrer les bronches. Ne les prenez pas ensemble sans l'avis de votre médecin ou pharmacien.",
+      "nl": "Acetylcysteïne maakt slijm dunner zodat u het kunt ophoesten; een middel dat de hoest onderdrukt belet dat het slijm naar buiten komt en kan de luchtwegen verstoppen. Neem ze niet samen zonder het advies van uw arts of apotheker.",
+      "en": "Acetylcysteine thins mucus so that you can cough it up; a medicine that stops the cough keeps it from coming out and it can clog the airways. Do not take them together without asking your doctor or pharmacist.",
+      "de": "Acetylcystein macht den Schleim dünner, damit Sie ihn abhusten können; ein Mittel, das den Husten unterdrückt, verhindert das Abhusten, und der Schleim kann die Atemwege verstopfen. Nehmen Sie sie nicht ohne Rücksprache mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke zusammen ein.",
+      "es": "La acetilcisteína hace el moco más fluido para poder expulsarlo con la tos; un medicamento que corta la tos impide que salga y puede obstruir los bronquios. No los tome juntos sin consultar a su médico o farmacéutico.",
+      "it": "L'acetilcisteina rende il muco più fluido per poterlo espellere con la tosse; un medicinale che blocca la tosse ne impedisce l'uscita e può ostruire i bronchi. Non li assuma insieme senza il parere del medico o del farmacista.",
+      "pt": "A acetilcisteína torna o muco mais fluido para que possa ser expelido com a tosse; um medicamento que bloqueia a tosse impede a sua saída e pode obstruir os brônquios. Não os tome juntos sem falar com o seu médico ou farmacêutico."
+    },
+    "ia.nac_nitrate": {
+      "fr": "L'acétylcystéine peut renforcer l'effet de la nitroglycérine (médicament du cœur) et faire baisser la tension, avec des maux de tête ou un malaise. Demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Acetylcysteïne kan de werking van nitroglycerine (een hartmiddel) versterken en de bloeddruk laten dalen, met hoofdpijn of onwel worden als gevolg. Vraag advies aan uw arts of apotheker.",
+      "en": "Acetylcysteine can strengthen the effect of nitroglycerin (a heart medicine) and lower blood pressure, causing headache or faintness. Ask your doctor or pharmacist for advice.",
+      "de": "Acetylcystein kann die Wirkung von Nitroglycerin (ein Herzmittel) verstärken und den Blutdruck senken, mit Kopfschmerzen oder Schwächegefühl. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "La acetilcisteína puede reforzar el efecto de la nitroglicerina (medicamento del corazón) y bajar la tensión, con dolor de cabeza o malestar. Pida consejo a su médico o farmacéutico.",
+      "it": "L'acetilcisteina può rafforzare l'effetto della nitroglicerina (farmaco per il cuore) e abbassare la pressione, con mal di testa o malessere. Chieda consiglio al medico o al farmacista.",
+      "pt": "A acetilcisteína pode reforçar o efeito da nitroglicerina (medicamento do coração) e baixar a tensão, com dor de cabeça ou mal-estar. Peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.xylo_maoi": {
+      "fr": "Le décongestionnant nasal avec un antidépresseur de type IMAO (ou dans les 2 semaines après son arrêt) peut faire monter fortement la tension. Ne l'utilisez pas et parlez-en à votre médecin ou pharmacien.",
+      "nl": "Het neusdecongestivum samen met een antidepressivum van het type MAO-remmer (of binnen 2 weken na het stoppen ervan) kan de bloeddruk sterk doen stijgen. Gebruik het niet en praat erover met uw arts of apotheker.",
+      "en": "The nasal decongestant with an MAO-inhibitor antidepressant (or within 2 weeks after stopping it) can raise blood pressure sharply. Do not use it and talk to your doctor or pharmacist.",
+      "de": "Das abschwellende Nasenmittel zusammen mit einem Antidepressivum vom Typ MAO-Hemmer (oder innerhalb von 2 Wochen nach dessen Absetzen) kann den Blutdruck stark ansteigen lassen. Wenden Sie es nicht an und sprechen Sie mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "El descongestionante nasal junto con un antidepresivo de tipo IMAO (o en las 2 semanas posteriores a dejarlo) puede subir mucho la tensión. No lo use y consulte a su médico o farmacéutico.",
+      "it": "Il decongestionante nasale con un antidepressivo di tipo IMAO (o nelle 2 settimane successive alla sospensione) può far salire molto la pressione. Non lo usi e ne parli con il medico o il farmacista.",
+      "pt": "O descongestionante nasal com um antidepressivo do tipo IMAO (ou nas 2 semanas após o parar) pode subir muito a tensão. Não o use e fale com o seu médico ou farmacêutico."
+    },
+    "ia.xylo_tca": {
+      "fr": "Le décongestionnant nasal avec un antidépresseur de la famille des tricycliques (comme l'amitriptyline) peut faire monter la tension. Demandez conseil à votre médecin ou pharmacien avant de l'utiliser.",
+      "nl": "Het neusdecongestivum samen met een tricyclisch antidepressivum (zoals amitriptyline) kan de bloeddruk doen stijgen. Vraag advies aan uw arts of apotheker voordat u het gebruikt.",
+      "en": "The nasal decongestant with a tricyclic antidepressant (such as amitriptyline) can raise blood pressure. Ask your doctor or pharmacist for advice before using it.",
+      "de": "Das abschwellende Nasenmittel zusammen mit einem trizyklischen Antidepressivum (z. B. Amitriptylin) kann den Blutdruck erhöhen. Fragen Sie vor der Anwendung Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "El descongestionante nasal junto con un antidepresivo tricíclico (como la amitriptilina) puede subir la tensión. Pida consejo a su médico o farmacéutico antes de usarlo.",
+      "it": "Il decongestionante nasale con un antidepressivo triciclico (come l'amitriptilina) può far salire la pressione. Chieda consiglio al medico o al farmacista prima di usarlo.",
+      "pt": "O descongestionante nasal com um antidepressivo tricíclico (como a amitriptilina) pode subir a tensão. Peça conselho ao seu médico ou farmacêutico antes de o usar."
+    },
+    "ia.decongestant_dup": {
+      "fr": "Vous avez deux produits décongestionnants (nez ou rhume). Les utiliser ensemble augmente les risques pour le cœur et la tension. N'utilisez qu'un seul décongestionnant à la fois.",
+      "nl": "U heeft twee neusdecongestiva of middelen tegen verkoudheid. Samen gebruiken verhoogt de risico's voor hart en bloeddruk. Gebruik maar één decongestivum tegelijk.",
+      "en": "You have two decongestant products (nose or cold). Using them together increases the risks for the heart and blood pressure. Use only one decongestant at a time.",
+      "de": "Sie haben zwei abschwellende Mittel (Nase oder Erkältung). Zusammen angewendet erhöhen sie die Risiken für Herz und Blutdruck. Verwenden Sie immer nur ein abschwellendes Mittel.",
+      "es": "Tiene dos productos descongestionantes (nariz o resfriado). Usarlos juntos aumenta los riesgos para el corazón y la tensión. Use solo un descongestionante a la vez.",
+      "it": "Ha due prodotti decongestionanti (naso o raffreddore). Usarli insieme aumenta i rischi per il cuore e la pressione. Ne usi uno solo alla volta.",
+      "pt": "Tem dois produtos descongestionantes (nariz ou constipação). Usá-los juntos aumenta os riscos para o coração e a tensão. Use apenas um descongestionante de cada vez."
+    },
+    "ia.dimen_maoi": {
+      "fr": "Le dimenhydrinate avec un antidépresseur de type IMAO peut provoquer des troubles graves : blocage de l'intestin, difficulté à uriner, pression dans l'œil, baisse de la tension. Ne les prenez jamais ensemble et parlez-en à votre médecin ou pharmacien.",
+      "nl": "Dimenhydrinaat samen met een antidepressivum van het type MAO-remmer kan ernstige problemen geven: een geblokkeerde darm, moeite met plassen, druk in het oog, een lage bloeddruk. Neem ze nooit samen en praat erover met uw arts of apotheker.",
+      "en": "Dimenhydrinate with an MAO-inhibitor antidepressant can cause serious problems: a blocked bowel, difficulty passing urine, pressure in the eye, low blood pressure. Never take them together and talk to your doctor or pharmacist.",
+      "de": "Dimenhydrinat zusammen mit einem Antidepressivum vom Typ MAO-Hemmer kann schwere Störungen verursachen: Darmlähmung, Probleme beim Wasserlassen, erhöhter Augeninnendruck, niedriger Blutdruck. Nehmen Sie sie nie zusammen ein und sprechen Sie mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "El dimenhidrinato junto con un antidepresivo de tipo IMAO puede causar problemas graves: bloqueo del intestino, dificultad para orinar, presión en el ojo, bajada de la tensión. No los tome nunca juntos y consulte a su médico o farmacéutico.",
+      "it": "Il dimenidrinato con un antidepressivo di tipo IMAO può causare problemi gravi: blocco dell'intestino, difficoltà a urinare, pressione nell'occhio, calo della pressione. Non li assuma mai insieme e ne parli con il medico o il farmacista.",
+      "pt": "O dimenidrinato com um antidepressivo do tipo IMAO pode causar problemas graves: bloqueio do intestino, dificuldade em urinar, pressão no olho, descida da tensão. Nunca os tome juntos e fale com o seu médico ou farmacêutico."
+    },
+    "ia.dimen_qt": {
+      "fr": "Le dimenhydrinate avec certains médicaments du rythme du cœur, antibiotiques, antipaludiques ou antipsychotiques peut perturber le rythme du cœur (allongement de l'intervalle QT, visible à l'électrocardiogramme). Évitez de les associer et demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Dimenhydrinaat samen met bepaalde hartritmemiddelen, antibiotica, malariamiddelen of antipsychotica kan het hartritme verstoren (verlenging van het QT-interval, zichtbaar op het hartfilmpje). Combineer ze liever niet en vraag advies aan uw arts of apotheker.",
+      "en": "Dimenhydrinate with certain heart-rhythm medicines, antibiotics, malaria medicines or antipsychotics can disturb the heart rhythm (a longer QT interval, seen on an ECG). Avoid combining them and ask your doctor or pharmacist for advice.",
+      "de": "Dimenhydrinat zusammen mit bestimmten Herzrhythmus-Mitteln, Antibiotika, Malariamitteln oder Antipsychotika kann den Herzrhythmus stören (verlängerte QT-Zeit, im EKG sichtbar). Kombinieren Sie sie möglichst nicht und fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "El dimenhidrinato junto con ciertos medicamentos para el ritmo del corazón, antibióticos, antipalúdicos o antipsicóticos puede alterar el ritmo del corazón (QT alargado, visible en el electrocardiograma). Evite combinarlos y pida consejo a su médico o farmacéutico.",
+      "it": "Il dimenidrinato con alcuni farmaci per il ritmo del cuore, antibiotici, antimalarici o antipsicotici può alterare il ritmo del cuore (QT allungato, visibile all'elettrocardiogramma). Eviti di associarli e chieda consiglio al medico o al farmacista.",
+      "pt": "O dimenidrinato com certos medicamentos para o ritmo do coração, antibióticos, antimaláricos ou antipsicóticos pode perturbar o ritmo do coração (QT prolongado, visível no eletrocardiograma). Evite combiná-los e peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.dimen_anticholinergic": {
+      "fr": "Le dimenhydrinate avec certains antidépresseurs ou médicaments contre la maladie de Parkinson peut renforcer des effets comme la bouche sèche, la constipation, les troubles de la vue et la difficulté à uriner. Demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Dimenhydrinaat samen met bepaalde antidepressiva of middelen tegen de ziekte van Parkinson kan effecten zoals een droge mond, verstopping, problemen met zien en moeite met plassen versterken. Vraag advies aan uw arts of apotheker.",
+      "en": "Dimenhydrinate with certain antidepressants or medicines for Parkinson's disease can strengthen effects such as dry mouth, constipation, blurred vision and difficulty passing urine. Ask your doctor or pharmacist for advice.",
+      "de": "Dimenhydrinat zusammen mit bestimmten Antidepressiva oder Mitteln gegen die Parkinson-Krankheit kann Wirkungen wie trockenen Mund, Verstopfung, Sehstörungen und Probleme beim Wasserlassen verstärken. Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "El dimenhidrinato junto con ciertos antidepresivos o medicamentos para la enfermedad de Parkinson puede reforzar efectos como la sequedad de boca, el estreñimiento, la visión borrosa y la dificultad para orinar. Pida consejo a su médico o farmacéutico.",
+      "it": "Il dimenidrinato con alcuni antidepressivi o farmaci per il morbo di Parkinson può rafforzare effetti come bocca secca, stitichezza, vista offuscata e difficoltà a urinare. Chieda consiglio al medico o al farmacista.",
+      "pt": "O dimenidrinato com certos antidepressivos ou medicamentos para a doença de Parkinson pode reforçar efeitos como a boca seca, a prisão de ventre, a visão turva e a dificuldade em urinar. Peça conselho ao seu médico ou farmacêutico."
+    },
+    "ia.dimen_diuretic": {
+      "fr": "Certains diurétiques (médicaments qui font uriner) font baisser le potassium dans le sang, ce qui, avec le dimenhydrinate, peut perturber le rythme du cœur. Demandez conseil à votre médecin ou pharmacien avant de les associer.",
+      "nl": "Sommige plaspillen (diuretica) verlagen het kalium in het bloed, wat samen met dimenhydrinaat het hartritme kan verstoren. Vraag advies aan uw arts of apotheker voordat u ze combineert.",
+      "en": "Some diuretics (water pills) lower the potassium in the blood, which together with dimenhydrinate can disturb the heart rhythm. Ask your doctor or pharmacist before combining them.",
+      "de": "Manche Entwässerungsmittel (Diuretika) senken das Kalium im Blut, was zusammen mit Dimenhydrinat den Herzrhythmus stören kann. Fragen Sie vor der Kombination Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Algunos diuréticos (medicamentos que hacen orinar) bajan el potasio en la sangre, lo que junto con el dimenhidrinato puede alterar el ritmo del corazón. Consulte a su médico o farmacéutico antes de combinarlos.",
+      "it": "Alcuni diuretici (farmaci che fanno urinare) abbassano il potassio nel sangue e, insieme al dimenidrinato, possono alterare il ritmo del cuore. Chieda il parere del medico o del farmacista prima di associarli.",
+      "pt": "Alguns diuréticos (medicamentos que fazem urinar) baixam o potássio no sangue, o que, juntamente com o dimenidrinato, pode perturbar o ritmo do coração. Fale com o seu médico ou farmacêutico antes de os combinar."
+    },
+    "ia.sedating_dup": {
+      "fr": "Vous avez deux antihistaminiques qui rendent somnolent. Les prendre ensemble additionne la somnolence, la bouche sèche et les vertiges. N'en prenez qu'un seul à la fois.",
+      "nl": "U heeft twee antihistaminica die slaperig maken. Samen innemen telt de slaperigheid, droge mond en duizeligheid op. Neem er maar één tegelijk.",
+      "en": "You have two antihistamines that make you drowsy. Taking them together adds up the drowsiness, dry mouth and dizziness. Take only one at a time.",
+      "de": "Sie haben zwei Antihistaminika, die müde machen. Zusammen eingenommen addieren sich Schläfrigkeit, trockener Mund und Schwindel. Nehmen Sie immer nur eines.",
+      "es": "Tiene dos antihistamínicos que producen somnolencia. Tomarlos juntos suma la somnolencia, la sequedad de boca y los mareos. Tome solo uno a la vez.",
+      "it": "Ha due antistaminici che provocano sonnolenza. Assumerli insieme somma sonnolenza, bocca secca e vertigini. Ne assuma uno solo alla volta.",
+      "pt": "Tem dois anti-histamínicos que dão sonolência. Tomá-los juntos soma a sonolência, a boca seca e as tonturas. Tome apenas um de cada vez."
+    },
+    "ia.antacid_spacing": {
+      "fr": "L'antiacide peut empêcher d'absorber d'autres médicaments (par exemple certains antibiotiques, le fer, la thyroxine, l'aspirine) et les rendre moins efficaces. Laissez environ 2 heures entre l'antiacide et l'autre médicament.",
+      "nl": "Een maagzuurremmer of antacidum kan voorkomen dat andere geneesmiddelen (bijvoorbeeld bepaalde antibiotica, ijzer, schildklierhormoon, aspirine) goed worden opgenomen, waardoor ze minder werken. Laat ongeveer 2 uur tussen het antacidum en het andere geneesmiddel.",
+      "en": "The antacid can stop other medicines (for example some antibiotics, iron, thyroid hormone, aspirin) from being absorbed properly, so they work less well. Leave about 2 hours between the antacid and the other medicine.",
+      "de": "Das Antazidum kann verhindern, dass andere Arzneimittel (zum Beispiel bestimmte Antibiotika, Eisen, Schilddrüsenhormon, Aspirin) richtig aufgenommen werden, sodass sie schlechter wirken. Halten Sie etwa 2 Stunden Abstand zwischen dem Antazidum und dem anderen Arzneimittel.",
+      "es": "El antiácido puede impedir que otros medicamentos (por ejemplo, algunos antibióticos, el hierro, la hormona tiroidea, la aspirina) se absorban bien, y que funcionen peor. Deje unas 2 horas entre el antiácido y el otro medicamento.",
+      "it": "L'antiacido può impedire che altri medicinali (per esempio alcuni antibiotici, il ferro, l'ormone tiroideo, l'aspirina) vengano assorbiti bene e farli funzionare meno. Lasci circa 2 ore tra l'antiacido e l'altro medicinale.",
+      "pt": "O antiácido pode impedir que outros medicamentos (por exemplo, alguns antibióticos, o ferro, a hormona da tiroide, a aspirina) sejam bem absorvidos, e fazê-los funcionar pior. Deixe cerca de 2 horas entre o antiácido e o outro medicamento."
+    },
+    "ia.ppi_clopidogrel": {
+      "fr": "L'oméprazole (contre les brûlures d'estomac) peut diminuer l'effet du clopidogrel, un médicament qui protège le cœur et les vaisseaux contre les caillots. Ne les associez pas sans l'avis de votre médecin ou pharmacien.",
+      "nl": "Omeprazol (tegen maagzuur) kan de werking van clopidogrel, een middel dat hart en bloedvaten tegen bloedstolsels beschermt, verminderen. Combineer ze niet zonder het advies van uw arts of apotheker.",
+      "en": "Omeprazole (for heartburn) can reduce the effect of clopidogrel, a medicine that protects the heart and blood vessels against clots. Do not combine them without asking your doctor or pharmacist.",
+      "de": "Omeprazol (gegen Sodbrennen) kann die Wirkung von Clopidogrel abschwächen, einem Mittel, das Herz und Gefäße vor Blutgerinnseln schützt. Kombinieren Sie sie nicht ohne Rücksprache mit Ihrer Ärztin, Ihrem Arzt oder Ihrer Apotheke.",
+      "es": "El omeprazol (para la acidez) puede reducir el efecto del clopidogrel, un medicamento que protege el corazón y los vasos contra los coágulos. No los combine sin consultar a su médico o farmacéutico.",
+      "it": "L'omeprazolo (contro il bruciore di stomaco) può ridurre l'effetto del clopidogrel, un farmaco che protegge cuore e vasi dai coaguli. Non li associ senza il parere del medico o del farmacista.",
+      "pt": "O omeprazol (para a azia) pode reduzir o efeito do clopidogrel, um medicamento que protege o coração e os vasos contra os coágulos. Não os combine sem falar com o seu médico ou farmacêutico."
+    },
+    "dose.under_3_months": {
+      "fr": "Avant 3 mois, un bébé doit être vu par un médecin avant tout médicament : l'application ne propose pas de dose pour cet âge.",
+      "nl": "Een baby jonger dan 3 maanden moet eerst door een arts worden gezien voordat hij een geneesmiddel krijgt: de app stelt voor deze leeftijd geen dosis voor.",
+      "en": "A baby under 3 months should see a doctor before any medicine: the app does not suggest a dose for this age.",
+      "de": "Ein Baby unter 3 Monaten sollte vor jedem Arzneimittel ärztlich untersucht werden: Die App schlägt für dieses Alter keine Dosis vor.",
+      "es": "Un bebé menor de 3 meses debe ser visto por un médico antes de cualquier medicamento: la aplicación no propone ninguna dosis para esta edad.",
+      "it": "Un neonato sotto i 3 mesi deve essere visto da un medico prima di qualsiasi medicinale: l'app non propone una dose per questa età.",
+      "pt": "Um bebé com menos de 3 meses deve ser visto por um médico antes de qualquer medicamento: a aplicação não sugere nenhuma dose para esta idade."
+    },
+    "dose.paracetamol_60_per_kg": {
+      "fr": "Chez l'enfant, le total sur 24 heures ne doit pas dépasser 60 mg de paracétamol par kilo de poids, quel que soit le nombre de prises.",
+      "nl": "Bij kinderen mag het totaal over 24 uur niet hoger zijn dan 60 mg paracetamol per kilo lichaamsgewicht, hoeveel doses u ook geeft.",
+      "en": "In children, the total over 24 hours must not exceed 60 mg of paracetamol per kilo of body weight, however many doses are given.",
+      "de": "Bei Kindern darf die Gesamtmenge über 24 Stunden 60 mg Paracetamol pro Kilogramm Körpergewicht nicht überschreiten, egal wie viele Einzeldosen gegeben werden.",
+      "es": "En los niños, el total en 24 horas no debe superar 60 mg de paracetamol por kilo de peso, sea cual sea el número de tomas.",
+      "it": "Nei bambini il totale nelle 24 ore non deve superare 60 mg di paracetamolo per chilo di peso, qualunque sia il numero di dosi.",
+      "pt": "Nas crianças, o total em 24 horas não deve ultrapassar 60 mg de paracetamol por quilo de peso, qualquer que seja o número de tomas."
+    },
+    "dose.paracetamol_max_3g": {
+      "fr": "Pour le paracétamol, certaines notices acceptent jusqu'à 4 g par jour chez l'adulte pendant une courte durée. L'application retient la limite plus prudente de 3 g par jour. Ne dépassez jamais ce que dit la notice de votre produit.",
+      "nl": "Voor paracetamol staan sommige bijsluiters bij volwassenen kortdurend tot 4 g per dag toe. De app houdt de voorzichtigere grens van 3 g per dag aan. Overschrijd nooit wat de bijsluiter van uw product zegt.",
+      "en": "For paracetamol, some leaflets allow up to 4 g a day in adults for a short time. The app uses the more cautious limit of 3 g a day. Never exceed what the leaflet of your product says.",
+      "de": "Bei Paracetamol erlauben manche Packungsbeilagen Erwachsenen kurzzeitig bis zu 4 g pro Tag. Die App verwendet die vorsichtigere Grenze von 3 g pro Tag. Überschreiten Sie nie, was die Packungsbeilage Ihres Produkts sagt.",
+      "es": "En el caso del paracetamol, algunos prospectos permiten hasta 4 g al día en adultos durante poco tiempo. La aplicación usa el límite más prudente de 3 g al día. No supere nunca lo que indique el prospecto de su producto.",
+      "it": "Per il paracetamolo, alcuni foglietti illustrativi consentono fino a 4 g al giorno negli adulti per breve tempo. L'app usa il limite più prudente di 3 g al giorno. Non superi mai quanto indica il foglietto del suo prodotto.",
+      "pt": "No caso do paracetamol, alguns folhetos permitem até 4 g por dia nos adultos durante pouco tempo. A aplicação usa o limite mais prudente de 3 g por dia. Nunca ultrapasse o que diz o folheto do seu produto."
+    },
+    "dose.adult_1g_three_times": {
+      "fr": "Adulte de plus de 50 kg : 500 mg à 1 g par prise, jusqu'à 3 fois par jour.",
+      "nl": "Volwassene van meer dan 50 kg: 500 mg tot 1 g per keer, tot 3 keer per dag.",
+      "en": "Adult over 50 kg: 500 mg to 1 g per dose, up to 3 times a day.",
+      "de": "Erwachsene über 50 kg: 500 mg bis 1 g pro Einnahme, bis zu 3-mal täglich.",
+      "es": "Adulto de más de 50 kg: de 500 mg a 1 g por toma, hasta 3 veces al día.",
+      "it": "Adulto sopra i 50 kg: da 500 mg a 1 g per dose, fino a 3 volte al giorno.",
+      "pt": "Adulto com mais de 50 kg: 500 mg a 1 g por toma, até 3 vezes por dia."
+    },
+    "dose.paracetamol_liver_2g": {
+      "fr": "En cas de problème de foie, de consommation régulière d'alcool, de malnutrition ou de déshydratation, les notices recommandent un maximum plus bas (environ 2 g par jour). Demandez conseil à votre médecin ou pharmacien.",
+      "nl": "Bij leverproblemen, regelmatig alcoholgebruik, ondervoeding of uitdroging raden de bijsluiters een lager maximum aan (ongeveer 2 g per dag). Vraag advies aan uw arts of apotheker.",
+      "en": "With liver problems, regular alcohol use, malnutrition or dehydration, leaflets recommend a lower maximum (about 2 g a day). Ask your doctor or pharmacist for advice.",
+      "de": "Bei Leberproblemen, regelmäßigem Alkoholkonsum, Mangelernährung oder Flüssigkeitsmangel empfehlen die Packungsbeilagen eine niedrigere Höchstmenge (etwa 2 g pro Tag). Fragen Sie Ihre Ärztin, Ihren Arzt oder Ihre Apotheke.",
+      "es": "Si hay problemas de hígado, consumo regular de alcohol, desnutrición o deshidratación, los prospectos recomiendan un máximo más bajo (unos 2 g al día). Pida consejo a su médico o farmacéutico.",
+      "it": "In caso di problemi al fegato, consumo regolare di alcol, malnutrizione o disidratazione, i foglietti consigliano un massimo più basso (circa 2 g al giorno). Chieda consiglio al medico o al farmacista.",
+      "pt": "Em caso de problemas de fígado, consumo regular de álcool, desnutrição ou desidratação, os folhetos recomendam um máximo mais baixo (cerca de 2 g por dia). Peça conselho ao seu médico ou farmacêutico."
+    },
+    "dose.paracetamol_jaundice": {
+      "fr": "Si l'enfant a la jaunisse (peau ou yeux jaunes), la notice prévoit de réduire la dose de moitié. Demandez d'abord l'avis d'un médecin.",
+      "nl": "Als het kind geelzucht heeft (gele huid of ogen), halveert de bijsluiter de dosis. Vraag eerst advies aan een arts.",
+      "en": "If the child has jaundice (yellow skin or eyes), the leaflet halves the dose. Ask a doctor first.",
+      "de": "Hat das Kind Gelbsucht (gelbe Haut oder Augen), halbiert die Packungsbeilage die Dosis. Fragen Sie zuerst eine Ärztin oder einen Arzt.",
+      "es": "Si el niño tiene ictericia (piel u ojos amarillos), el prospecto reduce la dosis a la mitad. Consulte primero a un médico.",
+      "it": "Se il bambino ha l'ittero (pelle o occhi gialli), il foglietto dimezza la dose. Chieda prima il parere di un medico.",
+      "pt": "Se a criança tiver icterícia (pele ou olhos amarelos), o folheto reduz a dose para metade. Fale primeiro com um médico."
+    },
+    "dose.round_to_device": {
+      "fr": "Utilisez uniquement la seringue ou la cuillère fournie avec le médicament et vérifiez la dose avec la notice de votre produit.",
+      "nl": "Gebruik alleen de spuit of lepel die bij het geneesmiddel zit en controleer de dosis aan de hand van de bijsluiter van uw product.",
+      "en": "Use only the syringe or spoon supplied with the medicine, and check the dose against the leaflet of your product.",
+      "de": "Verwenden Sie nur die mitgelieferte Spritze oder den mitgelieferten Löffel und prüfen Sie die Dosis anhand der Packungsbeilage Ihres Produkts.",
+      "es": "Use solo la jeringa o la cuchara que acompaña al medicamento y compruebe la dosis con el prospecto de su producto.",
+      "it": "Usi solo la siringa o il cucchiaio in dotazione con il medicinale e verifichi la dose con il foglietto illustrativo del suo prodotto.",
+      "pt": "Use apenas a seringa ou a colher fornecida com o medicamento e confirme a dose no folheto do seu produto."
+    },
+    "dose.rectal_short": {
+      "fr": "Suppositoires : pas plus de 4 par jour, le moins longtemps possible, et pas en cas de diarrhée.",
+      "nl": "Zetpillen: niet meer dan 4 per dag, zo kort mogelijk en niet bij diarree.",
+      "en": "Suppositories: no more than 4 a day, for as short a time as possible, and not with diarrhoea.",
+      "de": "Zäpfchen: nicht mehr als 4 pro Tag, so kurz wie möglich und nicht bei Durchfall.",
+      "es": "Supositorios: no más de 4 al día, durante el menor tiempo posible y no en caso de diarrea.",
+      "it": "Supposte: non più di 4 al giorno, per il minor tempo possibile e non in caso di diarrea.",
+      "pt": "Supositórios: no máximo 4 por dia, durante o menor tempo possível e não em caso de diarreia."
+    },
+    "dose.band_gap": {
+      "fr": "Si le poids se situe entre deux tranches de la notice, aucune dose n'est proposée ici. Demandez conseil à un pharmacien.",
+      "nl": "Valt het gewicht tussen twee categorieën van de bijsluiter, dan wordt hier geen dosis voorgesteld. Vraag advies aan een apotheker.",
+      "en": "If the weight falls between two bands of the leaflet, no dose is given here. Ask a pharmacist for advice.",
+      "de": "Liegt das Gewicht zwischen zwei Stufen der Packungsbeilage, wird hier keine Dosis angegeben. Fragen Sie eine Apotheke.",
+      "es": "Si el peso queda entre dos tramos del prospecto, aquí no se propone ninguna dosis. Pida consejo a un farmacéutico.",
+      "it": "Se il peso cade tra due fasce del foglietto, qui non viene proposta alcuna dose. Chieda consiglio a un farmacista.",
+      "pt": "Se o peso ficar entre dois escalões do folheto, aqui não é sugerida nenhuma dose. Peça conselho a um farmacêutico."
+    },
+    "dose.ibuprofen_infant_24h": {
+      "fr": "Avant 6 mois, consultez un médecin si les symptômes durent plus de 24 heures.",
+      "nl": "Voor kinderen jonger dan 6 maanden: raadpleeg een arts als de klachten langer dan 24 uur duren.",
+      "en": "Under 6 months, see a doctor if the symptoms last more than 24 hours.",
+      "de": "Bei Kindern unter 6 Monaten: Gehen Sie zum Arzt, wenn die Beschwerden länger als 24 Stunden anhalten.",
+      "es": "En menores de 6 meses, consulte a un médico si los síntomas duran más de 24 horas.",
+      "it": "Sotto i 6 mesi, consulti un medico se i sintomi durano più di 24 ore.",
+      "pt": "Com menos de 6 meses, consulte um médico se os sintomas durarem mais de 24 horas."
+    },
+    "dose.ibuprofen_3_days": {
+      "fr": "Chez l'enfant, consultez un médecin si l'ibuprofène est nécessaire plus de 3 jours ou si les symptômes s'aggravent.",
+      "nl": "Raadpleeg bij kinderen een arts als ibuprofen langer dan 3 dagen nodig is of als de klachten erger worden.",
+      "en": "In children, see a doctor if ibuprofen is needed for more than 3 days or if symptoms get worse.",
+      "de": "Bei Kindern: Gehen Sie zum Arzt, wenn Ibuprofen länger als 3 Tage nötig ist oder die Beschwerden schlimmer werden.",
+      "es": "En los niños, consulte a un médico si necesita ibuprofeno durante más de 3 días o si los síntomas empeoran.",
+      "it": "Nei bambini, consulti un medico se l'ibuprofene serve per più di 3 giorni o se i sintomi peggiorano.",
+      "pt": "Nas crianças, consulte um médico se o ibuprofeno for necessário durante mais de 3 dias ou se os sintomas piorarem."
+    },
+    "dose.ibuprofen_with_food": {
+      "fr": "Prenez l'ibuprofène pendant un repas si vous avez l'estomac sensible.",
+      "nl": "Neem ibuprofen tijdens een maaltijd als u een gevoelige maag heeft.",
+      "en": "Take ibuprofen during a meal if you have a sensitive stomach.",
+      "de": "Nehmen Sie Ibuprofen zu einer Mahlzeit, wenn Sie einen empfindlichen Magen haben.",
+      "es": "Tome el ibuprofeno durante una comida si tiene el estómago sensible.",
+      "it": "Assuma l'ibuprofene durante un pasto se ha lo stomaco delicato.",
+      "pt": "Tome o ibuprofeno durante uma refeição se tiver o estômago sensível."
+    },
+    "dose.loratadine_weight": {
+      "fr": "Pour la loratadine, la notice donne la dose selon le poids : 5 mg par jour jusqu'à 30 kg, 10 mg par jour au-dessus de 30 kg.",
+      "nl": "Voor loratadine geeft de bijsluiter de dosis volgens het gewicht: 5 mg per dag tot 30 kg, 10 mg per dag boven 30 kg.",
+      "en": "For loratadine, the leaflet gives the dose by weight: 5 mg a day up to 30 kg, 10 mg a day above 30 kg.",
+      "de": "Bei Loratadin gibt die Packungsbeilage die Dosis nach Gewicht an: 5 mg täglich bis 30 kg, 10 mg täglich über 30 kg.",
+      "es": "Para la loratadina, el prospecto da la dosis según el peso: 5 mg al día hasta 30 kg, 10 mg al día por encima de 30 kg.",
+      "it": "Per la loratadina, il foglietto indica la dose in base al peso: 5 mg al giorno fino a 30 kg, 10 mg al giorno sopra i 30 kg.",
+      "pt": "Para a loratadina, o folheto indica a dose pelo peso: 5 mg por dia até 30 kg, 10 mg por dia acima de 30 kg."
+    },
+    "dose.loratadine_tablet": {
+      "fr": "Le comprimé de loratadine est réservé aux personnes de plus de 30 kg. Les plus petits enfants ont besoin du sirop.",
+      "nl": "De loratadinetablet is bestemd voor personen van meer dan 30 kg. Kleinere kinderen hebben de siroop nodig.",
+      "en": "The loratadine tablet is for people over 30 kg. Smaller children need the syrup.",
+      "de": "Die Loratadin-Tablette ist für Personen über 30 kg gedacht. Kleinere Kinder brauchen den Sirup.",
+      "es": "El comprimido de loratadina es para personas de más de 30 kg. Los niños más pequeños necesitan el jarabe.",
+      "it": "La compressa di loratadina è per persone sopra i 30 kg. I bambini più piccoli hanno bisogno dello sciroppo.",
+      "pt": "O comprimido de loratadina é para pessoas com mais de 30 kg. As crianças mais pequenas precisam do xarope."
+    },
+    "dose.dimenhydrinate_5mg_kg": {
+      "fr": "La notice allemande indique de ne pas dépasser en général 5 mg de dimenhydrinate par kilo de poids et par jour.",
+      "nl": "De Duitse bijsluiter zegt dat u in het algemeen niet meer dan 5 mg dimenhydrinaat per kilo lichaamsgewicht per dag mag nemen.",
+      "en": "The German leaflet says not to exceed, in general, 5 mg of dimenhydrinate per kilo of body weight per day.",
+      "de": "Die deutsche Fachinformation sagt, dass im Allgemeinen 5 mg Dimenhydrinat pro Kilogramm Körpergewicht und Tag nicht überschritten werden sollen.",
+      "es": "El prospecto alemán indica no superar, en general, 5 mg de dimenhidrinato por kilo de peso y día.",
+      "it": "Il foglietto tedesco indica di non superare, in generale, 5 mg di dimenidrinato per chilo di peso al giorno.",
+      "pt": "O folheto alemão indica não ultrapassar, em geral, 5 mg de dimenidrinato por quilo de peso e por dia."
+    },
+    "dose.dimenhydrinate_overdose_young": {
+      "fr": "Une surdose de dimenhydrinate peut mettre la vie en danger chez l'enfant de moins de 3 ans. Ne le donnez jamais à un jeune enfant.",
+      "nl": "Een overdosis dimenhydrinaat kan levensgevaarlijk zijn bij kinderen jonger dan 3 jaar. Geef het nooit aan een jong kind.",
+      "en": "An overdose of dimenhydrinate can be life-threatening in children under 3 years. Never give it to a young child.",
+      "de": "Eine Überdosis Dimenhydrinat kann bei Kindern unter 3 Jahren lebensbedrohlich sein. Geben Sie es nie einem kleinen Kind.",
+      "es": "Una sobredosis de dimenhidrinato puede poner en peligro la vida en niños menores de 3 años. No se lo dé nunca a un niño pequeño.",
+      "it": "Un sovradosaggio di dimenidrinato può mettere in pericolo la vita nei bambini sotto i 3 anni. Non lo dia mai a un bambino piccolo.",
+      "pt": "Uma sobredosagem de dimenidrinato pode pôr a vida em perigo em crianças com menos de 3 anos. Nunca o dê a uma criança pequena."
+    }
+  }
+}
