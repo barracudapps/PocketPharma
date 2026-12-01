@@ -331,6 +331,15 @@ pub fn SettingsPage() -> impl IntoView {
                 {(!pro).then(|| view! {
                     <button class="btn" type="button" on:click=move |_| st.go(Page::People)>{move || tr("settings.household")}</button>
                 })}
+                {(!pro).then(|| view! {
+                    <div class="stack">
+                        <button class="btn" type="button" on:click=move |_| {
+                            let id = st.vault.with_untracked(|v| v.as_ref().and_then(|v| v.people.iter().find(|p| p.is_self).or(v.people.first()).map(|p| p.id.clone())));
+                            if let Some(id) = id { st.go(Page::HealthSync(id)); }
+                        }>{move || tr("health.title")}</button>
+                        <p class="muted small">{move || tr("health.settings_desc")}</p>
+                    </div>
+                })}
 
                 <Modal open=restore_open title=Signal::derive(move || tr("settings.restore"))>
                     <form class="stack" on:submit=move |ev| { ev.prevent_default(); try_restore(); }>

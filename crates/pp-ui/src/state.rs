@@ -53,6 +53,8 @@ pub enum Page {
     SosText,
     /// First-aid guide by id (see `pp_core::firstaid`).
     FirstAid(String),
+    /// Exchange with other health apps for one household member (person id).
+    HealthSync(String),
 }
 
 #[derive(Clone, Copy)]
