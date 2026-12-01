@@ -28,7 +28,7 @@ npm run tauri dev
 
 # Android
 npm run tauri android dev
-npm run tauri android build -- --aab      # signed AAB for Google Play
+npm run tauri android build -- --aab --apk  # signed AAB (Google Play) + universal APK (GitHub)
 
 # iOS (macOS + Xcode; the Xcode project is committed in src-tauri/gen/apple)
 npm run tauri ios dev
@@ -70,17 +70,31 @@ The script updates every file that carries the version, so they cannot drift. Us
 |---|---|
 | Web build (PWA) + legal pages | GitHub Pages, published by `pages.yml` on every push to `main` (the `github-pages` environment only accepts the default branch) |
 | Desktop installers (Windows, macOS, Linux) + signed updater manifest (`latest.json`) | GitHub Release |
-| Android AAB | Google Play, internal testing track first, then promotion |
+| Android AAB + universal APK | GitHub Release (`PocketPharma-vX.Y.Z.aab` / `.apk`). Google Play internal track (draft) only when the `PLAY_SERVICE_ACCOUNT_JSON` secret exists; production is promoted by hand in Play Console (`scripts/play-release.py` uploads an AAB with the `store/play/whatsnew` notes) |
 | iOS IPA (`ios.yml`, also runnable by hand: `gh workflow run ios.yml`) | TestFlight when the Apple secrets exist (workflow artifact `ios-ipa` otherwise; unsigned without secrets). Submission for review stays manual in App Store Connect |
 | SBOM (machine-readable, e.g. CycloneDX) | Attached to the release ([cra-and-security-process](../compliance/cra-and-security-process.md)) |
 
 A scheduled monthly job refreshes the medicine catalogue ([catalogue](catalogue.md)).
 
+### Building the Android release locally
+
+When CI is unavailable (e.g. no GitHub Actions minutes), build and attach the files from a Mac with the Android SDK/NDK and the upload keystore:
+
+```bash
+PP_KEY_PROPERTIES=~/.android/pocketpharma/key.properties npx tauri android build --apk --aab
+# outputs: src-tauri/gen/android/app/build/outputs/{apk/universal/release,bundle/universalRelease}/
+gh release upload vX.Y.Z PocketPharma-vX.Y.Z.apk PocketPharma-vX.Y.Z.aab
+```
+
+`key.properties` (outside the repository) points to the keystore and its passwords. Check the result with `aapt2 dump badging` (version) and `apksigner verify --print-certs` (certificate SHA-256 `40:12:BF:48:…:98:D7:2D:DC`).
+
+Release builds are shrunk by R8. Libraries that rely on reflection need keep rules in `src-tauri/gen/android/app/proguard-rules.pro`: ML Kit and CameraX (barcode scanner) are kept there, otherwise the app crashes on the first camera frame (fixed in 1.0.2). Test the scanner on a release build (emulator with `-camera-back virtualscene`) after changing dependencies.
+
 ## Auto-update channels
 
 | Platform | Mechanism |
 |---|---|
-| Desktop | Tauri updater: the app checks GitHub Releases for the signed manifest, verifies the signature with the embedded public key, downloads, emits `update-ready`, installs on restart (`restart_app`). This is the only network call besides the map. |
+| Desktop | Tauri updater: the app checks GitHub Releases for the signed manifest, verifies the signature with the embedded public key, downloads, emits `update-ready`, installs on restart (`restart_app`). Like the map, the official pack photos (AEMPS) and the unknown-barcode look-up (Open Food Facts), it is a network call; the last three are opt-in. |
 | Android | Google Play updates |
 | iOS | App Store updates |
 | Web | Service worker: a new deployment is detected, cached, and activated on next load; show an "update available" prompt rather than reloading silently during data entry |

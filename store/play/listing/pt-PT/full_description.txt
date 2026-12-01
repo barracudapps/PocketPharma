@@ -43,4 +43,4 @@ MANTENHA O CONTROLO
 IMPORTANTE
 A PocketPharma não é um dispositivo médico. Não efetua diagnósticos, não calcula doses individuais e não substitui um médico nem um farmacêutico. Peça sempre aconselhamento a um profissional de saúde. Em caso de emergência, ligue 112.
 
-Os dados dos medicamentos provêm de fontes oficiais (BDPM/ANSM, AEMPS, AIFA) e são fornecidos no estado em que se encontram.
+Os dados dos medicamentos provêm de fontes oficiais (SAM v2 na Bélgica: AFMPS, CBIP, INAMI, SPF Economia; BDPM/ANSM, AEMPS, AIFA) e são fornecidos no estado em que se encontram. Suplementos alimentares: © contribuidores do Open Food Facts (ODbL).

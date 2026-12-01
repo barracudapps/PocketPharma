@@ -80,7 +80,7 @@ Téléchargez la dernière version sur la page [Releases](https://github.com/bar
 | Windows | Installeur `.exe` (`…_x64-setup.exe`) ou paquet `.msi` |
 | macOS | Image disque `.dmg` : `aarch64` pour les Mac Apple Silicon (M1 et suivants), `x64` pour les Mac Intel |
 | Linux | `.deb` (Debian, Ubuntu), `.rpm` (Fedora, openSUSE) ou `.AppImage` (portable) |
-| Android | Google Play, ou l'**APK** `PocketPharma-vX.Y.Z.apk` des [releases GitHub](https://github.com/barracudapps/PocketPharma/releases/latest) (installation manuelle : autorisez « sources inconnues ») ; la release publie aussi le paquet `.aab` destiné au store |
+| Android | Google Play (en cours de validation), ou l'**APK** `PocketPharma-vX.Y.Z.apk` des [releases GitHub](https://github.com/barracudapps/PocketPharma/releases/latest) (installation manuelle : autorisez « sources inconnues ») ; la release publie aussi le paquet `.aab` destiné au store |
 | iOS | Distribution via TestFlight puis l'App Store (à venir) |
 | Web | Application web installable (PWA) : <https://barracudapps.github.io/PocketPharma/> |
 

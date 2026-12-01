@@ -251,7 +251,7 @@ Langue ; thème (système, clair, sombre) ; verrou (PIN, mot de passe) et verrou
 
 **Pourquoi pas de cloud ni de compte ?** Vos données de santé sont sensibles. En ne les envoyant nulle part, personne ne peut les perdre, les vendre ou se les faire voler sur un serveur. Le compromis : sauvegardes et transferts sont à votre charge.
 
-**Pour quels pays les codes-barres sont-ils reconnus ?** Le catalogue embarqué couvre **la France, l'Espagne et l'Italie**. Pour les autres pays (dont la Belgique, les Pays-Bas, l'Allemagne, le Portugal, le Luxembourg), le scan DataMatrix remplit tout de même code, péremption, lot et série ; le nom et le dosage viennent de **vos saisies précédentes** (produits mémorisés) ou de la **saisie manuelle**.
+**Pour quels pays les codes-barres sont-ils reconnus ?** Le catalogue embarqué couvre **la Belgique** (base SAM, code CNK ou DataMatrix ; acceptez une fois la licence SAM dans les Réglages ou à l'ajout d'un médicament), **la France, l'Espagne et l'Italie**, ainsi que près de 17 000 **compléments alimentaires et produits de parapharmacie** vendus en Europe (Open Food Facts). Si un code reste inconnu, l'application peut, avec votre accord, le chercher en ligne sur Open Food Facts : seul le numéro du code-barres est envoyé. Pour les autres pays (dont les Pays-Bas, l'Allemagne, le Portugal, le Luxembourg), le scan DataMatrix remplit tout de même code, péremption, lot et série ; le nom et le dosage viennent de **vos saisies précédentes** (produits mémorisés) ou de la **saisie manuelle**.
 
 **Le scan ne reconnaît rien.** Essayez avec plus de lumière, ou saisissez le code. Un code non reconnu peut toujours être ajouté à la main.
 

@@ -251,7 +251,7 @@ Language; theme (system, light, dark); lock (PIN, password) and auto-lock; expir
 
 **Why no cloud or account?** Health data is sensitive. By sending it nowhere, nobody can lose it, sell it or have it stolen from a server. The trade-off: backups and transfers are up to you.
 
-**Which countries have barcode catalogues?** The bundled catalogue covers **France, Spain and Italy**. For other countries (including Belgium, the Netherlands, Germany, Portugal, Luxembourg), a DataMatrix scan still fills in code, expiry, batch and serial; the name and strength come from **products you entered before** (learned products) or **manual entry**.
+**Which countries have barcode catalogues?** The bundled catalogue covers **Belgium** (SAM database, CNK code or DataMatrix; accept the SAM licence once in Settings or when adding a medicine), **France, Spain and Italy**, plus about 17,000 **food supplements and parapharmacy products** sold in Europe (Open Food Facts). If a code is still unknown, the app can look it up online on Open Food Facts with your consent: only the barcode number is sent. For other countries (including the Netherlands, Germany, Portugal, Luxembourg), a DataMatrix scan still fills in code, expiry, batch and serial; the name and strength come from **products you entered before** (learned products) or **manual entry**.
 
 **The scan recognises nothing.** Try more light, or type the code. An unrecognised code can always be added by hand.
 

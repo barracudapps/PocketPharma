@@ -43,4 +43,4 @@ YOU STAY IN CONTROL
 IMPORTANT
 PocketPharma is not a medical device. It does not diagnose, does not calculate individual doses and does not replace a doctor or pharmacist. Always ask a healthcare professional for advice. In an emergency, call 112.
 
-Medicine data comes from official sources (BDPM/ANSM, AEMPS, AIFA) and is provided as is.
+Medicine data comes from official sources (SAM v2 in Belgium: FAMHP, BCFI/CBIP, NIHDI, FPS Economy; BDPM/ANSM, AEMPS, AIFA) and is provided as is. Food supplements: © Open Food Facts contributors (ODbL).

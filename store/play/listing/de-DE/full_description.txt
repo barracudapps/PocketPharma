@@ -43,4 +43,4 @@ SIE BEHALTEN DIE KONTROLLE
 WICHTIG
 PocketPharma ist kein Medizinprodukt. Die App stellt keine Diagnosen, berechnet keine individuellen Dosierungen und ersetzt weder Arzt noch Apotheker. Fragen Sie stets eine Gesundheitsfachkraft um Rat. Im Notfall rufen Sie die 112 an.
 
-Die Arzneimitteldaten stammen aus offiziellen Quellen (BDPM/ANSM, AEMPS, AIFA) und werden wie besehen bereitgestellt.
+Die Arzneimitteldaten stammen aus offiziellen Quellen (SAM v2 in Belgien: FAGG/AFMPS, BCFI/CBIP, LIKIV/INAMI, FÖD Wirtschaft; BDPM/ANSM, AEMPS, AIFA) und werden wie besehen bereitgestellt. Nahrungsergänzungsmittel: © Mitwirkende von Open Food Facts (ODbL).

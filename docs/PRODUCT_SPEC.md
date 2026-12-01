@@ -46,8 +46,10 @@ emergencies point to **112**.
   (`data/pharmacovigilance.json`).
 - **Fast entry**: scan barcode / QR / GS1 DataMatrix (EU FMD boxes → GTIN, expiry,
   batch, serial filled automatically); lookup in the bundled **official catalogue**
-  (France BDPM, Spain AEMPS, Italy AIFA open data) and in products learned from
-  previous scans; photo of front/back of the box (stored, and scanned for a
+  (Belgium SAM v2 — after the user accepts the SAM reuse licence —, France BDPM, Spain AEMPS,
+  Italy AIFA open data; food supplements and parapharmacy from Open Food Facts for every
+  country), in products learned from previous scans, and optionally online (Open Food Facts,
+  only the barcode number is sent, opt-in); photo of front/back of the box (stored, and scanned for a
   barcode); manual entry with catalogue search.
 - **Household members** ("Me", "Child A"...): birth date, weight (informative),
   and an optional **emergency card**: allergies, declared conditions, blood group,

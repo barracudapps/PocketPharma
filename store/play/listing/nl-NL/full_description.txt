@@ -43,4 +43,4 @@ U BLIJFT IN CONTROLE
 BELANGRIJK
 PocketPharma is geen medisch hulpmiddel. De app stelt geen diagnoses, berekent geen individuele doseringen en vervangt geen arts of apotheker. Vraag altijd advies aan een zorgverlener. Bel bij nood 112.
 
-De geneesmiddelengegevens komen uit officiële bronnen (BDPM/ANSM, AEMPS, AIFA) en worden aangeboden zoals ze zijn.
+De geneesmiddelengegevens komen uit officiële bronnen (SAM v2 in België: FAGG, BCFI, RIZIV, FOD Economie; BDPM/ANSM, AEMPS, AIFA) en worden aangeboden zoals ze zijn. Voedingssupplementen: © bijdragers van Open Food Facts (ODbL).
