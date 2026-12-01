@@ -29,12 +29,14 @@ Google's definitions: *"Collect"* means transmitting data from the app off the u
 - Optional official pack photo for Spanish packs (only after in-app consent, user-initiated, withdrawable in Settings > Online services): cima.aemps.es (AEMPS, Spanish public authority) receives the 6-digit national code of the product and the IP address. The developer receives nothing; same reasoning, still **No / No**.
 - Optional look-up of unknown barcodes (only after in-app consent, user-initiated, withdrawable in Settings > Online services): Open Food Facts / Open Products Facts / Open Beauty Facts (non-profit association, servers in France) receive the barcode number and the IP address. The developer receives nothing; same reasoning, still **No / No**.
 
+- **Health Connect (optional, off by default, user-initiated):** the app can read weight, height and (where supported) medical records from, and write weight to, the user's own Health Connect store on the same phone, after an in-app switch **and** Health Connect's permission dialog. This is an on-device exchange with the platform; nothing is transmitted to the developer or to any server, so it is still not "collection" or "sharing" under Google's definitions. **Check the console wording at submission:** the Data safety form has a question on Health Connect / health data; if it asks whether the app *accesses* Health Connect data, answer according to the form's text (access without transmission off the device = not collected). If the reviewer insists, the conservative fallback is *Health info -> Health info (and Fitness info)*: Collected No / Shared No, with an explanation that the data is processed only on the device. See `docs/technical/health-integrations.md` and `health-apps-declaration.md`.
+
 ## Risk note and conservative fallback
 
 Reviewers may consider that sending approximate coordinates to a third-party API is "sharing". If Google rejects "No data collected", change **only** the following and keep everything else as above:
 
 - Location → **Approximate location** (coordinates are rounded/approximate per spec): *Collected: Yes; Shared: Yes (user-initiated, mapping service providers)*; **Optional** (users can decline); Purpose: **App functionality**; Processed ephemerally: **Yes**.
 - Encrypted in transit: **Yes** (HTTPS). Deletion request: **Yes** (nothing is retained by us).
-- Do **not** tick Health and fitness or any other type: they never leave the device.
+- Do **not** tick Health and fitness or any other type: they never leave the device (the optional Health Connect exchange is local, see above).
 
 The in-app map consent screen and the privacy policy already describe exactly these transfers.

@@ -11,6 +11,7 @@ Regulation (EU) 2016/679. This is an engineering analysis to support the privacy
 | Approximate position or typed address (map, after consent) | Sent to OpenStreetMap tile servers, Overpass API, Nominatim | No (third parties, see section 5) |
 | Spanish national code (CN) of a product (official pack photo, after consent) | Sent to cima.aemps.es (AEMPS) | No (third party, see section 5) |
 | Barcode number of an unknown product (optional look-up, after consent) | Sent to Open Food Facts (openfoodfacts.org, Open Products/Beauty Facts), France | No (third party, see section 5) |
+| Health data exchanged with other apps on the same device (Android Health Connect, Apple Health) and FHIR files, after explicit consent | Moves between PocketPharma and the phone's health store, or a file the user saves / opens; section 5b | No |
 | Update check (desktop) | Request to GitHub Releases | No (GitHub receives the IP address) |
 | Web build download | GitHub Pages / hosting logs | Hosting provider only |
 | Store installs | Google Play / App Store | Store operators only |
@@ -63,11 +64,29 @@ Measures: approximate (not exact) coordinates, explicit consent before the first
 
 Desktop update checks and the web build expose IP addresses to GitHub (as a hosting provider); mention this in the privacy policy. The spec's sentence "Nothing else goes online" refers to application data, not to these infrastructure requests.
 
+## 5b. Local exchange with other health apps (art. 9)
+
+Optional feature, off by default ([health-integrations](../technical/health-integrations.md)). It lets the user (a) read weight, height and medical records (allergies, conditions, medications, vaccines) from Health Connect / Apple Health, (b) write their weight to those stores, and (c) export or import an HL7 FHIR file (International Patient Summary).
+
+| Aspect | Analysis |
+|---|---|
+| Data | Data concerning health (art. 9(1)): weight, height, allergies, conditions, medicines, vaccines |
+| Recipients | Only another app **on the same device** (the platform health store, which is the user's own store and a separate controller, Google or Apple, under their own terms) or a file the user saves/opens. The publisher receives nothing; there is no server and no network call in this feature |
+| Legal basis | Explicit consent, art. 9(2)(a), given per direction by a dedicated switch (`health_read_consent`, `health_write_consent`, `health_records_consent`, default off), then confirmed again by the operating system's own permission dialog. For the household exemption (art. 2(2)(c)) the user remains the only person processing; the explicit consent is nevertheless collected because the data leaves the encrypted vault for, or enters it from, a store with another policy |
+| Purpose | Keep weight (used for dose reminders and weight-based information) and the emergency card up to date without retyping; give the user's other health apps a medication list |
+| Minimisation | Only the switched-on data types; history limited to one year; no background reads; the user ticks every item before it is merged; the export omits emergency contact, blood group, notes, photos and intake history |
+| Withdrawal | Switch off in the Health apps screen (effect is immediate); OS permission removed in Health Connect / Health settings (the screen explains where and opens them). Already merged data stays in the vault until the user edits or erases it; data already written to the platform store is governed by that store (user can delete it there) |
+| Transparency | Notice on the screen (data stays on the device, never sent to a server), privacy policy section to add, store declarations ([data-safety](../../store/play/data-safety.md), [app-privacy](../../store/apple/app-privacy.md)) |
+| Security | Imported data enters the encrypted vault; FHIR files are **plain text**: the export screen warns before saving, and professionals are reminded that a received file is theirs to protect |
+| Risks | File sent to the wrong person or an insecure app (user action, warned); a mismatching patient in an imported file (name check warning and preview); medical-record resources are third-party data of uncertain quality (marked as imported lines, never overwrite structured fields except weight) |
+
+Health Connect and HealthKit are independent controllers for what they hold; PocketPharma only reads and writes through their public APIs and under their developer terms (Google Health Connect permissions policy; Apple HealthKit guidelines 5.1.3: no use for advertising, no storing in iCloud, no sale). **Privacy policy:** add a section "Health apps and files" (what, why, consent, local only, revocation, no transfer to the publisher) in the seven languages before the feature ships; Google requires the policy to mention Health Connect data and the in-app `VIEW_PERMISSION_USAGE` screen opens it.
+
 ## 6. Data-subject rights
 
 | Right | How it is satisfied |
 |---|---|
-| Access, portability (Art. 15, 20) | Readable JSON export and encrypted backup, all data in the user's hands |
+| Access, portability (Art. 15, 20) | Readable JSON export and encrypted backup, all data in the user's hands; standard HL7 FHIR (IPS) export readable by other health apps |
 | Erasure (Art. 17) | "Erase everything": double confirmation, immediate; also uninstalling |
 | Rectification (Art. 16) | Edit any record |
 | Restriction, objection | Not applicable (no processing by the publisher); notifications can be disabled |
@@ -89,6 +108,7 @@ A full DPIA (Art. 35) is not mandatory for the publisher because it does not pro
 | User sends a code to a wrong recipient or over an insecure channel | M | M | Explicit send screen, content preview, notice that the code is readable by anyone | Medium (user action) |
 | Re-identification from a pseudonymised code | L | M | Removal of identifiers; wording "pseudonymised" | Low to medium |
 | Map look-up reveals approximate location to third parties | M | L | Consent, approximate position, no identifiers | Low |
+| Health data exchanged with another app or file reaches an unintended reader | L | H | Off by default, per-direction explicit consent plus OS permission, user-initiated only, preview before merge, plain-text file warning | Low to medium (user action) |
 | Unrecoverable data after forgotten PIN | M | M | Clear warning at setup, backups | Accepted by design |
 | Transfer wipes the old device and the new import fails | L | H | Wipe only after the new device shows the confirmation code | Low |
 | Malicious update or compromised dependency | L | H | Signed updates, SBOM, dependency review ([CRA](cra-and-security-process.md)) | Low |

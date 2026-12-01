@@ -20,6 +20,7 @@ Screenshots referenced by the guides live in `assets/screenshots/` (`onboarding`
 | [architecture](technical/architecture.md) | Workspace, WebAssembly core, Tauri bridge, web fallback, diagrams |
 | [data-model](technical/data-model.md) | `Vault` and its entities |
 | [security](technical/security.md) | Threat model, cryptography, PIN policy, limits |
+| [health-integrations](technical/health-integrations.md) | Health Connect / HealthKit plugin, FHIR IPS export and import, consent model, data mapping |
 | [sharing-protocols](technical/sharing-protocols.md) | `PPA1` / `PPU1` / `PPH1` / `PPT1` formats, transfer handshake, merge |
 | [alerts-and-scheduling](technical/alerts-and-scheduling.md) | Computed alerts, doses, reminders |
 | [self-medication-kb](technical/self-medication-kb.md) | Knowledge base structure and review process |
