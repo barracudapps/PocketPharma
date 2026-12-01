@@ -68,6 +68,7 @@ pub fn icon_svg(name: &str) -> &'static str {
         "star" => {
             r#"<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>"#
         }
+        "edit" => r#"<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>"#,
         "transfer" => r#"<path d="M4 8h13l-3-3M20 16H7l3 3"/>"#,
         _ => r#"<circle cx="12" cy="12" r="8"/>"#,
     }
@@ -218,7 +219,7 @@ pub fn AlertCard(alert: Alert, #[prop(optional)] dismissable: bool) -> impl Into
             <div class="row gap">
                 {item.map(|iid| view! {
                     <button class="btn btn-small" type="button"
-                        on:click=move |_| st.go(Page::ItemEdit { id: Some(iid.clone()), scan: None })>
+                        on:click=move |_| st.go(Page::Item(iid.clone()))>
                         {move || tr("common.details")}
                     </button>
                 })}

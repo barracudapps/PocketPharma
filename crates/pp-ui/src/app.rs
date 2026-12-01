@@ -134,6 +134,7 @@ fn Shell() -> impl IntoView {
                 match p {
                     Page::Home => view! { <pages::home::HomePage/> }.into_any(),
                     Page::Pharmacy => view! { <pages::pharmacy::PharmacyPage/> }.into_any(),
+                    Page::Item(id) => view! { <pages::item::ItemPage id=id/> }.into_any(),
                     Page::ItemEdit { id, scan } => view! { <pages::pharmacy::ItemEditPage id=id scan=scan/> }.into_any(),
                     Page::Treatments => view! { <pages::treatments::TreatmentsPage/> }.into_any(),
                     Page::TreatmentEdit { id, item } => view! { <pages::treatments::TreatmentEditPage id=id item=item/> }.into_any(),
@@ -176,7 +177,7 @@ fn BottomNav() -> impl IntoView {
     };
     let section = move |p: &Page| -> Page {
         match p {
-            Page::ItemEdit { .. } => Page::Pharmacy,
+            Page::ItemEdit { .. } | Page::Item(_) => Page::Pharmacy,
             Page::TreatmentEdit { .. } => Page::Treatments,
             Page::Patient(_) => Page::Patients,
             Page::People

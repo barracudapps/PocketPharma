@@ -1,0 +1,526 @@
+//! Medicine sheet: read-only view of a cabinet item with stock, expiry,
+//! general ingredient information, duplicates, treatments and intake history.
+
+use leptos::prelude::*;
+use pp_core::kb::kb;
+use pp_core::model::{IntakeStatus, StockItem};
+use pp_core::text::fold;
+
+use crate::components::{Confirm, FormArt, Icon, Modal, PageHeader};
+use crate::pages::people::Avatar;
+use crate::pages::treatments::frequency_text;
+use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, Page};
+
+/// Ingredient keys of an item: knowledge-base ids, or folded free-text names.
+fn ingredient_keys(i: &StockItem) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = kb()
+        .ingredients_of_item(i)
+        .into_iter()
+        .map(|k| (k.id.clone(), format!("ing.{}", k.id)))
+        .collect();
+    for raw in &i.ingredients {
+        let key = fold(raw).replace(' ', "_");
+        if !key.is_empty() && !out.iter().any(|(k, _)| *k == key) {
+            out.push((key, raw.clone()));
+        }
+    }
+    out
+}
+
+/// Label of an ingredient key: translated for KB ids, raw text otherwise.
+fn ingredient_label(label: &str) -> String {
+    if label.starts_with("ing.") {
+        tr(label)
+    } else {
+        label.to_string()
+    }
+}
+
+#[component]
+pub fn ItemPage(id: String) -> impl IntoView {
+    let st = state();
+    let id = StoredValue::new(id);
+    let item = Memo::new(move |_| {
+        st.vault.with(|v| {
+            v.as_ref()
+                .and_then(|v| v.pharmacy.item(&id.get_value()).cloned())
+        })
+    });
+    let ask_delete = RwSignal::new(false);
+    let zoom = RwSignal::new(None::<String>);
+    let zoom_open = RwSignal::new(false);
+
+    let photo = move |att: Option<String>| -> Option<String> {
+        let att = att?;
+        st.vault.with_untracked(|v| {
+            v.as_ref().and_then(|v| {
+                v.attachment(&att)
+                    .map(|a| format!("data:{};base64,{}", a.mime, a.data_b64))
+            })
+        })
+    };
+    let adjust = move |delta: f64| {
+        let iid = id.get_value();
+        st.mutate(move |v| {
+            if let Some(i) = v.pharmacy.item_mut(&iid) {
+                i.quantity = (i.quantity + delta).max(0.0);
+                i.updated_at = now();
+            }
+        });
+    };
+
+    view! {
+        <div class="page sheet">
+            {move || match item.get() {
+                None => view! {
+                    <PageHeader title=Signal::derive(move || tr("nav.pharmacy")) back=true><span></span></PageHeader>
+                    <p class="muted">{move || tr("sheet.missing")}</p>
+                }.into_any(),
+                Some(it) => {
+                    let today = now().date();
+                    let unit = tr(it.form.unit_key());
+                    let front = photo(it.photo_front.clone());
+                    let back_photo = photo(it.photo_back.clone());
+                    let subtitle = [it.strength.clone(), tr(it.form.key())]
+                        .into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" · ");
+                    view! {
+                        <PageHeader title=Signal::derive(move || tr("sheet.title")) back=true>
+                            <button class="icon-btn" type="button" aria-label=move || tr("common.edit")
+                                on:click=move |_| st.go(Page::ItemEdit { id: Some(id.get_value()), scan: None })>
+                                <Icon name="edit"/>
+                            </button>
+                        </PageHeader>
+                        <section class="sheet-hero card">
+                            {match front.clone() {
+                                Some(src) => {
+                                    let s2 = src.clone();
+                                    view! {
+                                        <button class="sheet-photo" type="button" aria-label=move || tr("sheet.zoom")
+                                            on:click=move |_| { zoom.set(Some(s2.clone())); zoom_open.set(true); }>
+                                            <img src=src alt=""/>
+                                        </button>
+                                    }.into_any()
+                                }
+                                None => view! { <FormArt form=it.form size=88/> }.into_any(),
+                            }}
+                            <div class="grow">
+                                <h2 class="sheet-name">{it.name.clone()}</h2>
+                                <span class="muted">{subtitle}</span>
+                                {(!it.ingredients.is_empty()).then(|| view! {
+                                    <span class="small">{it.ingredients.join(", ")}</span>
+                                })}
+                                <span class="row gap wrap">
+                                    {it.prescription_only.then(|| view! { <span class="badge">{move || tr("pharmacy.rx")}</span> })}
+                                    {(!it.location.is_empty()).then(|| view! { <span class="badge badge-info">{it.location.clone()}</span> })}
+                                    {back_photo.map(|src| view! {
+                                        <button class="btn btn-small btn-ghost" type="button"
+                                            on:click=move |_| { zoom.set(Some(src.clone())); zoom_open.set(true); }>{move || tr("item.photo_back")}</button>
+                                    })}
+                                </span>
+                            </div>
+                        </section>
+                        <StockCard item=it.clone() unit=unit.clone() adjust=adjust/>
+                        <ExpiryCard item=it.clone() today=today/>
+                        <DuplicatesCard item=it.clone()/>
+                        <IngredientCard item=it.clone() unit=unit.clone()/>
+                        <TreatmentsCard item=it.clone() unit=unit.clone()/>
+                        <DetailsCard item=it.clone()/>
+                        <div class="row gap wrap">
+                            <button class="btn btn-primary grow-btn" type="button"
+                                on:click=move |_| st.go(Page::TreatmentEdit { id: None, item: Some(id.get_value()) })>
+                                <Icon name="plus"/>" "{move || tr("treat.new")}
+                            </button>
+                            <button class="btn grow-btn" type="button"
+                                on:click=move |_| st.go(Page::ItemEdit { id: Some(id.get_value()), scan: None })>
+                                <Icon name="edit"/>" "{move || tr("common.edit")}
+                            </button>
+                        </div>
+                        <button class="btn btn-ghost danger-text" type="button" on:click=move |_| ask_delete.set(true)>
+                            <Icon name="trash"/>" "{move || tr("common.delete")}
+                        </button>
+                        <p class="small muted">{move || tr("pharmacy.dispose_hint")}</p>
+                    }.into_any()
+                }
+            }}
+            <Modal open=zoom_open title=Signal::derive(move || item.get().map(|i| i.name).unwrap_or_default())>
+                {move || zoom.get().map(|src| view! { <img class="zoom-img" src=src alt=""/> })}
+            </Modal>
+            <Confirm open=ask_delete danger=true
+                message=Signal::derive(move || trf("pharmacy.delete_confirm", &[("name", &item.get().map(|i| i.name).unwrap_or_default())]))
+                confirm_label=Signal::derive(move || tr("common.delete"))
+                on_confirm=move || {
+                    let iid = id.get_value();
+                    st.mutate(move |v| v.remove_item(&iid));
+                    st.toast(tr_now("sheet.deleted"));
+                    st.tab(Page::Pharmacy);
+                }/>
+        </div>
+    }
+}
+
+#[component]
+fn StockCard(
+    item: StockItem,
+    unit: String,
+    adjust: impl Fn(f64) + Copy + Send + Sync + 'static,
+) -> impl IntoView {
+    let st = state();
+    let today = now().date();
+    let low = item.low_stock_threshold.is_some_and(|t| item.quantity <= t);
+    let pct = item
+        .package_size
+        .filter(|p| *p > 0.0)
+        .map(|p| (item.quantity / p * 100.0).clamp(0.0, 100.0));
+    let days = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .and_then(|v| pp_core::schedule::days_of_stock_left(v, &item.id, today))
+    });
+    let qty = trf(
+        "pharmacy.quantity",
+        &[("qty", &fmt_num(item.quantity)), ("unit", &unit)],
+    );
+    let of = item
+        .package_size
+        .map(|p| trf("sheet.of_package", &[("total", &fmt_num(p))]));
+    let refill = item.package_size.filter(|p| *p > 0.0);
+    let step = if item.form.unit_key().ends_with("ml") {
+        5.0
+    } else {
+        1.0
+    };
+    view! {
+        <section class="card stack" aria-labelledby="sheet-stock">
+            <div class="row between">
+                <h3 id="sheet-stock" class="card-title">{move || tr("sheet.stock")}</h3>
+                {low.then(|| view! { <span class="badge badge-warn">{move || tr("pharmacy.filter_low")}</span> })}
+            </div>
+            <div class="row between gap">
+                <button class="icon-btn round" type="button" aria-label=move || tr("sheet.less") on:click=move |_| adjust(-step)>"−"</button>
+                <div class="center grow">
+                    <strong class="big-num">{qty}</strong>
+                    {of.map(|t| view! { <span class="small muted">{t}</span> })}
+                </div>
+                <button class="icon-btn round" type="button" aria-label=move || tr("sheet.more") on:click=move |_| adjust(step)>"+"</button>
+            </div>
+            {pct.map(|p| view! {
+                <div class="meter" role="img" aria-label=format!("{}%", p.round())>
+                    <span class=if low { "meter-fill warn" } else { "meter-fill" } style:width=format!("{p}%")></span>
+                </div>
+            })}
+            {days.map(|d| view! {
+                <p class="small" class:warn-text=d < 7.0>
+                    {trf("sheet.days_left", &[("n", &fmt_num(d.floor()))])}
+                </p>
+            })}
+            {refill.map(|p| view! {
+                <button class="btn btn-small" type="button" on:click=move |_| adjust(p)>
+                    <Icon name="box"/>" "{trf("sheet.refill", &[("n", &fmt_num(p))])}
+                </button>
+            })}
+        </section>
+    }
+}
+
+#[component]
+fn ExpiryCard(item: StockItem, today: chrono::NaiveDate) -> impl IntoView {
+    let st = state();
+    let warn_days = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .map(|v| v.settings.expiry_warning_days as i64)
+            .unwrap_or(30)
+    });
+    let (class, text) = match item.expiry {
+        None => ("info-box", tr("sheet.no_expiry")),
+        Some(e) => {
+            let d = (e - today).num_days();
+            let date = fmt_date(e);
+            if d < 0 {
+                (
+                    "danger-box",
+                    trf(
+                        "sheet.expired_since",
+                        &[("n", &(-d).to_string()), ("date", &date)],
+                    ),
+                )
+            } else if d == 0 {
+                ("danger-box", trf("sheet.expires_today", &[("date", &date)]))
+            } else if d <= warn_days {
+                (
+                    "warn-box",
+                    trf(
+                        "sheet.expires_in",
+                        &[("n", &d.to_string()), ("date", &date)],
+                    ),
+                )
+            } else if d <= 60 {
+                (
+                    "ok-box",
+                    trf(
+                        "sheet.expires_in",
+                        &[("n", &d.to_string()), ("date", &date)],
+                    ),
+                )
+            } else {
+                (
+                    "ok-box",
+                    trf(
+                        "sheet.expires_in_months",
+                        &[("n", &(d / 30).to_string()), ("date", &date)],
+                    ),
+                )
+            }
+        }
+    };
+    let expired = item.is_expired(today);
+    view! {
+        <section class=format!("{class} stack-sm")>
+            <strong>{move || tr("field.expiry")}</strong>
+            <span>{text}</span>
+            {expired.then(|| view! { <span class="small">{move || tr("sheet.expired_advice")}</span> })}
+        </section>
+    }
+}
+
+#[component]
+fn DuplicatesCard(item: StockItem) -> impl IntoView {
+    let st = state();
+    let keys = ingredient_keys(&item);
+    let dups: Vec<(String, Vec<(String, String)>)> = st.vault.with_untracked(|v| {
+        let Some(v) = v.as_ref() else { return vec![] };
+        keys.iter()
+            .filter_map(|(k, label)| {
+                let others: Vec<(String, String)> = v
+                    .pharmacy
+                    .items
+                    .iter()
+                    .filter(|o| o.id != item.id && ingredient_keys(o).iter().any(|(ok, _)| ok == k))
+                    .map(|o| (o.id.clone(), o.name.clone()))
+                    .collect();
+                (!others.is_empty()).then(|| (label.clone(), others))
+            })
+            .collect()
+    });
+    (!dups.is_empty()).then(|| {
+        view! {
+            <section class="warn-box stack-sm" aria-labelledby="sheet-dup">
+                <strong id="sheet-dup"><Icon name="alert"/>" "{move || tr("sheet.duplicates")}</strong>
+                {dups.into_iter().map(|(label, others)| view! {
+                    <p class="small">{trf("sheet.same_ingredient", &[("ingredient", &ingredient_label(&label))])}</p>
+                    <div class="row gap wrap">
+                        {others.into_iter().map(|(oid, name)| view! {
+                            <button class="btn btn-small" type="button" on:click=move |_| st.go(Page::Item(oid.clone()))>{name}</button>
+                        }).collect_view()}
+                    </div>
+                }).collect_view()}
+            </section>
+        }
+    })
+}
+
+#[component]
+fn IngredientCard(item: StockItem, unit: String) -> impl IntoView {
+    let st = state();
+    let today = now().date();
+    let ings: Vec<_> = kb()
+        .ingredients_of_item(&item)
+        .into_iter()
+        .cloned()
+        .collect();
+    let people: Vec<(String, Option<u32>)> = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .map(|v| {
+                v.people
+                    .iter()
+                    .map(|p| (p.name.clone(), p.age_years(today)))
+                    .collect()
+            })
+            .unwrap_or_default()
+    });
+    let single = ings.len() == 1;
+    let has_kb = !ings.is_empty();
+    let user_max = item.max_units_per_day;
+    view! {
+        <section class="card stack" aria-labelledby="sheet-about">
+            <h3 id="sheet-about" class="card-title">{move || tr("sheet.about")}</h3>
+            {user_max.map(|m| view! {
+                <p class="small"><strong>{trf("sheet.user_max", &[("n", &fmt_num(m)), ("unit", &unit)])}</strong></p>
+            })}
+            {if ings.is_empty() {
+                view! { <p class="small muted">{move || tr("sheet.no_kb")}</p> }.into_any()
+            } else {
+                ings.into_iter().map(|ing| {
+                    let name_key = format!("ing.{}", ing.id);
+                    let units = ing.max_daily_mg_adult
+                        .zip(item.strength_mg.filter(|s| *s > 0.0 && single))
+                        .map(|(max, s)| (max / s).floor());
+                    let too_young: Vec<String> = people.iter()
+                        .filter(|(_, age)| age.is_some_and(|a| a < ing.min_age.max(if ing.avoid_if.iter().any(|c| c == "child") { 16 } else { 0 })))
+                        .map(|(n, age)| format!("{n} ({})", trf("sheet.age", &[("n", &age.unwrap_or(0).to_string())])))
+                        .collect();
+                    let avoid: Vec<String> = ing.avoid_if.iter().filter(|c| *c != "child").cloned().collect();
+                    let unit2 = unit.clone();
+                    view! {
+                        <div class="ing-block stack-sm">
+                            <div class="row between wrap gap">
+                                <strong>{move || tr(&name_key)}</strong>
+                                {(!ing.atc.is_empty()).then(|| view! { <span class="badge" title="ATC">{ing.atc.clone()}</span> })}
+                            </div>
+                            <ul class="facts small">
+                                {ing.max_daily_mg_adult.map(|mg| view! {
+                                    <li>{trf("sym.max_daily", &[("mg", &fmt_num(mg))])}
+                                        {units.map(|u| format!(" — {}", trf("sheet.max_units", &[("n", &fmt_num(u)), ("unit", &unit2)])))}
+                                    </li>
+                                })}
+                                {(ing.min_age > 0).then(|| view! { <li>{trf("sheet.min_age", &[("age", &ing.min_age.to_string())])}</li> })}
+                            </ul>
+                            {(!too_young.is_empty()).then(|| view! {
+                                <p class="small danger-text"><Icon name="alert"/>" "{trf("sheet.not_for", &[("names", &too_young.join(", "))])}</p>
+                            })}
+                            {(!avoid.is_empty()).then(|| view! {
+                                <div class="stack-sm">
+                                    <span class="small muted">{move || tr("sheet.avoid_if")}</span>
+                                    <div class="row gap wrap">
+                                        {avoid.into_iter().map(|c| view! { <span class="badge badge-warn">{move || tr(&format!("cond.{c}"))}</span> }).collect_view()}
+                                    </div>
+                                </div>
+                            })}
+                            {(!ing.warnings.is_empty()).then(|| view! {
+                                <ul class="small warn-list">
+                                    {ing.warnings.iter().cloned().map(|w| view! { <li>{move || tr(&format!("warn.{w}"))}</li> }).collect_view()}
+                                </ul>
+                            })}
+                        </div>
+                    }
+                }).collect_view().into_any()
+            }}
+            {has_kb.then(|| view! { <p class="small muted">{move || tr("sheet.leaflet")}</p> })}
+        </section>
+    }
+}
+
+#[component]
+fn TreatmentsCard(item: StockItem, unit: String) -> impl IntoView {
+    let st = state();
+    let today = now().date();
+    let (regs, intakes) = st.vault.with_untracked(|v| {
+        let Some(v) = v.as_ref() else {
+            return (vec![], vec![]);
+        };
+        let regs: Vec<_> = v
+            .regimens
+            .iter()
+            .filter(|r| r.item_id.as_deref() == Some(item.id.as_str()))
+            .map(|r| {
+                let p = v.person(&r.person_id);
+                (
+                    r.clone(),
+                    p.map(|p| p.name.clone()).unwrap_or_default(),
+                    p.map(|p| p.color.clone()).unwrap_or_default(),
+                )
+            })
+            .collect();
+        let mut ins: Vec<_> = v
+            .intakes
+            .iter()
+            .filter(|i| i.item_id.as_deref() == Some(item.id.as_str()))
+            .map(|i| {
+                (
+                    i.clone(),
+                    v.person(&i.person_id)
+                        .map(|p| p.name.clone())
+                        .unwrap_or_default(),
+                )
+            })
+            .collect();
+        ins.sort_by_key(|x| std::cmp::Reverse(x.0.at));
+        ins.truncate(6);
+        (regs, ins)
+    });
+    view! {
+        <section class="card stack" aria-labelledby="sheet-treat">
+            <h3 id="sheet-treat" class="card-title">{move || tr("nav.treatments")}</h3>
+            {if regs.is_empty() {
+                view! { <p class="small muted">{move || tr("sheet.no_treatment")}</p> }.into_any()
+            } else {
+                view! {
+                    <ul class="list compact">
+                        {regs.into_iter().map(|(r, name, color)| {
+                            let running = r.is_running(today);
+                            let dose = trf("pharmacy.quantity", &[("qty", &fmt_num(r.dose)), ("unit", &unit)]);
+                            let freq = frequency_text(&r.frequency);
+                            view! {
+                                <li class="list-item">
+                                    <button class="list-btn" type="button" on:click=move |_| st.go(Page::TreatmentEdit { id: Some(r.id.clone()), item: None })>
+                                        <Avatar name=name.clone() color=color/>
+                                        <span class="grow">
+                                            <strong>{name.clone()}</strong>
+                                            <span class="small muted">{format!("{dose} · {freq}")}</span>
+                                        </span>
+                                        <span class=if running { "badge badge-ok" } else { "badge" }>
+                                            {move || tr(if running { "sheet.running" } else { "sheet.stopped" })}
+                                        </span>
+                                    </button>
+                                </li>
+                            }
+                        }).collect_view()}
+                    </ul>
+                }.into_any()
+            }}
+            {(!intakes.is_empty()).then(|| view! {
+                <h4 class="small muted sub-title">{move || tr("sheet.history")}</h4>
+                <ul class="history small">
+                    {intakes.into_iter().map(|(i, who)| {
+                        let taken = i.status == IntakeStatus::Taken;
+                        view! {
+                            <li class="row gap">
+                                <Icon name=if taken { "check" } else { "x" } size=16/>
+                                <span class="grow">{format!("{} {} · {who}", fmt_date(i.at.date()), i.at.format("%H:%M"))}</span>
+                                <span class="muted">{if taken { trf("pharmacy.quantity", &[("qty", &fmt_num(i.amount)), ("unit", &unit)]) } else { tr("sheet.skipped") }}</span>
+                            </li>
+                        }
+                    }).collect_view()}
+                </ul>
+            })}
+        </section>
+    }
+}
+
+#[component]
+fn DetailsCard(item: StockItem) -> impl IntoView {
+    let rows: Vec<(&'static str, String)> = [
+        ("field.batch", item.batch.clone()),
+        ("field.gtin", item.gtin.clone()),
+        ("field.serial", item.serial.clone()),
+        (
+            "field.package_size",
+            item.package_size.map(fmt_num).unwrap_or_default(),
+        ),
+        (
+            "field.strength_mg",
+            item.strength_mg.map(fmt_num).unwrap_or_default(),
+        ),
+        (
+            "field.low_stock_threshold",
+            item.low_stock_threshold.map(fmt_num).unwrap_or_default(),
+        ),
+    ]
+    .into_iter()
+    .filter(|(_, v)| !v.is_empty())
+    .collect();
+    let notes = item.notes.trim().to_string();
+    (!rows.is_empty() || !notes.is_empty()).then(|| {
+        view! {
+            <section class="card stack" aria-labelledby="sheet-details">
+                <h3 id="sheet-details" class="card-title">{move || tr("common.details")}</h3>
+                <dl class="facts-grid small">
+                    {rows.into_iter().map(|(k, v)| view! {
+                        <dt>{move || tr(k)}</dt><dd>{v}</dd>
+                    }).collect_view()}
+                </dl>
+                {(!notes.is_empty()).then(|| view! {
+                    <div class="stack-sm"><span class="small muted">{move || tr("field.notes")}</span><p class="notes">{notes}</p></div>
+                })}
+            </section>
+        }
+    })
+}

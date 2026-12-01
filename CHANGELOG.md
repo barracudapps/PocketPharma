@@ -7,6 +7,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Added
 
 - **iOS build in CI**: the Xcode project is committed; release tags build the iOS app (signed and uploaded to TestFlight when the App Store Connect secrets exist, unsigned otherwise); every push checks the Tauri shell for `aarch64-apple-ios`. Opaque App Store icons, camera/photo/location permission texts.
+- **Medicine sheet**: tapping a cabinet item now opens a read-only sheet instead of the editor. It shows a zoomable box photo; the stock with −/+ buttons, a pack gauge, a "new pack" refill and the days left at the current treatment rate; an expiry countdown with disposal advice; general ingredient information (ATC code, adult maximum per 24 h converted into units, minimum age, conditions to ask about, leaflet warnings, household members too young for it); other cabinet items with the same active ingredient; the linked treatments; the recent intakes; and the box details.
+- **Cabinet list**: a count on each filter chip, sorting by name, expiry or stock left, a "no match" message distinct from the empty cabinet, and no more items hidden behind the add button.
+
+### Changed
+
+- Saving an item opens its sheet (new item) or returns to it (edit); "add a treatment" moved from the editor to the sheet. The symptom helper and alert cards link to the sheet.
 
 ## [1.0.0] - 2026-11-30
 

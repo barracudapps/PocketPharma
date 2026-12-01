@@ -184,7 +184,7 @@ pub fn SymptomsPage() -> impl IntoView {
                                 <div class="row wrap gap">
                                     {stock.into_iter().map(|(id, name)| view! {
                                         <button class="btn btn-small" type="button"
-                                            on:click=move |_| st.go(Page::ItemEdit { id: Some(id.clone()), scan: None })>{name}</button>
+                                            on:click=move |_| st.go(Page::Item(id.clone()))>{name}</button>
                                     }).collect_view()}
                                 </div>
                             })}

@@ -298,6 +298,15 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     );
     let ids = (doli.id.clone(), amox.id.clone(), cet.id.clone());
     v.pharmacy.items = vec![doli, nuro, amox, cet, mov, otri, ser];
+    // Pack sizes, so the medicine sheet shows its stock gauge and refill button.
+    for (i, size) in v
+        .pharmacy
+        .items
+        .iter_mut()
+        .zip([8.0, 20.0, 100.0, 30.0, 20.0, 10.0, 30.0])
+    {
+        i.package_size = Some(size);
+    }
 
     let reg = |person: &str,
                item: &str,

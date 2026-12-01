@@ -24,6 +24,8 @@ pub enum Phase {
 pub enum Page {
     Home,
     Pharmacy,
+    /// Medicine sheet (read-only view of a cabinet item).
+    Item(String),
     /// None = new item. Optional scanned code to pre-fill.
     ItemEdit {
         id: Option<String>,

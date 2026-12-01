@@ -19,40 +19,84 @@ enum Filter {
     Low,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum Sort {
+    Name,
+    Expiry,
+    Stock,
+}
+
+fn matches_filter(i: &StockItem, f: Filter, today: NaiveDate, soon: NaiveDate) -> bool {
+    match f {
+        Filter::All => true,
+        Filter::Expired => i.is_expired(today),
+        Filter::Soon => i.expiry.is_some_and(|e| e >= today && e <= soon),
+        Filter::Low => i.low_stock_threshold.is_some_and(|t| i.quantity <= t),
+    }
+}
+
 #[component]
 pub fn PharmacyPage() -> impl IntoView {
     let st = state();
     let query = RwSignal::new(String::new());
     let filter = RwSignal::new(Filter::All);
+    let sort = RwSignal::new(Sort::Name);
+    let bounds = move |v: &pp_core::model::Vault| {
+        let today = now().date();
+        (
+            today,
+            today + chrono::Duration::days(v.settings.expiry_warning_days as i64),
+        )
+    };
     let items = Memo::new(move |_| {
         let q = pp_core::text::fold(&query.get());
         let f = filter.get();
+        let so = sort.get();
         st.tick.track();
         st.vault.with(|v| {
             let Some(v) = v.as_ref() else { return vec![] };
-            let today = now().date();
-            let soon = today + chrono::Duration::days(v.settings.expiry_warning_days as i64);
+            let (today, soon) = bounds(v);
             let mut list: Vec<StockItem> = v
                 .pharmacy
                 .items
                 .iter()
                 .filter(|i| q.is_empty() || pp_core::text::matches(&i.search_text(), &q))
-                .filter(|i| match f {
-                    Filter::All => true,
-                    Filter::Expired => i.is_expired(today),
-                    Filter::Soon => i.expiry.is_some_and(|e| e >= today && e <= soon),
-                    Filter::Low => i.low_stock_threshold.is_some_and(|t| i.quantity <= t),
-                })
+                .filter(|i| matches_filter(i, f, today, soon))
                 .cloned()
                 .collect();
             list.sort_by_key(|i| pp_core::text::fold(&i.name));
+            match so {
+                Sort::Name => {}
+                Sort::Expiry => list.sort_by_key(|i| i.expiry.unwrap_or(NaiveDate::MAX)),
+                Sort::Stock => list.sort_by(|a, b| {
+                    let ratio = |i: &StockItem| {
+                        i.package_size
+                            .filter(|p| *p > 0.0)
+                            .map(|p| i.quantity / p)
+                            .unwrap_or(i.quantity)
+                    };
+                    ratio(a).total_cmp(&ratio(b))
+                }),
+            }
             list
         })
     });
-    let total = move || {
-        st.vault
-            .with(|v| v.as_ref().map(|v| v.pharmacy.items.len()).unwrap_or(0))
+    let count = move |f: Filter| {
+        st.tick.track();
+        st.vault.with(|v| {
+            v.as_ref()
+                .map(|v| {
+                    let (today, soon) = bounds(v);
+                    v.pharmacy
+                        .items
+                        .iter()
+                        .filter(|i| matches_filter(i, f, today, soon))
+                        .count()
+                })
+                .unwrap_or(0)
+        })
     };
+    let total = move || count(Filter::All);
 
     view! {
         <div class="page">
@@ -71,11 +115,26 @@ pub fn PharmacyPage() -> impl IntoView {
                 {[(Filter::All, "common.all"), (Filter::Expired, "pharmacy.filter_expired"), (Filter::Soon, "pharmacy.filter_soon"), (Filter::Low, "pharmacy.filter_low")]
                     .into_iter().map(|(f, k)| view! {
                         <button type="button" class="chip" class:on=move || filter.get() == f aria-pressed=move || (filter.get() == f).to_string()
-                            on:click=move |_| filter.set(f)>{move || tr(k)}</button>
+                            on:click=move |_| filter.set(f)>
+                            {move || tr(k)}
+                            {move || { let n = count(f); (f != Filter::All && n > 0).then(|| view! { <span class="chip-count">{n}</span> }) }}
+                        </button>
                     }).collect_view()}
             </div>
-            <p class="small muted">{move || trf("pharmacy.items_count", &[("count", &total().to_string())])}</p>
-            <Show when=move || !items.get().is_empty() fallback=move || view! { <Empty text=Signal::derive(move || tr("pharmacy.empty"))/> }>
+            <div class="row between gap">
+                <p class="small muted">{move || trf("pharmacy.items_count", &[("count", &total().to_string())])}</p>
+                <label class="sort small">
+                    <span class="muted">{move || tr("pharmacy.sort")}</span>
+                    <select on:change=move |ev| sort.set(match event_target_value(&ev).as_str() {
+                        "expiry" => Sort::Expiry, "stock" => Sort::Stock, _ => Sort::Name })>
+                        {[("name", Sort::Name, "pharmacy.sort_name"), ("expiry", Sort::Expiry, "pharmacy.sort_expiry"), ("stock", Sort::Stock, "pharmacy.sort_stock")]
+                            .into_iter().map(|(v, so, k)| view! { <option value=v selected=move || sort.get() == so>{move || tr(k)}</option> }).collect_view()}
+                    </select>
+                </label>
+            </div>
+            <Show when=move || !items.get().is_empty() fallback=move || view! {
+                <Empty text=Signal::derive(move || tr(if total() == 0 { "pharmacy.empty" } else { "pharmacy.no_match" }))/>
+            }>
                 <ul class="list">
                     <For each=move || items.get() key=|i| (i.id.clone(), i.updated_at, i.quantity.to_bits()) let:item>
                         <ItemRow item=item/>
@@ -124,7 +183,7 @@ fn ItemRow(item: StockItem) -> impl IntoView {
     let id = item.id.clone();
     view! {
         <li class="list-item">
-            <button class="list-btn" type="button" on:click=move |_| st.go(Page::ItemEdit { id: Some(id.clone()), scan: None })>
+            <button class="list-btn" type="button" on:click=move |_| st.go(Page::Item(id.clone()))>
                 {match thumb {
                     Some(src) => view! { <img class="thumb" src=src alt=""/> }.into_any(),
                     None => view! { <FormArt form=item.form/> }.into_any(),
@@ -485,7 +544,11 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
             }
         });
         st.toast(tr_now("common.saved"));
-        st.replace(Page::Pharmacy);
+        if is_new {
+            st.replace(Page::Item(base_id.get_value()));
+        } else {
+            st.back();
+        }
     };
 
     let cat_results = Memo::new(move |_| {
@@ -614,12 +677,6 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
 
                 <div class="row between sticky-actions">
                     <button class="btn" type="button" on:click=move |_| st.back()>{move || tr("common.cancel")}</button>
-                    <Show when=move || !is_new>
-                        <button class="btn btn-ghost" type="button"
-                            on:click=move |_| st.go(Page::TreatmentEdit { id: None, item: Some(base_id.get_value()) })>
-                            <Icon name="pill"/>" "{move || tr("home.add_treatment")}
-                        </button>
-                    </Show>
                     <button class="btn btn-primary" type="submit">{move || tr("common.save")}</button>
                 </div>
             </form>
@@ -640,7 +697,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 on_confirm=move || {
                     let id = base_id.get_value();
                     st.mutate(move |v| v.remove_item(&id));
-                    st.replace(Page::Pharmacy);
+                    st.tab(Page::Pharmacy);
                 }/>
         </div>
     }
