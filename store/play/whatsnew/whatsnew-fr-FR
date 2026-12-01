@@ -1,7 +1,7 @@
-Première version de PocketPharma 1.0.
-• Armoire à pharmacie avec scan de codes-barres
-• Traitements et rappels
-• Alertes de péremption, de stock et de doublons
-• Carte des pharmacies et hôpitaux proches
-• Stockage local chiffré, sans compte
+PocketPharma 1.0.1
+• Fiche médicament : stock, péremption, effets indésirables en langage simple, notice officielle
+• Urgences : 112, numéros du pays, position GPS, 16 guides de premiers secours
+• SMS d’urgence pour personnes sourdes ou sans voix
+• Fiches d’urgence : allergies, groupe sanguin, contact
+• Nouvelle icône de l’app
 Rappel : PocketPharma n’est pas un dispositif médical ; demandez conseil à un professionnel.

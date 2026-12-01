@@ -1,7 +1,7 @@
-Prima versione di PocketPharma 1.0.
-• Armadietto dei medicinali con scansione dei codici a barre
-• Terapie e promemoria
-• Avvisi di scadenza, scorte e principi attivi duplicati
-• Mappa di farmacie e ospedali vicini
-• Archiviazione locale cifrata, senza account
-Nota: PocketPharma non è un dispositivo medico; chieda consiglio a un professionista.
+PocketPharma 1.0.1
+• Scheda del farmaco: scorta, scadenza, effetti indesiderati in parole semplici, foglietto ufficiale
+• Emergenze: 112, numeri del paese, posizione GPS, 16 guide di primo soccorso
+• SMS di emergenza per persone sorde o senza voce
+• Schede di emergenza: allergie, gruppo sanguigno, contatto
+• Nuova icona dell’app
+Nota: PocketPharma non è un dispositivo medico; chiedi consiglio a un professionista.

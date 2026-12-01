@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-01
+
 ### Added
 
 - **iOS build in CI**: the Xcode project is committed; release tags build the iOS app (signed and uploaded to TestFlight when the App Store Connect secrets exist, unsigned otherwise); every push checks the Tauri shell for `aarch64-apple-ios`. Opaque App Store icons, camera/photo/location permission texts.
@@ -73,5 +75,6 @@ Complete rewrite in Rust, replacing the former Flutter prototype. One code base 
 
 - The Flutter prototype. Data from the prototype is not migrated.
 
-[Unreleased]: https://github.com/barracudapps/PocketPharma/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/barracudapps/PocketPharma/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/barracudapps/PocketPharma/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/barracudapps/PocketPharma/releases/tag/v1.0.0

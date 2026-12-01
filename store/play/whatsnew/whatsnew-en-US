@@ -1,7 +1,7 @@
-First release of PocketPharma 1.0.
-• Medicine cabinet with barcode scanning
-• Treatments and reminders
-• Expiry, stock and duplicate alerts
-• Map of nearby pharmacies and hospitals
-• Encrypted local storage, no account
+PocketPharma 1.0.1
+• Medicine sheet: stock, expiry, plain-language side effects, official leaflet
+• Emergency: 112, local numbers, GPS position, 16 first-aid guides
+• Emergency text message for deaf or speech-impaired people
+• Emergency cards: allergies, blood group, contact
+• New app icon
 Reminder: PocketPharma is not a medical device; ask a professional for advice.

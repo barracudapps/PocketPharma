@@ -1,7 +1,7 @@
-Erste Version von PocketPharma 1.0.
-• Hausapotheke mit Barcode-Scan
-• Behandlungen und Erinnerungen
-• Warnungen zu Verfall, Bestand und doppelten Wirkstoffen
-• Karte mit Apotheken und Krankenhäusern in der Nähe
-• Verschlüsselte lokale Speicherung, kein Konto
+PocketPharma 1.0.1
+• Arzneimittel-Steckbrief: Bestand, Verfall, Nebenwirkungen in einfacher Sprache, offizielle Packungsbeilage
+• Notfall: 112, Nummern des Landes, GPS-Standort, 16 Erste-Hilfe-Anleitungen
+• Notruf-SMS für gehörlose oder sprachbehinderte Menschen
+• Notfallausweise: Allergien, Blutgruppe, Kontakt
+• Neues App-Symbol
 Hinweis: PocketPharma ist kein Medizinprodukt; fragen Sie eine Fachkraft um Rat.
