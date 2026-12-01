@@ -442,6 +442,7 @@ pub fn HealthSyncPage(id: String) -> impl IntoView {
                     ApplyOptions {
                         lang,
                         notes_for_unmapped: true,
+                        today: Some(now().date()),
                     },
                 );
             }

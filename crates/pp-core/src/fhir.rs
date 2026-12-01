@@ -175,7 +175,11 @@ pub fn input_from_vault(
             key: person.id.clone(),
             name: person.name.clone(),
             birth_date: person.birth_date,
-            gender: None,
+            gender: match person.sex {
+                crate::model::Sex::Female => Some("female".into()),
+                crate::model::Sex::Male => Some("male".into()),
+                crate::model::Sex::Unspecified => None,
+            },
         },
         allergies: person
             .allergies
@@ -198,11 +202,38 @@ pub fn input_from_vault(
         created: now,
         utc_offset_minutes,
     };
-    if let Some(w) = person.weight_kg.filter(|w| *w > 0.0) {
+    // Dated weight history (each measurement at noon of its day); legacy undated
+    // weight only when there is no history.
+    let noon = chrono::NaiveTime::from_hms_opt(12, 0, 0).unwrap_or_default();
+    if person.weights.is_empty() {
+        if let Some(w) = person.weight_kg.filter(|w| *w > 0.0) {
+            input.observations.push(ObservationInput {
+                kind: ObsKind::Weight,
+                value: w,
+                at: now,
+            });
+        }
+    }
+    for m in person.weights_sorted() {
         input.observations.push(ObservationInput {
             kind: ObsKind::Weight,
-            value: w,
+            value: m.value,
+            at: m.date.and_time(noon),
+        });
+    }
+    if let Some(h) = person.height_cm.filter(|h| *h > 0.0) {
+        input.observations.push(ObservationInput {
+            kind: ObsKind::Height,
+            value: h,
             at: now,
+        });
+    }
+    for v in &person.vaccinations {
+        input.immunizations.push(ImmunizationInput {
+            vaccine: v.name.clone(),
+            coding: None,
+            date: Some(v.date),
+            lot: String::new(),
         });
     }
     for r in vault
@@ -1550,12 +1581,14 @@ pub struct ApplyReport {
     /// Number of lines appended to the medical notes.
     pub notes_added: usize,
     pub weight_updated: bool,
-    /// Selected weights (dated), newest first: for a future weight history.
+    /// Selected weights, newest first (recorded in the dated weight history).
     pub weights: Vec<ObservationPreview>,
-    /// Selected heights (dated), newest first: for a future height field.
+    /// Selected heights, newest first (the latest becomes `height_cm`).
     pub heights: Vec<ObservationPreview>,
     pub medications: Vec<MedicationPreview>,
     pub immunizations: Vec<ImmunizationPreview>,
+    /// Dated immunisations added to the vaccination list.
+    pub vaccinations_added: usize,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -1565,6 +1598,8 @@ pub struct ApplyOptions {
     /// `Person` as lines in the medical notes (readable on the emergency
     /// card). Set to false once the integrator stores them in real fields.
     pub notes_for_unmapped: bool,
+    /// Date given to imported weights that carry no date (usually today).
+    pub today: Option<NaiveDate>,
 }
 
 /// Add `incoming` allergies to `existing` (lower-case, no duplicates).
@@ -1656,10 +1691,20 @@ pub fn apply_to_person(
         .filter(|(i, _)| pick(&sel.weights, *i))
         .map(|(_, o)| o.clone())
         .collect();
-    if let Some(w) = latest(&report.weights) {
-        report.weight_updated = person.weight_kg != Some(w.value);
-        person.weight_kg = Some(w.value);
+    let before = person.weight_kg;
+    for w in &report.weights {
+        match w.at {
+            Some(at) => {
+                person.record_weight(at.date(), w.value);
+            }
+            None => {
+                if let Some(d) = opts.today {
+                    person.record_weight(d, w.value);
+                }
+            }
+        }
     }
+    report.weight_updated = person.weight_kg != before;
     report.heights = preview
         .heights
         .iter()
@@ -1682,6 +1727,25 @@ pub fn apply_to_person(
         .map(|(_, v)| v.clone())
         .collect();
 
+    if let Some(h) = latest(&report.heights) {
+        person.height_cm = Some(h.value);
+    }
+    for v in &report.immunizations {
+        let Some(date) = v.date else { continue };
+        let dup = person
+            .vaccinations
+            .iter()
+            .any(|x| x.date == date && fold(&x.name) == fold(&v.vaccine));
+        if !dup {
+            person.vaccinations.push(crate::model::Vaccination {
+                id: crate::model::new_id(),
+                name: v.vaccine.clone(),
+                date,
+                note: v.lot.clone(),
+            });
+            report.vaccinations_added += 1;
+        }
+    }
     if opts.notes_for_unmapped {
         let mut lines: Vec<String> = vec![];
         for m in &report.medications {
@@ -1698,15 +1762,9 @@ pub fn apply_to_person(
             };
             lines.push(tf(lang, "health.note_medication", &[("name", &name)]));
         }
-        for v in &report.immunizations {
-            let name = match v.date {
-                Some(d) => format!("{} ({})", v.vaccine, d.format("%Y-%m-%d")),
-                None => v.vaccine.clone(),
-            };
-            lines.push(tf(lang, "health.note_vaccine", &[("name", &name)]));
-        }
-        if let Some(h) = latest(&report.heights) {
-            lines.push(tf(lang, "health.note_height", &[("cm", &fmt_num(h.value))]));
+        // Undated vaccines cannot go in the vaccination list.
+        for v in report.immunizations.iter().filter(|v| v.date.is_none()) {
+            lines.push(tf(lang, "health.note_vaccine", &[("name", &v.vaccine)]));
         }
         for l in lines {
             if append_note_line(&mut person.medical_notes, &l) {
@@ -1992,6 +2050,7 @@ mod tests {
             ApplyOptions {
                 lang: Lang::En,
                 notes_for_unmapped: true,
+                today: None,
             },
         );
         assert_eq!(other.allergies, ["penicillin", "peanuts"]);
@@ -2008,6 +2067,7 @@ mod tests {
             ApplyOptions {
                 lang: Lang::En,
                 notes_for_unmapped: true,
+                today: None,
             },
         );
         assert_eq!(again.allergies_added, 0);
@@ -2089,6 +2149,29 @@ mod tests {
     }
 
     #[test]
+    fn exports_medical_record_fields() {
+        let (mut v, pid) = sample_vault();
+        let d = |s: &str| NaiveDate::parse_from_str(s, "%Y-%m-%d").unwrap();
+        let p = v.people.iter_mut().find(|p| p.id == pid).unwrap();
+        p.sex = crate::model::Sex::Female;
+        p.record_weight(d("2025-01-10"), 60.5);
+        p.record_weight(d("2026-01-10"), 62.0);
+        p.height_cm = Some(168.0);
+        p.vaccinations.push(crate::model::Vaccination {
+            id: "v1".into(),
+            name: "Tetanus".into(),
+            date: d("2024-05-02"),
+            note: String::new(),
+        });
+        let json = export_person(&v, &pid, dt("2026-03-14 09:30:00"), 60).unwrap();
+        assert!(json.contains("\"gender\": \"female\""));
+        assert_eq!(json.matches("29463-7").count(), 2, "two dated weights");
+        assert!(json.contains("8302-2"));
+        assert!(json.contains("Tetanus"));
+        assert!(json.contains("2025-01-10"));
+    }
+
+    #[test]
     fn applies_only_the_selection() {
         let p = parse_fhir(IPS_FIXTURE).unwrap();
         let mut person = Person {
@@ -2107,6 +2190,7 @@ mod tests {
             ApplyOptions {
                 lang: Lang::En,
                 notes_for_unmapped: true,
+                today: None,
             },
         );
         // "Peanut" was already there (case-insensitive), penicillin is new.
@@ -2118,10 +2202,12 @@ mod tests {
         assert!(person
             .medical_notes
             .contains("Metformin 500 mg film-coated tablet"));
-        assert!(person
-            .medical_notes
-            .contains("Influenza vaccine (2025-10-04)"));
-        assert!(person.medical_notes.contains("165"));
+        // Dated vaccine and height go to their structured fields, not the notes.
+        assert!(!person.medical_notes.contains("Influenza"));
+        assert_eq!(person.vaccinations.len(), 1);
+        assert_eq!(rep.vaccinations_added, 1);
+        assert_eq!(person.height_cm, Some(165.0));
+        assert_eq!(person.weights.len(), 1);
         assert!(!person.medical_notes.contains("Ramipril"));
         assert_eq!(rep.heights.len(), 1);
         assert_eq!(rep.weights.len(), 1);
@@ -2135,6 +2221,7 @@ mod tests {
             ApplyOptions {
                 lang: Lang::Fr,
                 notes_for_unmapped: false,
+                today: None,
             },
         );
         assert!(p2.medical_notes.is_empty());
