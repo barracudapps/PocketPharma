@@ -140,20 +140,25 @@ jobs:
           } > "$kp"
           echo "PP_KEY_PROPERTIES=$kp" >> "$GITHUB_ENV"
       - run: npm ci
-      - run: npx tauri android build --aab
-      - name: Locate AAB
+      - run: npx tauri android build --aab --apk
+      - name: Locate AAB and APK
         id: aab
         run: |
           f=$(find src-tauri/gen/android/app/build/outputs/bundle -name '*.aab' | head -1)
-          test -n "$f"
+          a=$(find src-tauri/gen/android/app/build/outputs/apk -name '*universal-release*.apk' | head -1)
+          test -n "$f" && test -n "$a"
           cp "$f" "PocketPharma-${GITHUB_REF_NAME}.aab"
+          cp "$a" "PocketPharma-${GITHUB_REF_NAME}.apk"
           echo "path=PocketPharma-${GITHUB_REF_NAME}.aab" >> "$GITHUB_OUTPUT"
-      - name: Attach AAB to the release
+          echo "apk=PocketPharma-${GITHUB_REF_NAME}.apk" >> "$GITHUB_OUTPUT"
+      - name: Attach AAB and APK to the release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           draft: true
-          files: ${{ steps.aab.outputs.path }}
+          files: |
+            ${{ steps.aab.outputs.path }}
+            ${{ steps.aab.outputs.apk }}
       - name: Check Play credentials
         id: play
         env:

@@ -80,7 +80,7 @@ Téléchargez la dernière version sur la page [Releases](https://github.com/bar
 | Windows | Installeur `.exe` (`…_x64-setup.exe`) ou paquet `.msi` |
 | macOS | Image disque `.dmg` : `aarch64` pour les Mac Apple Silicon (M1 et suivants), `x64` pour les Mac Intel |
 | Linux | `.deb` (Debian, Ubuntu), `.rpm` (Fedora, openSUSE) ou `.AppImage` (portable) |
-| Android | Google Play (la release publie aussi le paquet `.aab` destiné au store) |
+| Android | Google Play, ou l'**APK** `PocketPharma-vX.Y.Z.apk` des [releases GitHub](https://github.com/barracudapps/PocketPharma/releases/latest) (installation manuelle : autorisez « sources inconnues ») ; la release publie aussi le paquet `.aab` destiné au store |
 | iOS | Distribution via TestFlight puis l'App Store (à venir) |
 | Web | Application web installable (PWA) : <https://barracudapps.github.io/PocketPharma/> |
 
@@ -480,7 +480,7 @@ La Belgique (SAM v2) n'est pas incluse : conditions de réutilisation en attente
 Les versions suivent le [versionnage sémantique](https://semver.org/lang/fr/) ; les changements sont décrits dans le [CHANGELOG](CHANGELOG.md).
 
 1. Une version est **étiquetée** (tag `vX.Y.Z`).
-2. GitHub Actions construit l'application web (GitHub Pages), les installeurs de bureau avec un **manifeste de mise à jour signé**, le paquet Android `.aab` (envoyé sur la piste interne de Google Play) et l'application iOS (TestFlight).
+2. GitHub Actions construit l'application web (GitHub Pages), les installeurs de bureau avec un **manifeste de mise à jour signé**, le paquet Android `.aab` (envoyé sur la piste interne de Google Play) et l'APK signé et l'application iOS (TestFlight).
 3. Les applications de bureau installées **détectent la nouvelle version**, vérifient sa signature avec la clé publique embarquée, la téléchargent et l'installent au redémarrage (un bandeau propose **Redémarrer**).
 4. Android et iOS se mettent à jour par leur store ; l'application web est republiée sur GitHub Pages à chaque version.
 
