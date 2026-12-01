@@ -80,7 +80,27 @@ One box, bottle or tube.
 
 ## Person
 
-`id`, `name`, `birth_date`, `weight_kg` (informative, never used in a calculation), `color`, `is_self`. `age_years(today)` caps at 150. `is_child` means under 12.
+Identity: `id`, `name`, `birth_date`, `color`, `is_self`, `text_only`. `age_years(today)` caps at 150, `age_months(today)` gives completed months. `is_child` means under 12.
+
+Emergency card (see [mdr-intended-purpose](../compliance/mdr-intended-purpose.md)): `allergies`, `conditions` (knowledge-base ids), `blood_type`, `ice_name`, `ice_phone`, `medical_notes`.
+
+**Advanced medical record** (all `#[serde(default)]`: a vault stored by an older version loads unchanged). The dose calculation and the interaction checks read these fields ([dosing-engine](dosing-engine.md)).
+
+| Field | Type | Notes |
+|---|---|---|
+| `weights` | `Vec<Measurement { date, value }>` | Dated weights in kg, any order, one per day (`record_weight` replaces the same day, stores the value as entered, rejects values outside 0-500). `latest_weight()`, `weight_on(day)` (latest on or before a day), `weights_sorted()`. |
+| `weight_kg` | `Option<f64>` | Kept in sync with the latest dated weight (`sync_weight`). Never used by a calculation on its own: the calculation needs a **dated** weight. |
+| `height_cm` | `Option<f64>` | BMI (`bmi(today)`) is informative, adults only, never used in a calculation. |
+| `sex` | `female`, `male`, `unspecified` | Information only. |
+| `pregnant`, `pregnancy_due` | `bool`, `Option<NaiveDate>` | Due date gives the weeks (`pregnancy_weeks`) and the trimester; without it the strictest reading applies. |
+| `breastfeeding` | `bool` | |
+| `kidney`, `liver` | `Impairment`: `unknown`, `none`, `mild`, `moderate`, `severe` | Declared by the user; rules fire for the declared level or worse. |
+| `vaccinations` | `Vec<Vaccination { id, name, date, note }>` | |
+| `care_team` | `Vec<CareContact { id, name, role, phone }>` | Doctors, pharmacist of this person. |
+
+**Migration.** `Vault::migrate()` (called when the vault is unlocked, idempotent) moves a legacy `weight_kg` that has no history into `weights`, dated with the day the vault was created: the real date is unknown, so the oldest plausible one is used. A child's dose is then refused until the weight is entered again (safe direction). No schema bump is needed.
+
+**Sharing and anonymisation.** The medical record never leaves the vault by the sharing protocols: the anonymised package (`share::anonymised_package`) carries only an alias and the age of each person, the household package carries cabinet items only, and `merge` works on stock items. Only a full encrypted transfer (`PPT1`) carries the whole vault, record included.
 
 ## Regimen and Frequency
 

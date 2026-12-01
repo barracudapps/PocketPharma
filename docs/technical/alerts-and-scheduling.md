@@ -17,6 +17,9 @@ Sources: `crates/pp-core/src/alerts.rs`, `crates/pp-core/src/schedule.rs`. Alert
 | `DuplicateIngredient` | critical | Same KB ingredient in two or more running regimens of one person | `alert.duplicate_ingredient` | `dup:<person>:<ingredient>:<regimen ids>` |
 | `MissedDose` | warning | Scheduled dose unanswered more than `MISSED_AFTER_MINUTES` (120) after its time | `alert.missed_dose` | `missed:<regimen>:<datetime>` |
 | `RegimenWithoutStock` | critical if empty, warning if less than 3 days left | Running regimen whose linked item has `quantity <= 0`, or `days_of_stock_left < 3` | `alert.regimen_no_stock` / `alert.regimen_low_stock` | `regstock:<regimen>:<0\|low>` |
+| `Interaction` | critical (contraindicated), warning (avoid, duplicate), info (caution) | Two running regimens of one person interact (`interactions.json`), or a regimen conflicts with a declared condition (pregnancy, kidney, liver...) | `alert.interaction` / `alert.condition_risk` | `ix:<person>:<regimen a>:<regimen b>:<rule>` / `cond:<person>:<regimen>:<condition>` |
+| `DailyMaxWeightExceeded` | critical | A **child** (under 12) took more than the weight-based daily maximum of an ingredient in the last 24 h | `alert.daily_max_weight` | `maxkg:<person>:<ingredient>:<day>` |
+| `DoseTooSoon` | warning | A dose was taken less than the minimum interval after the previous dose of the same ingredient (the later one within the last 24 h) | `alert.dose_too_soon` | `toosoon:<person>:<ingredient>:<time>` |
 
 Details:
 
@@ -25,6 +28,8 @@ Details:
 - Duplicate detection resolves ingredients from the linked item, or from the free-text medicine name when not in stock.
 - Because ids embed the date or quantity, a dismissed alert comes back when the situation changes (new day, new quantity, new expiry).
 - All text lives in locale files with placeholders (`{name}`, `{date}`, `{days}`, `{qty}`, `{taken}`, `{max}`, `{ingredient}`, `{names}`, `{time}`); `Alert.args` carries the values.
+
+The three clinical alerts (`clinical_alerts`) rely on [dosing-engine](dosing-engine.md): the weight-based ones exist only when the person's limits can be computed (recent dated weight, known strength, an ingredient present in `dosing.json`); otherwise nothing is claimed. Same-ingredient duplicates stay with `DuplicateIngredient`. Alert text for interactions is built by `alerts::alert_message`, which also translates the `ingredient`, `condition` and `text_key` arguments.
 
 Known behaviours worth knowing when changing this module:
 

@@ -4,6 +4,14 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- **Medical record** per household member: dated weight history with a trend and BMI (informative), height, sex, pregnancy and breastfeeding, kidney and liver function, vaccinations, doctors and pharmacist. Stored vaults keep loading; an old weight without a date must be entered again before a child's dose is computed.
+- **Weight-based doses**: the medicine sheet shows "Dose for <person>" (mg and tablets or ml, minimum interval, daily maximum, the inputs used, the source) or the reason why no dose is given. Interaction card with the household's current treatments.
+- **Interaction and dose alerts**: interactions between two running treatments, a child above the weight-based daily maximum, a dose given too soon. The treatment form shows the findings and a dose check before saving; a "do not combine" finding asks for a confirmation.
+- **Intake history** (More menu, person and medicine sheets): grouped by day, filter by person and medicine, interval since the previous dose, flags, CSV export.
+- Clinical datasets (`dosing.json`, `interactions.json`) and their texts in 7 languages. **Regulatory note:** these functions make the app medical-device software (MDR class IIa): do not release them with the "not a medical device" statements ([docs/compliance/mdr-intended-purpose.md](docs/compliance/mdr-intended-purpose.md)).
+
 ## [1.0.3] - 2026-12-01
 
 ### Added
