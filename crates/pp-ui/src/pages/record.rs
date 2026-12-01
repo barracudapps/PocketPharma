@@ -261,6 +261,8 @@ fn Record(p: Person, update: impl Fn(Update) + Copy + Send + Sync + 'static) -> 
                     {p.age_years(today).map(|a| trf("people.age", &[("years", &a.to_string())]))}
                 </span>
             </div>
+        </div>
+        <div class="row gap wrap">
             <button class="btn btn-small" type="button"
                 on:click=move |_| st.go(Page::History { person: Some(pid_hist.clone()), item: None })>
                 <Icon name="clock" size=16/>" "{move || tr("nav.history")}
