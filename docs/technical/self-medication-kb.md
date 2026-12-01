@@ -2,6 +2,8 @@
 
 Sources: `crates/pp-core/data/kb.json` (data), `crates/pp-core/src/kb.rs` (logic). Regulatory context and the open risk are in [mdr-intended-purpose](../compliance/mdr-intended-purpose.md). Read it before changing this file.
 
+Weight-based dosing, interaction rules and their plain-language texts (separate data files, with sources and caveats) are documented in [clinical-data](clinical-data.md).
+
 The helper gives **general information**: it lists active ingredients that public leaflets of non-prescription products mention for a symptom, filters them by age and declared conditions, shows warnings and red flags. It does not diagnose, rank by efficacy, or compute a dose for a person.
 
 ## Structure of `kb.json`
