@@ -10,6 +10,7 @@ use crate::bridge;
 use crate::components::{
     Confirm, FormArt, Icon, Modal, PageHeader, SamCredit, TextArea, TextField,
 };
+use crate::pages::clinical::{DoseCard, InteractionCard};
 use crate::pages::people::Avatar;
 use crate::pages::treatments::frequency_text;
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, Page};
@@ -126,6 +127,8 @@ pub fn ItemPage(id: String) -> impl IntoView {
                         <StockCard item=it.clone() unit=unit.clone() adjust=adjust/>
                         <ExpiryCard item=it.clone() today=today/>
                         <DuplicatesCard item=it.clone()/>
+                        <DoseCard item=it.clone()/>
+                        <InteractionCard item=it.clone()/>
                         <IngredientCard item=it.clone() unit=unit.clone()/>
                         <SideEffectsCard item=it.clone()/>
                         <TreatmentsCard item=it.clone() unit=unit.clone()/>
@@ -139,6 +142,10 @@ pub fn ItemPage(id: String) -> impl IntoView {
                             <button class="btn grow-btn" type="button"
                                 on:click=move |_| st.go(Page::ItemEdit { id: Some(id.get_value()), scan: None })>
                                 <Icon name="edit"/>" "{move || tr("common.edit")}
+                            </button>
+                            <button class="btn grow-btn" type="button"
+                                on:click=move |_| st.go(Page::History { person: None, item: Some(id.get_value()) })>
+                                <Icon name="clock"/>" "{move || tr("nav.history")}
                             </button>
                         </div>
                         <button class="btn btn-ghost danger-text" type="button" on:click=move |_| ask_delete.set(true)>

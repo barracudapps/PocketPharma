@@ -5,6 +5,9 @@ use chrono::{Duration, NaiveDate, NaiveDateTime};
 use serde::Serialize;
 use std::collections::HashMap;
 
+use crate::dosing;
+use crate::i18n::{t, tf, Lang};
+use crate::interactions;
 use crate::kb::kb;
 use crate::model::{IntakeStatus, Pharmacy, Regimen, Vault};
 use crate::schedule::{days_of_stock_left, doses_for_day};
@@ -29,6 +32,13 @@ pub enum AlertKind {
     DuplicateIngredient,
     MissedDose,
     RegimenWithoutStock,
+    /// Two running treatments of one person interact, or one conflicts with a declared
+    /// condition (see [`crate::interactions`]).
+    Interaction,
+    /// A child took more than the weight-based daily maximum.
+    DailyMaxWeightExceeded,
+    /// A dose was taken before the minimum interval had elapsed.
+    DoseTooSoon,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -52,6 +62,46 @@ impl Alert {
             .map(|(_, v)| v.as_str())
             .unwrap_or("")
     }
+}
+
+/// Localised text of an alert: fills the placeholders and translates the values that
+/// are keys (`ingredient` -> `ing.<id>`, `condition` -> `dose.when.<token>`,
+/// `text_key` -> `text`). `fmt_date` formats ISO dates for the user.
+pub fn alert_message(al: &Alert, lang: Lang, fmt_date: impl Fn(NaiveDate) -> String) -> String {
+    let mut args: Vec<(String, String)> = al.args.clone();
+    let lookup = |key: String, raw: &str| {
+        let s = t(lang, &key);
+        if s == key {
+            raw.to_string()
+        } else {
+            s.to_string()
+        }
+    };
+    let mut text = None;
+    for (k, v) in args.iter_mut() {
+        match k.as_str() {
+            "ingredient" => *v = lookup(format!("ing.{v}"), v),
+            "condition" if !v.is_empty() => *v = lookup(format!("dose.when.{v}"), v),
+            "date" => {
+                if let Ok(d) = NaiveDate::parse_from_str(v, "%Y-%m-%d") {
+                    *v = fmt_date(d);
+                }
+            }
+            "text_key" => text = Some(v.clone()),
+            _ => {}
+        }
+    }
+    if let Some(key) = text {
+        let inner: Vec<(&str, &str)> = args
+            .iter()
+            .filter(|(k, _)| matches!(k.as_str(), "a" | "b" | "ingredient" | "condition"))
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        let s = tf(lang, &key, &inner);
+        args.push(("text".into(), s));
+    }
+    let refs: Vec<(&str, &str)> = args.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+    tf(lang, &al.key, &refs)
 }
 
 fn a(
@@ -200,10 +250,150 @@ pub fn duplicate_alerts(p: &Pharmacy, regimens: &[Regimen], today: NaiveDate) ->
     out
 }
 
+fn interaction_severity(s: interactions::Severity) -> Severity {
+    match s {
+        interactions::Severity::Contraindicated => Severity::Critical,
+        interactions::Severity::Avoid | interactions::Severity::Duplicate => Severity::Warning,
+        interactions::Severity::Caution => Severity::Info,
+    }
+}
+
+/// Alerts that rely on the dosing and interaction data (see `dosing` and
+/// `interactions`):
+///
+/// 1. two running treatments of one person interact, or a treatment conflicts with a
+///    declared condition (pregnancy, kidney, liver...). Same-ingredient duplicates are
+///    already covered by [`duplicate_alerts`];
+/// 2. a child took more than the weight-based daily maximum in the last 24 h;
+/// 3. a dose was taken before the minimum interval (last 24 h).
+///
+/// Alerts 2 and 3 exist only when the limits can be computed (recent weight, known
+/// strength...); otherwise nothing is claimed.
+pub fn clinical_alerts(v: &Vault, now: NaiveDateTime) -> Vec<Alert> {
+    let today = now.date();
+    let table = dosing::table();
+    let mut out = vec![];
+
+    for p in &v.people {
+        for f in interactions::findings(v, &p.id, today, None, None) {
+            if f.ingredient.is_some() {
+                continue;
+            }
+            let condition = f.condition.clone();
+            let id = match &condition {
+                Some(c) => format!("cond:{}:{}:{c}", p.id, f.a_id),
+                None => format!("ix:{}:{}:{}:{}", p.id, f.a_id, f.b_id, f.rule.unwrap_or(0)),
+            };
+            let key = if condition.is_some() {
+                "alert.condition_risk"
+            } else {
+                "alert.interaction"
+            };
+            let mut x = a(
+                AlertKind::Interaction,
+                interaction_severity(f.severity),
+                id,
+                key,
+                vec![
+                    ("person", p.name.clone()),
+                    ("a", f.a_label.clone()),
+                    ("b", f.b_label.clone()),
+                    ("text_key", f.text_key.clone()),
+                    ("condition", condition.unwrap_or_default()),
+                ],
+            );
+            x.person_id = Some(p.id.clone());
+            out.push(x);
+        }
+    }
+
+    let since = now - Duration::hours(24);
+    for p in &v.people {
+        // Ingredient -> the item taken last (its form decides the dosing entry).
+        let mut recent: Vec<_> = v
+            .intakes
+            .iter()
+            .filter(|i| {
+                i.person_id == p.id
+                    && i.status == IntakeStatus::Taken
+                    && i.at > now - Duration::hours(48)
+            })
+            .collect();
+        recent.sort_by_key(|i| i.at);
+        let mut ingredients: std::collections::BTreeMap<String, &crate::model::StockItem> =
+            Default::default();
+        for i in recent {
+            if let Some(item) = i.item_id.as_deref().and_then(|id| v.pharmacy.item(id)) {
+                if let Some(ing) = dosing::item_ingredient_id(item) {
+                    ingredients.insert(ing, item);
+                }
+            }
+        }
+        for (ing, item) in ingredients {
+            let Ok(rule) = dosing::rule_for_item(item, table) else {
+                continue;
+            };
+            let Ok(limits) = dosing::limits_at(p, rule, today) else {
+                continue;
+            };
+            let doses = dosing::ingredient_intakes(v, &p.id, &ing, now - Duration::hours(48), now);
+            if p.is_child(today) {
+                let total: f64 = doses
+                    .iter()
+                    .filter(|(at, _)| *at > since)
+                    .filter_map(|(_, mg)| *mg)
+                    .sum();
+                if let Some(max) = limits.max_mg_per_day.filter(|m| total > *m + 1e-9) {
+                    let mut x = a(
+                        AlertKind::DailyMaxWeightExceeded,
+                        Severity::Critical,
+                        format!("maxkg:{}:{}:{}", p.id, ing, today),
+                        "alert.daily_max_weight",
+                        vec![
+                            ("person", p.name.clone()),
+                            ("ingredient", ing.clone()),
+                            ("taken", fmt_num(total)),
+                            ("max", fmt_num(max)),
+                            ("weight", fmt_num(limits.explanation.weight_kg)),
+                        ],
+                    );
+                    x.person_id = Some(p.id.clone());
+                    out.push(x);
+                }
+            }
+            if let Some(min_h) = limits.interval_h_min {
+                for w in doses.windows(2) {
+                    let (prev, next) = (w[0].0, w[1].0);
+                    let gap = (next - prev).num_minutes();
+                    if next > since && (gap as f64) < min_h * 60.0 {
+                        let mut x = a(
+                            AlertKind::DoseTooSoon,
+                            Severity::Warning,
+                            format!("toosoon:{}:{}:{}", p.id, ing, next),
+                            "alert.dose_too_soon",
+                            vec![
+                                ("person", p.name.clone()),
+                                ("ingredient", ing.clone()),
+                                ("time", next.format("%H:%M").to_string()),
+                                ("since", dosing::duration_text(gap)),
+                                ("min", fmt_num(min_h)),
+                            ],
+                        );
+                        x.person_id = Some(p.id.clone());
+                        out.push(x);
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
 pub fn vault_alerts(v: &Vault, now: NaiveDateTime) -> Vec<Alert> {
     let today = now.date();
     let mut out = pharmacy_alerts(&v.pharmacy, today, v.settings.expiry_warning_days);
     out.extend(duplicate_alerts(&v.pharmacy, &v.regimens, today));
+    out.extend(clinical_alerts(v, now));
 
     // Maximum daily dose over a sliding 24 h window, per person.
     let since = now - Duration::hours(24);
@@ -429,5 +619,365 @@ mod tests {
             .find(|x| x.key == "alert.daily_max_mg")
             .expect("max dose alert");
         assert_eq!(mx.arg("taken"), "4000");
+    }
+
+    // ── clinical alerts (interactions, weight-based maximum, minimum interval) ──
+
+    fn item(name: &str, ing: &str, strength: &str, mg: Option<f64>, form: DosageForm) -> StockItem {
+        let mut i = StockItem::new(name, now());
+        i.ingredients = vec![ing.into()];
+        i.strength = strength.into();
+        i.strength_mg = mg;
+        i.form = form;
+        i.quantity = 100.0;
+        i
+    }
+
+    fn regimen(person: &str, it: &StockItem) -> Regimen {
+        Regimen {
+            id: format!("r-{}", it.id),
+            person_id: person.into(),
+            item_id: Some(it.id.clone()),
+            medicine_name: it.name.clone(),
+            dose: 1.0,
+            frequency: Frequency::AsNeeded {
+                min_interval_hours: 6,
+                max_per_day: 3,
+            },
+            start: now().date(),
+            end: None,
+            instructions: String::new(),
+            prescribed_by: String::new(),
+            active: true,
+        }
+    }
+
+    fn take(v: &mut Vault, pid: &str, it: &StockItem, at: NaiveDateTime, amount: f64) {
+        v.record_intake(Intake {
+            id: String::new(),
+            regimen_id: None,
+            person_id: pid.into(),
+            item_id: Some(it.id.clone()),
+            scheduled: None,
+            at,
+            amount,
+            status: IntakeStatus::Taken,
+        });
+    }
+
+    fn kid_vault() -> (Vault, String, StockItem) {
+        let mut v = base();
+        let mut kid = Person {
+            id: "kid".into(),
+            name: "Emma".into(),
+            birth_date: NaiveDate::from_ymd_opt(2019, 3, 1),
+            ..Default::default()
+        };
+        kid.record_weight(now().date(), 20.0);
+        v.people.push(kid);
+        let syrup = item(
+            "Paracetamol sirop",
+            "paracetamol",
+            "120 mg/5 ml",
+            None,
+            DosageForm::Syrup,
+        );
+        v.pharmacy.items.push(syrup.clone());
+        (v, "kid".into(), syrup)
+    }
+
+    #[test]
+    fn interaction_between_two_active_regimens_maps_severity() {
+        let mut v = base();
+        let me = v.people[0].id.clone();
+        let ibu = item(
+            "Nurofen",
+            "ibuprofen",
+            "400 mg",
+            Some(400.0),
+            DosageForm::Tablet,
+        );
+        let warf = item(
+            "Marevan",
+            "warfarine",
+            "5 mg",
+            Some(5.0),
+            DosageForm::Tablet,
+        );
+        v.regimens = vec![regimen(&me, &ibu), regimen(&me, &warf)];
+        v.pharmacy.items = vec![ibu, warf];
+        let al = vault_alerts(&v, now());
+        let ix: Vec<_> = al
+            .iter()
+            .filter(|x| x.kind == AlertKind::Interaction)
+            .collect();
+        assert_eq!(ix.len(), 1, "{al:?}");
+        // "avoid" -> warning
+        assert_eq!(ix[0].severity, Severity::Warning);
+        assert_eq!(ix[0].key, "alert.interaction");
+        assert_eq!(ix[0].arg("text_key"), "ia.nsaid_vka");
+        assert_eq!(ix[0].arg("person"), "Léa");
+        assert_eq!(ix[0].person_id.as_deref(), Some(me.as_str()));
+        // dismissing hides it
+        let id = ix[0].id.clone();
+        v.dismissed_alerts.push(id);
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::Interaction));
+    }
+
+    #[test]
+    fn interaction_severity_mapping() {
+        assert_eq!(
+            interaction_severity(interactions::Severity::Contraindicated),
+            Severity::Critical
+        );
+        assert_eq!(
+            interaction_severity(interactions::Severity::Avoid),
+            Severity::Warning
+        );
+        assert_eq!(
+            interaction_severity(interactions::Severity::Duplicate),
+            Severity::Warning
+        );
+        assert_eq!(
+            interaction_severity(interactions::Severity::Caution),
+            Severity::Info
+        );
+    }
+
+    #[test]
+    fn caution_interaction_is_info_and_same_ingredient_is_not_repeated() {
+        let mut v = base();
+        let me = v.people[0].id.clone();
+        let asa = item(
+            "Plavix 75",
+            "clopidogrel",
+            "75 mg",
+            Some(75.0),
+            DosageForm::Tablet,
+        );
+        let ibu = item(
+            "Advil",
+            "ibuprofen",
+            "200 mg",
+            Some(200.0),
+            DosageForm::Tablet,
+        );
+        v.regimens = vec![regimen(&me, &asa), regimen(&me, &ibu)];
+        v.pharmacy.items = vec![asa, ibu];
+        let al = vault_alerts(&v, now());
+        let ix = al
+            .iter()
+            .find(|x| x.kind == AlertKind::Interaction)
+            .expect("interaction");
+        assert_eq!(ix.severity, Severity::Info);
+        // paracetamol twice: only the existing duplicate alert, not an interaction alert
+        let mut v = base();
+        let me = v.people[0].id.clone();
+        let a1 = item(
+            "Dafalgan",
+            "paracetamol",
+            "500 mg",
+            Some(500.0),
+            DosageForm::Tablet,
+        );
+        let a2 = item(
+            "Perdolan",
+            "paracetamol",
+            "500 mg",
+            Some(500.0),
+            DosageForm::Tablet,
+        );
+        v.regimens = vec![regimen(&me, &a1), regimen(&me, &a2)];
+        v.pharmacy.items = vec![a1, a2];
+        let al = vault_alerts(&v, now());
+        assert!(al.iter().any(|x| x.kind == AlertKind::DuplicateIngredient));
+        assert!(!al.iter().any(|x| x.kind == AlertKind::Interaction));
+    }
+
+    #[test]
+    fn pregnancy_with_nsaid_is_critical() {
+        let mut v = base();
+        let me = v.people[0].id.clone();
+        v.people[0].pregnant = true;
+        let ibu = item(
+            "Nurofen",
+            "ibuprofen",
+            "400 mg",
+            Some(400.0),
+            DosageForm::Tablet,
+        );
+        v.regimens = vec![regimen(&me, &ibu)];
+        v.pharmacy.items = vec![ibu];
+        let al = vault_alerts(&v, now());
+        let x = al
+            .iter()
+            .find(|x| x.key == "alert.condition_risk")
+            .expect("condition alert");
+        assert_eq!(x.severity, Severity::Critical);
+        assert_eq!(x.arg("condition"), "pregnancy_t3");
+    }
+
+    #[test]
+    fn child_over_weight_based_maximum() {
+        let (mut v, kid, syrup) = kid_vault();
+        // Max 60 mg/kg = 1200 mg = 50 ml of 24 mg/ml. 12 ml at 08, 14, 20 and 02 = 48 ml: fine.
+        for h in [22, 16, 10, 4] {
+            take(&mut v, &kid, &syrup, now() - Duration::hours(h), 12.0);
+        }
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DailyMaxWeightExceeded));
+        // a fifth dose makes 60 ml
+        take(&mut v, &kid, &syrup, now() - Duration::minutes(30), 12.0);
+        let al = vault_alerts(&v, now());
+        let x = al
+            .iter()
+            .find(|x| x.kind == AlertKind::DailyMaxWeightExceeded)
+            .expect("weight-based max alert");
+        assert_eq!(x.severity, Severity::Critical);
+        assert_eq!(x.arg("taken"), "1440");
+        assert_eq!(x.arg("max"), "1200");
+        assert_eq!(x.arg("weight"), "20");
+        assert_eq!(x.arg("person"), "Emma");
+    }
+
+    #[test]
+    fn exactly_the_maximum_is_not_exceeded_and_old_doses_do_not_count() {
+        let (mut v, kid, syrup) = kid_vault();
+        // 4 x 12.5 ml = 1200 mg exactly
+        for h in [0, 6, 12, 18] {
+            take(
+                &mut v,
+                &kid,
+                &syrup,
+                now() - Duration::hours(23) + Duration::hours(h),
+                12.5,
+            );
+        }
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DailyMaxWeightExceeded));
+        // a dose older than 24 h is not summed
+        take(&mut v, &kid, &syrup, now() - Duration::hours(25), 12.5);
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DailyMaxWeightExceeded));
+    }
+
+    #[test]
+    fn child_alert_needs_a_recent_weight() {
+        let (mut v, kid, syrup) = kid_vault();
+        v.people[1].weights[0].date = now().date() - Duration::days(200);
+        for h in [1, 3, 5, 7, 9] {
+            take(
+                &mut v,
+                &kid,
+                &syrup,
+                now() - Duration::hours(12) + Duration::hours(h),
+                12.5,
+            );
+        }
+        // weight too old: nothing is claimed (and the adult mg alert skips children)
+        let al = vault_alerts(&v, now());
+        assert!(!al
+            .iter()
+            .any(|x| x.kind == AlertKind::DailyMaxWeightExceeded));
+        assert!(!al.iter().any(|x| x.kind == AlertKind::DoseTooSoon));
+    }
+
+    #[test]
+    fn dose_given_too_soon() {
+        let (mut v, kid, syrup) = kid_vault();
+        take(&mut v, &kid, &syrup, now() - Duration::hours(10), 10.0);
+        take(
+            &mut v,
+            &kid,
+            &syrup,
+            now() - Duration::hours(5) - Duration::minutes(1),
+            10.0,
+        );
+        // 4 h 59 apart (min 6 h)
+        let al = vault_alerts(&v, now());
+        let x = al
+            .iter()
+            .find(|x| x.kind == AlertKind::DoseTooSoon)
+            .expect("too soon");
+        assert_eq!(x.severity, Severity::Warning);
+        assert_eq!(x.arg("since"), "4 h 59");
+        assert_eq!(x.arg("min"), "6");
+        assert_eq!(x.arg("time"), "06:59");
+        // exactly 6 h apart: no alert
+        let (mut v, kid, syrup) = kid_vault();
+        take(&mut v, &kid, &syrup, now() - Duration::hours(10), 10.0);
+        take(&mut v, &kid, &syrup, now() - Duration::hours(4), 10.0);
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DoseTooSoon));
+    }
+
+    #[test]
+    fn old_too_soon_pairs_are_not_raised_again() {
+        let (mut v, kid, syrup) = kid_vault();
+        take(&mut v, &kid, &syrup, now() - Duration::hours(40), 10.0);
+        take(&mut v, &kid, &syrup, now() - Duration::hours(38), 10.0);
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DoseTooSoon));
+    }
+
+    #[test]
+    fn adult_too_soon_needs_a_weight_and_other_ingredients_are_independent() {
+        let mut v = base();
+        let me = v.people[0].id.clone();
+        let para = item(
+            "Dafalgan",
+            "paracetamol",
+            "500 mg",
+            Some(500.0),
+            DosageForm::Tablet,
+        );
+        let ibu = item(
+            "Nurofen",
+            "ibuprofen",
+            "400 mg",
+            Some(400.0),
+            DosageForm::Tablet,
+        );
+        v.pharmacy.items = vec![para.clone(), ibu.clone()];
+        take(&mut v, &me, &para, now() - Duration::hours(3), 1.0);
+        take(&mut v, &me, &ibu, now() - Duration::hours(2), 1.0);
+        // no weight: nothing claimed
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DoseTooSoon));
+        v.people[0].birth_date = NaiveDate::from_ymd_opt(1988, 1, 1);
+        v.people[0].record_weight(now().date(), 70.0);
+        // different ingredients: still fine
+        assert!(!vault_alerts(&v, now())
+            .iter()
+            .any(|x| x.kind == AlertKind::DoseTooSoon));
+        take(&mut v, &me, &para, now() - Duration::hours(1), 1.0);
+        let al = vault_alerts(&v, now());
+        let x = al
+            .iter()
+            .find(|x| x.kind == AlertKind::DoseTooSoon)
+            .expect("too soon");
+        assert_eq!(x.arg("ingredient"), "paracetamol");
+    }
+
+    #[test]
+    fn clinical_alert_texts_exist_in_every_language() {
+        for k in [
+            "alert.interaction",
+            "alert.condition_risk",
+            "alert.daily_max_weight",
+            "alert.dose_too_soon",
+        ] {
+            for l in Lang::ALL {
+                assert_ne!(crate::t(l, k), k, "{} {k}", l.code());
+            }
+        }
     }
 }

@@ -51,7 +51,7 @@ emergencies point to **112**.
   country), in products learned from previous scans, and optionally online (Open Food Facts,
   only the barcode number is sent, opt-in); photo of front/back of the box (stored, and scanned for a
   barcode); manual entry with catalogue search.
-- **Household members** ("Me", "Child A"...): birth date, weight (informative),
+- **Household members** ("Me", "Child A"...): birth date, dated weights and an advanced medical record (used for dose checks, see [dosing-engine](technical/dosing-engine.md)),
   and an optional **emergency card**: allergies, declared conditions, blood group,
   emergency contact, notes.
 - **Emergency hub**: 112 first. Then the position, to read to the dispatcher. Then the

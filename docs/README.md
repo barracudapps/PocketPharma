@@ -24,6 +24,8 @@ Screenshots referenced by the guides live in `assets/screenshots/` (`onboarding`
 | [sharing-protocols](technical/sharing-protocols.md) | `PPA1` / `PPU1` / `PPH1` / `PPT1` formats, transfer handshake, merge |
 | [alerts-and-scheduling](technical/alerts-and-scheduling.md) | Computed alerts, doses, reminders |
 | [self-medication-kb](technical/self-medication-kb.md) | Knowledge base structure and review process |
+| [dosing-engine](technical/dosing-engine.md) | Weight-based dose calculation, interaction checks, intake history (MDR class IIa functions) |
+| [clinical-data](technical/clinical-data.md) | Sources and conventions of `dosing.json` and `interactions.json` |
 | [catalogue](technical/catalogue.md) | Official data sources, GS1 parsing, GTIN normalisation |
 | [i18n](technical/i18n.md) | Locale catalogues, parity tests, adding a language |
 | [build-and-release](technical/build-and-release.md) | Build, release, auto-update, secrets |

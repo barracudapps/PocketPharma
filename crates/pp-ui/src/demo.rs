@@ -115,9 +115,28 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     v.people[0].ice_name = "Marc".into();
     v.people[0].ice_phone = "+33 1 99 00 12 34".into();
     let mut emma = emma;
+    // A growing child: dated weights (the latest one is recent, so doses can be computed).
+    for (days_ago, kg) in [(160, 20.4), (75, 21.2), (6, 22.0)] {
+        emma.record_weight(today - Duration::days(days_ago), kg);
+    }
+    emma.height_cm = Some(121.0);
+    emma.care_team = vec![CareContact {
+        id: new_id(),
+        name: "Dr Hugo Peeters".into(),
+        role: "paediatrician".into(),
+        phone: "+32 2 555 04 56".into(),
+    }];
+    emma.vaccinations = vec![Vaccination {
+        id: new_id(),
+        name: "DTP-IPV".into(),
+        date: today - Duration::days(400),
+        note: String::new(),
+    }];
     emma.ice_name = "Sophie".into();
     emma.ice_phone = "+33 1 99 00 56 78".into();
     let mut marc = marc;
+    marc.record_weight(today - Duration::days(30), 82.0);
+    marc.height_cm = Some(181.0);
     marc.allergies = vec![l(
         lang,
         [
@@ -319,8 +338,41 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         today + Duration::days(600),
         now,
     );
+    let mut sirop = item(
+        &l(
+            lang,
+            [
+                "Paracétamol sirop 120 mg/5 ml",
+                "Paracetamol siroop 120 mg/5 ml",
+                "Paracetamol syrup 120 mg/5 ml",
+                "Paracetamol Saft 120 mg/5 ml",
+                "Paracetamolo sciroppo 120 mg/5 ml",
+                "Paracetamol xarope 120 mg/5 ml",
+                "Paracetamol jarabe 120 mg/5 ml",
+            ],
+        ),
+        &["paracetamol"],
+        "120 mg/5 ml",
+        None,
+        DosageForm::Syrup,
+        90.0,
+        today + Duration::days(120),
+        now,
+    );
+    sirop.package_size = Some(100.0);
+    let warf = item(
+        "Marevan 3 mg",
+        &["warfarine"],
+        "3 mg",
+        Some(3.0),
+        DosageForm::Tablet,
+        28.0,
+        today + Duration::days(500),
+        now,
+    );
+    let (sirop_id, nuro_id, warf_id) = (sirop.id.clone(), nuro.id.clone(), warf.id.clone());
     let ids = (doli.id.clone(), amox.id.clone(), cet.id.clone());
-    v.pharmacy.items = vec![doli, nuro, amox, cet, mov, otri, ser];
+    v.pharmacy.items = vec![doli, nuro, amox, cet, mov, otri, ser, sirop, warf];
     // Pack sizes, so the medicine sheet shows its stock gauge and refill button.
     for (i, size) in v
         .pharmacy
@@ -400,7 +452,59 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         amount: 5.0,
         status: IntakeStatus::Taken,
     });
-    v.regimens = vec![r_amox, r_cet, r_doli];
+    // Emma: syrup if needed, two doses already taken today (the second one a bit early).
+    let r_sirop = reg(
+        &emma_id,
+        &sirop_id,
+        "Paracetamol",
+        10.0,
+        Frequency::AsNeeded {
+            min_interval_hours: 6,
+            max_per_day: 4,
+        },
+        today - Duration::days(1),
+        None,
+        "Dr Hugo Peeters",
+    );
+    for hours_ago in [9, 4] {
+        v.intakes.push(Intake {
+            id: new_id(),
+            regimen_id: Some(r_sirop.id.clone()),
+            person_id: emma_id.clone(),
+            item_id: Some(sirop_id.clone()),
+            scheduled: None,
+            at: now - Duration::hours(hours_ago),
+            amount: 10.0,
+            status: IntakeStatus::Taken,
+        });
+    }
+    // Marc: a blood thinner and an anti-inflammatory together (interaction alert).
+    let r_warf = reg(
+        &marc_id,
+        &warf_id,
+        "Marevan 3 mg",
+        1.0,
+        Frequency::Daily {
+            times: vec![t(18, 0)],
+        },
+        today - Duration::days(60),
+        None,
+        "Dr Claire Lambert",
+    );
+    let r_nuro = reg(
+        &marc_id,
+        &nuro_id,
+        "Nurofen 400 mg",
+        1.0,
+        Frequency::AsNeeded {
+            min_interval_hours: 6,
+            max_per_day: 3,
+        },
+        today - Duration::days(1),
+        Some(today + Duration::days(4)),
+        "",
+    );
+    v.regimens = vec![r_amox, r_cet, r_doli, r_sirop, r_warf, r_nuro];
 
     v.contacts = vec![
         Contact {

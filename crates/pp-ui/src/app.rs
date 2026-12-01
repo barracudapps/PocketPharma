@@ -139,6 +139,8 @@ fn Shell() -> impl IntoView {
                     Page::Treatments => view! { <pages::treatments::TreatmentsPage/> }.into_any(),
                     Page::TreatmentEdit { id, item } => view! { <pages::treatments::TreatmentEditPage id=id item=item/> }.into_any(),
                     Page::People => view! { <pages::people::PeoplePage/> }.into_any(),
+                    Page::Person(id) => view! { <pages::record::PersonPage id=id/> }.into_any(),
+                    Page::History { person, item } => view! { <pages::history::HistoryPage person=person item=item/> }.into_any(),
                     Page::Symptoms => view! { <pages::symptoms::SymptomsPage/> }.into_any(),
                     Page::Map => view! { <pages::map::MapPage/> }.into_any(),
                     Page::Contacts => view! { <pages::contacts::ContactsPage/> }.into_any(),
@@ -186,6 +188,8 @@ fn BottomNav() -> impl IntoView {
             Page::TreatmentEdit { .. } => Page::Treatments,
             Page::Patient(_) => Page::Patients,
             Page::People
+            | Page::Person(_)
+            | Page::History { .. }
             | Page::Contacts
             | Page::Share
             | Page::Transfer

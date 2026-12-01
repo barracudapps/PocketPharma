@@ -362,3 +362,8 @@ body:has(.onboarding) { padding-bottom: 0; }
 /* Health apps: grouped checklists */
 fieldset.stack-sm { border: 0; padding: 0; margin: 0; min-width: 0; }
 fieldset.stack-sm legend { padding: 0; margin-bottom: 6px; }
+/* Medical record, dose card, history */
+.spark { color: var(--primary); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; background: var(--surface); }
+.spark svg { display: block; }
+.big-dose { font-size: 1.25rem; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.hist-row { align-items: stretch; text-align: left; }

@@ -27,6 +27,7 @@
         "max_mg_day": 3000
       },
       "notes": [
+        "liver_severe:contraindicated",
         "dose.under_3_months",
         "dose.paracetamol_60_per_kg",
         "dose.paracetamol_max_3g",
@@ -165,6 +166,10 @@
         }
       ],
       "notes": [
+        "pregnancy_t3:contraindicated",
+        "kidney_severe:contraindicated",
+        "liver_severe:contraindicated",
+        "breastfeeding:caution",
         "dose.under_3_months",
         "dose.ibuprofen_infant_24h",
         "dose.ibuprofen_3_days",

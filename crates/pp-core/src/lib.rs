@@ -4,11 +4,14 @@
 pub mod alerts;
 pub mod catalogue;
 pub mod crypto;
+pub mod dosing;
 pub mod emergency;
 pub mod fhir;
 pub mod firstaid;
 pub mod gs1;
+pub mod history;
 pub mod i18n;
+pub mod interactions;
 pub mod kb;
 pub mod merge;
 pub mod model;
