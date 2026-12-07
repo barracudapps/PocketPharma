@@ -228,9 +228,20 @@ export async function scheduleReminders(json) {
 }
 
 // ------------------------------------------------------------------ location & map
-export async function getPosition() {
+let positionInFlight = null;
+export function getPosition() {
+  // One request at a time: a second call while the permission dialog is open
+  // shares the first answer instead of stacking another dialog.
+  if (!positionInFlight) positionInFlight = getPositionOnce().finally(() => { positionInFlight = null; });
+  return positionInFlight;
+}
+async function getPositionOnce() {
   if (isTauri() && (await isMobile())) {
-    try { const p = await invoke("get_position"); return [p[0], p[1]]; } catch (e) { console.warn(e); }
+    // Native plugin only. Never fall back to navigator.geolocation here: on
+    // Android the WebView asks for the same permission again, and after two
+    // refusals the system answers "denied" instantly, which made the app
+    // request it in a loop until it crashed (1.0.3).
+    try { const p = await invoke("get_position"); return [p[0], p[1]]; } catch (e) { console.warn(e); return null; }
   }
   return new Promise((res) => {
     if (!navigator.geolocation) return res(null);

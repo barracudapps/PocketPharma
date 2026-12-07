@@ -1,6 +1,6 @@
 {
   "name": "pocketpharma",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "description": "PocketPharma - offline medicine cabinet (Tauri shell tooling)",
   "scripts": {

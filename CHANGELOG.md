@@ -4,6 +4,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-07
+
+### Fixed
+
+- **Android: the app closed after refusing the location permission** (Emergency screen, Health map "Around me"). When the native location request was refused, the web layer asked the WebView for the same permission a second time; after the second refusal Android answers "denied" instantly and the app requested it in a loop until it crashed ("PocketPharma keeps stopping", rejected by Google Play on 1.0.1). Refusing now simply leaves the position unknown (country from Settings, address search on the map), with a single request at a time.
+
 ## [1.0.3] - 2026-12-01
 
 ### Added
