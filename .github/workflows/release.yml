@@ -151,6 +151,18 @@ jobs:
           cp "$a" "PocketPharma-${GITHUB_REF_NAME}.apk"
           echo "path=PocketPharma-${GITHUB_REF_NAME}.aab" >> "$GITHUB_OUTPUT"
           echo "apk=PocketPharma-${GITHUB_REF_NAME}.apk" >> "$GITHUB_OUTPUT"
+      - name: Check 16 KB alignment of the native libraries (Google Play requirement)
+        run: |
+          readelf=$(ls "$NDK_HOME"/toolchains/llvm/prebuilt/*/bin/llvm-readelf)
+          d=$(mktemp -d)
+          unzip -oq "${{ steps.aab.outputs.path }}" 'base/lib/*' -d "$d"
+          bad=0
+          for f in "$d"/base/lib/*/*.so; do
+            align=$("$readelf" -lW "$f" | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')
+            echo "${f#$d/base/lib/}: $align"
+            for a in $align; do [ $((a % 16384)) -eq 0 ] || bad=1; done
+          done
+          if [ "$bad" = 1 ]; then echo "::error::native library not 16 KB aligned"; exit 1; fi
       - name: Attach AAB and APK to the release
         uses: softprops/action-gh-release@v2
         with:

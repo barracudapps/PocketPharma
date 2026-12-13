@@ -81,12 +81,22 @@ A scheduled monthly job refreshes the medicine catalogue ([catalogue](catalogue.
 When CI is unavailable (e.g. no GitHub Actions minutes), build and attach the files from a Mac with the Android SDK/NDK and the upload keystore:
 
 ```bash
-PP_KEY_PROPERTIES=~/.android/pocketpharma/key.properties npx tauri android build --apk --aab
+NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358 PP_KEY_PROPERTIES=~/.android/pocketpharma/key.properties npx tauri android build --apk --aab
 # outputs: src-tauri/gen/android/app/build/outputs/{apk/universal/release,bundle/universalRelease}/
 gh release upload vX.Y.Z PocketPharma-vX.Y.Z.apk PocketPharma-vX.Y.Z.aab
 ```
 
 `key.properties` (outside the repository) points to the keystore and its passwords. Check the result with `aapt2 dump badging` (version) and `apksigner verify --print-certs` (certificate SHA-256 `40:12:BF:48:…:98:D7:2D:DC`).
+
+Google Play rejects updates whose native libraries are not aligned on 16 KB memory pages (enforced since 1 November 2025; 1.0.4 was built locally with NDK r27 and every `libpocketpharma_lib.so` had 4 KB LOAD segments). `src-tauri/build.rs` passes `-Wl,-z,max-page-size=16384` to the linker for every Android ABI, whatever the NDK; use NDK r28 or newer anyway (pin it with `NDK_HOME`, Tauri otherwise picks any installed NDK). Check before uploading:
+
+```bash
+unzip -oq PocketPharma-vX.Y.Z.aab 'base/lib/*' -d /tmp/aab
+for f in /tmp/aab/base/lib/*/*.so; do echo "$f $(llvm-readelf -lW "$f" | awk '/LOAD/{print $NF}' | sort -u)"; done   # 0x4000 only
+zipalign -c -P 16 -v 4 universal.apk   # APK from bundletool build-apks --mode universal
+```
+
+The release workflow fails if a library of the AAB is not 16 KB aligned.
 
 Release builds are shrunk by R8. Libraries that rely on reflection need keep rules in `src-tauri/gen/android/app/proguard-rules.pro`: ML Kit and CameraX (barcode scanner) are kept there, otherwise the app crashes on the first camera frame (fixed in 1.0.2). Test the scanner on a release build (emulator with `-camera-back virtualscene`) after changing dependencies.
 
