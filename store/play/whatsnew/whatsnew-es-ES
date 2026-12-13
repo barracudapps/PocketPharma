@@ -1,7 +1,6 @@
-PocketPharma 1.0.1
-• Ficha del medicamento: existencias, caducidad, efectos adversos en lenguaje sencillo, prospecto oficial
-• Emergencias: 112, números del país, posición GPS, 16 guías de primeros auxilios
-• SMS de emergencia para personas sordas o sin voz
-• Fichas de emergencia: alergias, grupo sanguíneo, contacto
-• Nuevo icono de la app
-Nota: PocketPharma no es un producto sanitario; consulta a un profesional.
+PocketPharma 1.0.5
+• Compatible con los nuevos dispositivos Android con páginas de memoria de 16 KB
+• Medicamentos belgas: escaneo del código CNK o DataMatrix, prospecto AFMPS
+• Complementos alimenticios y parafarmacia sin conexión
+• Ficha del medicamento, emergencias 112, guías de primeros auxilios, fichas de emergencia
+Recordatorio: PocketPharma no es un producto sanitario; pide consejo a un profesional.

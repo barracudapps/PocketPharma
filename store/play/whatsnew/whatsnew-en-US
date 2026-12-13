@@ -1,7 +1,6 @@
-PocketPharma 1.0.1
-• Medicine sheet: stock, expiry, plain-language side effects, official leaflet
-• Emergency: 112, local numbers, GPS position, 16 first-aid guides
-• Emergency text message for deaf or speech-impaired people
-• Emergency cards: allergies, blood group, contact
-• New app icon
+PocketPharma 1.0.5
+• Compatible with new Android devices using 16 KB memory pages
+• Belgian medicines: scan the CNK code or DataMatrix, AFMPS leaflet
+• Offline food supplements and parapharmacy catalogue
+• Medicine sheet, 112 emergency, first-aid guides, emergency cards
 Reminder: PocketPharma is not a medical device; ask a professional for advice.

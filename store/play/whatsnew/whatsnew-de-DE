@@ -1,7 +1,6 @@
-PocketPharma 1.0.1
-• Arzneimittel-Steckbrief: Bestand, Verfall, Nebenwirkungen in einfacher Sprache, offizielle Packungsbeilage
-• Notfall: 112, Nummern des Landes, GPS-Standort, 16 Erste-Hilfe-Anleitungen
-• Notruf-SMS für gehörlose oder sprachbehinderte Menschen
-• Notfallausweise: Allergien, Blutgruppe, Kontakt
-• Neues App-Symbol
-Hinweis: PocketPharma ist kein Medizinprodukt; fragen Sie eine Fachkraft um Rat.
+PocketPharma 1.0.5
+• Kompatibel mit neuen Android-Geräten mit 16-KB-Speicherseiten
+• Belgische Arzneimittel: CNK-Code oder DataMatrix scannen, AFMPS-Beipackzettel
+• Nahrungsergänzungsmittel und Drogerieartikel offline
+• Arzneimittelblatt, Notruf 112, Erste-Hilfe-Anleitungen, Notfallkarten
+Hinweis: PocketPharma ist kein Medizinprodukt; fragen Sie eine Fachperson um Rat.
