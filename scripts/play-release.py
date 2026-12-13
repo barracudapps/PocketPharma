@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Upload a signed AAB to a Google Play track with the release notes of store/play/whatsnew/.
 
-Usage: python scripts/play-release.py <service-account.json> <app.aab> [--track production] [--draft]
+Usage: python scripts/play-release.py <service-account.json> <app.aab> [--track production] [--draft] [--dry-run]
 Needs: pip install google-auth requests
 The release replaces what is on the track (e.g. a version still in review).
 """
@@ -43,6 +43,7 @@ def main():
     ap.add_argument("aab")
     ap.add_argument("--track", default="production")
     ap.add_argument("--draft", action="store_true", help="draft release (required for draft apps)")
+    ap.add_argument("--dry-run", action="store_true", help="validate the edit, then delete it (nothing is published)")
     a = ap.parse_args()
 
     creds = service_account.Credentials.from_service_account_file(
@@ -71,6 +72,12 @@ def main():
     }
     ok(s.put(f"{API}/edits/{edit}/tracks/{a.track}", json={"track": a.track, "releases": [release]}))
     print("track", a.track, "->", release["name"], release["status"])
+    if a.dry_run:
+        v = s.post(f"{API}/edits/{edit}:validate")
+        s.delete(f"{API}/edits/{edit}")
+        ok(v)
+        print("dry run: edit validated, then deleted (nothing published)")
+        return
     r = s.post(f"{API}/edits/{edit}:commit")
     if r.status_code >= 300 and "changesNotSentForReview" in r.text:
         print("Google asks to send the changes for review from the console; committing without sending.")
