@@ -394,10 +394,10 @@ fn apply_code(
             })
         })
     };
-    if data.expiry.is_some() || !data.batch.is_empty() {
-        if learned.is_some() || catalogue_hit.is_some() {
-            msgs.push(tr_now("item.scan_filled"));
-        }
+    if (data.expiry.is_some() || !data.batch.is_empty())
+        && (learned.is_some() || catalogue_hit.is_some())
+    {
+        msgs.push(tr_now("item.scan_filled"));
     }
     if let Some(l) = learned {
         f.fill_product(&l.name, &l.ingredients, &l.strength, l.form, None, None);
