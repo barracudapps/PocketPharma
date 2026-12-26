@@ -56,7 +56,7 @@ A monthly CI job reruns the builder and opens a pull request with the refreshed 
 
 `cip13_from_gtin` returns the CIP13 when the GTIN starts with `3400` after the leading zero. `gtin_checksum_ok` validates the GS1 mod-10 digit for GTIN-8/12/13/14.
 
-Open question to verify with real packs: whether Italian boxes present the AIC in a form that pads to the same key as the AIFA data. The AIFA file does not contain EAN barcodes, so lookups by full GTIN may miss; manual search by name works.
+Italy: the AIFA file has no EAN; the Italian DataMatrix (mandatory since 2025-02-09) carries the AIC in AI 716 and the old bollino in Code 32, both looked up by AIC (see below). A plain EAN on an Italian box, if any, still misses; manual search by name works.
 
 ## GS1 DataMatrix parsing (`gs1::parse`)
 
@@ -68,9 +68,22 @@ The EU Falsified Medicines Directive (2011/62/EU) and Delegated Regulation (EU) 
 | `17` | `expiry` (YYMMDD; day `00` means last day of the month) |
 | `10` | `batch` |
 | `21` | `serial` |
-| `710`-`714` | `national_code` (DE PZN, FR, ES, BR, PT national codes) |
+| `710`-`717` | `national_code` + `national_scheme`: 710 DE PZN, 711 FR CIP, 712 ES CN, 713 BR DRN, 714 PT AIM, 715 US NDC, 716 IT AIC, 717 other |
 
 Accepted inputs: symbology identifier prefixes (`]d2`, `]C1`, `]Q3`, `]e0`), FNC1/GS (`0x1D`) separators or their text renderings (`<GS>`, `~1`), the human-readable form `(01)...(17)...(10)...`, a raw element string beginning with `01`, and plain numeric EAN/UPC/GTIN/CNK/PZN codes of up to 14 digits. Anything else is returned as `raw_text` (for example a share code in a QR, which the UI then routes to `share::decode`).
+
+Other national formats (1.1.0, `CodeKind`):
+
+| Input | Result |
+|---|---|
+| German IFA/ASC DataMatrix, ISO/IEC 15434 format 06: `[)>` RS `06` GS `9N<PPN>` GS `1T<batch>` GS `D<YYMMDD>` GS `S<serial>` RS EOT (any field order, `16D` and `8P` accepted, `]d1` prefix and `<GS>`/`<RS>`/`<EOT>` text renderings tolerated) | `IfaPpn`: PZN from the PPN (`11` + PZN + 2-digit check: ASCII codes weighted from 2, sum mod 97), batch, expiry, serial |
+| German NTIN `04150` + PZN + GS1 check, in a GS1 DataMatrix | PZN in `national_code` |
+| German PZN in Code 39 (`-` + 8 digits, or 7-digit legacy PZN), or typed `PZN 12345678` | `PznCode39`: PZN (check: digits 1-7 weighted 1-7, mod 11) |
+| Italian bollino: Code 32 (6 characters, base 32 alphabet `0-9BCDFGHJKLMNPQRSTUVWXYZ`), `A` + 9 digits, 9-digit AIC in Code 39 | `ItalianCode32`: AIC (check digit: weights 1,2,1,2…, digit sum, mod 10) |
+
+For a PZN without a GTIN, `gtin` is the NTIN built from the PZN: a stable 14-digit key in the IFA prefix `4150`, so learned German products never collide with padded CNK or AIC keys. The Italian AIC is padded to 14 digits, the key of the AIFA catalogue (this answers the former open question: AI 716, Code 32 and the 9-digit AIC all give it).
+
+The scanner reads Code 39 too (`CODE_39` in ML Kit / AVFoundation, `code_39` in the web BarcodeDetector); `bridge.js` prefixes Code 39 payloads with the AIM identifier `]A0`, so a purely numeric Code 32 is only decoded when it really comes from a Code 39 symbol.
 
 Fixed-length AIs handled: `00`, `01`, `02`, `11`-`13`, `15`-`17`, `20`; others are read until the next GS separator.
 

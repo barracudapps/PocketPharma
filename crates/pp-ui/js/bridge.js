@@ -114,7 +114,13 @@ export async function pickImage() {
 }
 
 // ------------------------------------------------------------------ barcodes
-const FORMATS_WEB = ["qr_code", "ean_13", "ean_8", "data_matrix", "code_128", "upc_a"];
+const FORMATS_WEB = ["qr_code", "ean_13", "ean_8", "data_matrix", "code_128", "code_39", "upc_a"];
+// Code 39 (PZN allemande, bollino italien) : on préfixe l'identifiant AIM « ]A0 »
+// pour que le parseur sache qu'un Code 32 purement numérique est possible.
+function withSymbology(format, value) {
+  if (value == null) return value;
+  return /^code_?39$/i.test(String(format || "")) ? "]A0" + value : value;
+}
 export function canDetectBarcodes() { return "BarcodeDetector" in window; }
 
 export async function detectBarcodeInImage(dataUrl) {
@@ -124,7 +130,7 @@ export async function detectBarcodeInImage(dataUrl) {
     const d = new BarcodeDetector({ formats: FORMATS_WEB });
     const r = await d.detect(img);
     const best = r.find((x) => x.format === "data_matrix") || r[0];
-    return best ? best.rawValue : null;
+    return best ? withSymbology(best.format, best.rawValue) : null;
   } catch (e) { console.warn(e); return null; }
 }
 
@@ -135,9 +141,9 @@ export async function scanBarcode(hint) {
       const perm = await invoke("plugin:barcode-scanner|request_permissions");
       if (perm && (perm === "denied" || perm.camera === "denied")) return null;
       const r = await invoke("plugin:barcode-scanner|scan", {
-        windowed: false, formats: ["QR_CODE", "EAN_13", "EAN_8", "DATA_MATRIX", "CODE_128", "UPC_A"],
+        windowed: false, formats: ["QR_CODE", "EAN_13", "EAN_8", "DATA_MATRIX", "CODE_128", "CODE_39", "UPC_A"],
       });
-      return r && r.content ? r.content : null;
+      return r && r.content ? withSymbology(r.format, r.content) : null;
     } catch (e) { console.warn("scan", e); return null; }
   }
   if (!canDetectBarcodes() || !navigator.mediaDevices) return "__unsupported__";
@@ -168,7 +174,7 @@ export async function scanBarcode(hint) {
         if (done) return;
         try {
           const r = await det.detect(v);
-          if (r.length) { const best = r.find((x) => x.format === "data_matrix") || r[0]; return finish(best.rawValue); }
+          if (r.length) { const best = r.find((x) => x.format === "data_matrix") || r[0]; return finish(withSymbology(best.format, best.rawValue)); }
         } catch (_) {}
         setTimeout(loop, 180);
       };

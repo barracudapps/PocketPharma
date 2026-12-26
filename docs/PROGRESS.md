@@ -15,3 +15,4 @@ Read this file first to resume the work: each step is committed and pushed.
 | 8 | Release 1.1.0 (GitHub, local copy), Play command only | todo |
 
 ## Notes
+- 2026-12-26: the owner confirms commercial use of the Midjourney images is allowed (account on the Pro plan). Write it in `THIRD_PARTY_NOTICES.md` and in the copied `PROMPTS.md` if it goes into the repo.
