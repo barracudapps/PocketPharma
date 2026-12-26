@@ -1,3 +1,19 @@
+# PocketPharma 1.1.1 — progress log
+
+1.1.1 (owner request 2026-12-26, before the Play upload): no brand names in the visuals (demo data, store captures, README, video), Today dose layout at 360 dp, Android back button, public contact address contact@barracudapps.com.
+
+| # | Step | Status |
+|---|---|---|
+| 1 | contact@barracudapps.com in play-listing.py and legal pages | done |
+| 2 | Generic names in demo.rs and README | done |
+| 3 | Today: buttons under the name when space is short | done |
+| 4 | Back button: sentinel history entry, dialogs then pages | done |
+| 5 | Store captures, README screenshots, pro screenshots, video regenerated | done |
+| 6 | Emulator FR/DE, light/dark, 360 dp; PIN and lock screen back | done |
+| 7 | Release 1.1.1 | in progress |
+
+Not regenerated (still show brands, hand-made flows): see the 1.1.1 notes below.
+
 # PocketPharma 1.1.0 — progress log
 
 Brief: `~/Documents/_tools/ops/briefs/pocketpharma_1.1_brief.md` (owner request 2026-12-26). Research: [research/pocketpharma_sources.md](research/pocketpharma_sources.md).
