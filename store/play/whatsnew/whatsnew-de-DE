@@ -1,6 +1,7 @@
-PocketPharma 1.1.0
+PocketPharma 1.1.1
 • Neue Codes: deutscher DataMatrix (PZN), italienischer Bollino (Code 32, AIC), Code 39
 • Offizielle Lieferengpässe auf dem Arzneimittelblatt (ANSM, AEMPS, FAGG), mit Datum
 • Offizieller QR-Code: „Offizielle Packungsbeilage öffnen“; andere Links nur nach Bestätigung
 • Illustrationen, kürzerer erster Start und Testlauf mit Beispieldaten
+• Zurück-Taste führt zum vorherigen Bildschirm; Tagesansicht auf schmalen Displays lesbarer
 PocketPharma ist kein Medizinprodukt.

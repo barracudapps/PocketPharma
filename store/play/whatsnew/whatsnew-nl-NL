@@ -1,6 +1,7 @@
-PocketPharma 1.1.0
+PocketPharma 1.1.1
 • Nieuwe codes: Duitse DataMatrix (PZN), Italiaanse bollino (Code 32, AIC), Code 39
 • Officiële tekorten en bevoorradingsproblemen op de fiche (ANSM, AEMPS, FAGG), met datum
 • Officiële QR-code: „Officiële bijsluiter openen”; andere links vragen bevestiging
 • Illustraties, kortere eerste start en uitproberen met voorbeeldgegevens
+• Terugknop gaat naar het vorige scherm; Vandaag-scherm beter leesbaar op smalle schermen
 PocketPharma is geen medisch hulpmiddel.
