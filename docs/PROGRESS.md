@@ -10,9 +10,11 @@
 | 4 | Back button: sentinel history entry, dialogs then pages | done |
 | 5 | Store captures, README screenshots, pro screenshots, video regenerated | done |
 | 6 | Emulator FR/DE, light/dark, 360 dp; PIN and lock screen back | done |
-| 7 | Release 1.1.1 | in progress |
+| 7 | Release 1.1.1 (tag v1.1.1, CI) | done |
 
-Not regenerated (still show brands, hand-made flows): see the 1.1.1 notes below.
+Not regenerated (hand-made flows of older versions, no script; they still show brand names):
+- `docs/assets/screenshots/`: household-after-merge, household-merge-manual, pro-send-update, share-receive-update (two-device flows); item-catalogue-search, item-catalogue-filled, item-quantity-expiry, pharmacy-first-item (official catalogue search: the product names come from the BDPM catalogue itself).
+- `docs/assets/gifs/`: add-medicine, share-pro, tour, treatment; `docs/assets/demo.gif`.
 
 # PocketPharma 1.1.0 — progress log
 
