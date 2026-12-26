@@ -1049,5 +1049,18 @@
   "sam.licence_body": "Per riconoscere i medicinali venduti in Belgio, l’app usa la banca dati ufficiale SAM (AFMPS, CBIP, INAMI, SPF Economia). La sua licenza di riutilizzo richiede che ogni utente la accetti. Queste informazioni sono generali e non sostituiscono il parere di un farmacista o di un medico.",
   "sam.licence_read": "Leggi la licenza",
   "sam.licence_accept": "Ho letto e accetto la licenza di riutilizzo della banca dati SAM.",
-  "sam.licence_enable": "Attiva i medicinali belgi"
+  "sam.licence_enable": "Attiva i medicinali belgi",
+  "scan.recognised_code": "Riconosciuto: {code}.",
+  "scan.no_open_catalogue": "Per {country} non esiste un catalogo aperto dei medicinali: PocketPharma non può trovare il nome da sola.",
+  "scan.type_name": "Inserisci il nome una volta: verrà ricordato per la prossima scansione.",
+  "scan.official_qr": "Codice QR ufficiale ({agency}).",
+  "scan.official_host": "Apre {host} nel browser.",
+  "scan.open_official": "Apri il foglio illustrativo ufficiale",
+  "scan.other_url_title": "Questo codice QR porta a un sito web.",
+  "scan.other_url_body": "Non è un sito ufficiale dei medicinali noto a PocketPharma. Aprilo solo se ti fidi: un codice QR può portare a una pagina falsa.",
+  "scan.other_url_open": "Apri nel browser",
+  "scan.other_url_confirm": "Aprire {url} nel browser?",
+  "links.title": "Cerca questo codice sul sito di una farmacia",
+  "links.warning": "Sito commerciale di terzi, non affiliato a PocketPharma. Viene inviato solo il codice {code}, quando tocchi il link, e la pagina si apre nel browser.",
+  "links.search_on": "Cerca su {site}"
 }

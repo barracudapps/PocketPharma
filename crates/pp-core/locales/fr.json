@@ -1049,5 +1049,18 @@
   "sam.licence_body": "Pour reconnaître les médicaments vendus en Belgique, l’app utilise la base officielle SAM (AFMPS, CBIP, INAMI, SPF Économie). Sa licence de réutilisation demande que chaque utilisateur l’accepte. Ces informations sont générales et ne remplacent pas l’avis d’un pharmacien ou d’un médecin.",
   "sam.licence_read": "Lire la licence",
   "sam.licence_accept": "J’ai lu et j’accepte la licence de réutilisation de la base SAM.",
-  "sam.licence_enable": "Activer les médicaments belges"
+  "sam.licence_enable": "Activer les médicaments belges",
+  "scan.recognised_code": "Reconnu : {code}.",
+  "scan.no_open_catalogue": "Il n’existe pas de catalogue ouvert des médicaments pour {country} : PocketPharma ne peut pas trouver le nom seul.",
+  "scan.type_name": "Saisissez le nom une fois : il sera retenu pour le prochain scan.",
+  "scan.official_qr": "Code QR officiel ({agency}).",
+  "scan.official_host": "Ouvre {host} dans votre navigateur.",
+  "scan.open_official": "Ouvrir la notice officielle",
+  "scan.other_url_title": "Ce code QR mène à un site web.",
+  "scan.other_url_body": "Ce n’est pas un site officiel des médicaments connu de PocketPharma. Ne l’ouvrez que si vous lui faites confiance : un code QR peut mener à une fausse page.",
+  "scan.other_url_open": "Ouvrir dans le navigateur",
+  "scan.other_url_confirm": "Ouvrir {url} dans votre navigateur ?",
+  "links.title": "Chercher ce code sur un site de pharmacie",
+  "links.warning": "Site commercial tiers, sans lien avec PocketPharma. Seul le code {code} est envoyé, quand vous touchez le lien, et la page s’ouvre dans votre navigateur.",
+  "links.search_on": "Chercher sur {site}"
 }

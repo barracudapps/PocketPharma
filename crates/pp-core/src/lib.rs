@@ -9,6 +9,7 @@ pub mod firstaid;
 pub mod gs1;
 pub mod i18n;
 pub mod kb;
+pub mod links;
 pub mod merge;
 pub mod model;
 pub mod offlookup;

@@ -1049,5 +1049,18 @@
   "sam.licence_body": "Om geneesmiddelen uit Belgische apotheken te herkennen, gebruikt de app de officiële SAM-databank (FAGG, BCFI, RIZIV, FOD Economie). De hergebruikslicentie vraagt dat elke gebruiker ze aanvaardt. Deze informatie is algemeen en vervangt het advies van een apotheker of arts niet.",
   "sam.licence_read": "Licentie lezen",
   "sam.licence_accept": "Ik heb de hergebruikslicentie van de SAM-databank gelezen en aanvaard ze.",
-  "sam.licence_enable": "Belgische geneesmiddelen inschakelen"
+  "sam.licence_enable": "Belgische geneesmiddelen inschakelen",
+  "scan.recognised_code": "Herkend: {code}.",
+  "scan.no_open_catalogue": "Er is geen open geneesmiddelencatalogus voor {country}: PocketPharma kan de naam niet zelf vinden.",
+  "scan.type_name": "Typ de naam één keer: hij wordt onthouden voor de volgende scan.",
+  "scan.official_qr": "Officiële QR-code ({agency}).",
+  "scan.official_host": "Opent {host} in uw browser.",
+  "scan.open_official": "Officiële bijsluiter openen",
+  "scan.other_url_title": "Deze QR-code verwijst naar een website.",
+  "scan.other_url_body": "Het is geen officiële geneesmiddelensite die PocketPharma kent. Open hem alleen als u hem vertrouwt: een QR-code kan naar een valse pagina leiden.",
+  "scan.other_url_open": "Openen in de browser",
+  "scan.other_url_confirm": "{url} openen in uw browser?",
+  "links.title": "Deze code zoeken op een apotheekwebsite",
+  "links.warning": "Commerciële site van derden, niet verbonden met PocketPharma. Alleen de code {code} wordt verstuurd, wanneer u op de link tikt, en de pagina opent in uw browser.",
+  "links.search_on": "Zoeken op {site}"
 }

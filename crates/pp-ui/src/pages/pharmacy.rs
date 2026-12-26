@@ -10,7 +10,9 @@ use crate::components::{
     parse_f64, Confirm, Empty, FormArt, Icon, Modal, PageHeader, SamCredit, SamLicenceCard,
     TextArea, TextField, Toggle,
 };
+use crate::pages::codes::{recognised_message, ScanExtra, ScanExtraCard};
 use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, trf_now, Page};
+use pp_core::links::{Deduced, QrTarget};
 
 #[derive(Clone, Copy, PartialEq)]
 enum Filter {
@@ -308,11 +310,59 @@ impl Form {
 }
 
 /// Apply a scanned/typed code to the form. Returns a message to show.
-fn apply_code(f: Form, code: &str, miss: RwSignal<Option<String>>) -> String {
+/// `extra` receives what the form cannot hold: official QR, other URL, links.
+fn apply_code(
+    f: Form,
+    code: &str,
+    miss: RwSignal<Option<String>>,
+    extra: RwSignal<ScanExtra>,
+) -> String {
     let st = state();
     let data = pp_core::gs1::parse(code);
-    if data.raw_text.is_some() {
-        return tr_now("scan.not_medicine");
+    extra.set(ScanExtra::default());
+    let country = st.vault.with_untracked(|v| {
+        v.as_ref()
+            .map(|v| v.settings.country.clone())
+            .unwrap_or_default()
+    });
+    if let Some(raw) = &data.raw_text {
+        let target = pp_core::links::classify_qr(raw);
+        extra.set(ScanExtra::from_qr(&target));
+        return match target {
+            QrTarget::Official { host, deduced, .. } => {
+                let mut msg = trf_now("scan.official_qr", &[("agency", host.agency)]);
+                // Rattache le médicament quand l'URL le désigne (GTIN ou notice).
+                let found = deduced.and_then(|d| {
+                    st.catalogue.with_untracked(|c| {
+                        let c = c.as_ref()?;
+                        match d {
+                            Deduced::Gtin(g) => c.by_code(&g).cloned(),
+                            Deduced::Leaflet(id) => c.by_leaflet(host.country, &id).cloned(),
+                        }
+                    })
+                });
+                if let Some(p) = found {
+                    if f.name.get_untracked().trim().is_empty() {
+                        f.fill_product(
+                            &p.name,
+                            &p.ingredients,
+                            &p.strength,
+                            p.form,
+                            p.strength_mg,
+                            Some(p.prescription_only),
+                        );
+                        f.gtin.set(p.gtin.clone());
+                    }
+                    msg = format!(
+                        "{msg} {}",
+                        trf_now("item.catalogue_found", &[("name", &p.name)])
+                    );
+                }
+                msg
+            }
+            QrTarget::OtherUrl(_) => tr_now("scan.other_url_title"),
+            QrTarget::NotUrl => tr_now("scan.not_medicine"),
+        };
     }
     f.gtin.set(data.gtin.clone());
     let mut msgs = vec![];
@@ -325,27 +375,34 @@ fn apply_code(f: Form, code: &str, miss: RwSignal<Option<String>>) -> String {
     if !data.serial.is_empty() {
         f.serial.set(data.serial.clone());
     }
-    if data.expiry.is_some() || !data.batch.is_empty() {
-        msgs.push(tr_now("item.scan_filled"));
-    }
     let learned = st.vault.with_untracked(|v| {
         v.as_ref()
             .and_then(|v| v.learned_product(&data.gtin).cloned())
     });
+    let catalogue_hit = if learned.is_some() {
+        None
+    } else {
+        st.catalogue.with_untracked(|c| {
+            c.as_ref().and_then(|c| {
+                c.by_code(&data.gtin)
+                    .or_else(|| {
+                        (!data.national_code.is_empty())
+                            .then(|| c.by_code(&data.national_code))
+                            .flatten()
+                    })
+                    .cloned()
+            })
+        })
+    };
+    if data.expiry.is_some() || !data.batch.is_empty() {
+        if learned.is_some() || catalogue_hit.is_some() {
+            msgs.push(tr_now("item.scan_filled"));
+        }
+    }
     if let Some(l) = learned {
         f.fill_product(&l.name, &l.ingredients, &l.strength, l.form, None, None);
         msgs.push(trf_now("item.learned_found", &[("name", &l.name)]));
-    } else if let Some(p) = st.catalogue.with_untracked(|c| {
-        c.as_ref().and_then(|c| {
-            c.by_code(&data.gtin)
-                .or_else(|| {
-                    (!data.national_code.is_empty())
-                        .then(|| c.by_code(&data.national_code))
-                        .flatten()
-                })
-                .cloned()
-        })
-    }) {
+    } else if let Some(p) = catalogue_hit {
         f.fill_product(
             &p.name,
             &p.ingredients,
@@ -356,10 +413,23 @@ fn apply_code(f: Form, code: &str, miss: RwSignal<Option<String>>) -> String {
         );
         msgs.push(trf_now("item.catalogue_found", &[("name", &p.name)]));
     } else {
-        msgs.push(trf_now(
-            "item.catalogue_not_found",
-            &[("code", code.trim())],
-        ));
+        // Code allemand, portugais, néerlandais… : dire ce qui a été reconnu.
+        match recognised_message(&data, &country) {
+            Some(m) => {
+                msgs.push(m);
+                msgs.push(tr_now("scan.type_name"));
+            }
+            None => {
+                if data.expiry.is_some() || !data.batch.is_empty() {
+                    msgs.push(tr_now("item.scan_filled"));
+                }
+                msgs.push(trf_now(
+                    "item.catalogue_not_found",
+                    &[("code", code.trim())],
+                ))
+            }
+        }
+        extra.set(ScanExtra::default().with_links(&country, &data));
         // Offer the optional online look-up (consent handled by the page).
         if let Some(ean) = pp_core::offlookup::ean13(&data.gtin) {
             miss.set(Some(ean));
@@ -389,10 +459,11 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
 
     // Code not found offline: EAN-13 to look up online (opt-in).
     let miss: RwSignal<Option<String>> = RwSignal::new(None);
+    let extra: RwSignal<ScanExtra> = RwSignal::new(ScanExtra::default());
     let do_scan = move || {
         spawn_local(async move {
             match bridge::scan_barcode(&tr_now("scan.pointing")).await {
-                Scan::Code(c) => info.set(apply_code(f, &c, miss)),
+                Scan::Code(c) => info.set(apply_code(f, &c, miss, extra)),
                 Scan::Unsupported => info.set(tr_now("scan.unsupported")),
                 Scan::Cancelled => {}
             }
@@ -400,7 +471,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
     };
     match scan.as_deref() {
         Some("") => do_scan(),
-        Some(code) => info.set(apply_code(f, code, miss)),
+        Some(code) => info.set(apply_code(f, code, miss, extra)),
         None => {}
     }
 
@@ -441,7 +512,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 info.set(format!(
                     "{} {}",
                     tr_now("item.barcode_in_photo"),
-                    apply_code(f, &code, miss)
+                    apply_code(f, &code, miss, extra)
                 ));
             } else if back {
                 info.set(tr_now("item.no_barcode_in_photo"));
@@ -645,6 +716,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 <Show when=move || !info.get().is_empty()>
                     <p class="info-box" role="status">{move || info.get()}</p>
                 </Show>
+                <ScanExtraCard extra=extra/>
 
                 <Show when=move || lookup_busy.get()>
                     <p class="muted small" role="status">{move || tr("item.lookup_busy")}</p>

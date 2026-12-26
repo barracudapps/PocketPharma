@@ -130,6 +130,12 @@ pub fn ItemPage(id: String) -> impl IntoView {
                         <SideEffectsCard item=it.clone()/>
                         <TreatmentsCard item=it.clone() unit=unit.clone()/>
                         <DetailsCard item=it.clone()/>
+                        {
+                            // Liens texte « chercher ce code sur… » (sites du pays choisi).
+                            let country = st.vault.with_untracked(|v| v.as_ref().map(|v| v.settings.country.clone()).unwrap_or_default());
+                            let links = crate::pages::codes::pharmacy_links(&country, &pp_core::gs1::parse(&it.gtin));
+                            (!it.gtin.is_empty() && !links.is_empty()).then(|| view! { <crate::pages::codes::PharmacyLinks links=links/> })
+                        }
                         {crate::components::is_sam_product(&it.gtin).then(|| view! { <SamCredit/> })}
                         <div class="row gap wrap">
                             <button class="btn btn-primary grow-btn" type="button"

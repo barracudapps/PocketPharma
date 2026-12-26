@@ -401,6 +401,24 @@ impl Catalogue {
         self.by_gtin.get(&g).map(|i| &self.products[*i])
     }
 
+    /// Produit dont l'identifiant de notice officielle est `id`, dans le pays
+    /// `country` (QR officiel d'une boîte). Belgique : `id` peut être l'un des
+    /// deux fichiers `FR/NL`. Parcours linéaire : appelé une fois par scan.
+    pub fn by_leaflet(&self, country: &str, id: &str) -> Option<&Product> {
+        let id = id.trim();
+        if id.is_empty() {
+            return None;
+        }
+        self.products.iter().find(|p| {
+            p.country.eq_ignore_ascii_case(country)
+                && (p.leaflet.eq_ignore_ascii_case(id)
+                    || (p.country == "BE"
+                        && p.leaflet
+                            .split('/')
+                            .any(|half| half.eq_ignore_ascii_case(id))))
+        })
+    }
+
     pub fn search(&self, query: &str, limit: usize) -> Vec<&Product> {
         let q = fold(query);
         if q.len() < 2 {
@@ -480,6 +498,12 @@ mod tests {
             assert_eq!(p.gtin, "05407010890013");
         }
         assert_eq!(c.search("dafalgan", 5).len(), 1);
+        // QR officiel AFMPS : l'un ou l'autre fichier de notice retrouve le produit.
+        for id in ["655e0962e524702e9be5174e", "655E0957E524702E9BE51746"] {
+            assert_eq!(c.by_leaflet("BE", id).unwrap().gtin, "05407010890013");
+        }
+        assert!(c.by_leaflet("FR", "655e0962e524702e9be5174e").is_none());
+        assert!(c.by_leaflet("BE", "").is_none());
     }
 
     #[test]

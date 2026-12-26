@@ -1049,5 +1049,18 @@
   "sam.licence_body": "To recognise medicines sold in Belgium, the app uses the official SAM database (FAMHP, BCFI/CBIP, NIHDI, FPS Economy). Its reuse licence requires every user to accept it. This information is general and does not replace the advice of a pharmacist or doctor.",
   "sam.licence_read": "Read the licence",
   "sam.licence_accept": "I have read and accept the SAM database reuse licence.",
-  "sam.licence_enable": "Enable Belgian medicines"
+  "sam.licence_enable": "Enable Belgian medicines",
+  "scan.recognised_code": "Recognised: {code}.",
+  "scan.no_open_catalogue": "There is no open medicines catalogue for {country}, so PocketPharma cannot find the name by itself.",
+  "scan.type_name": "Type the name once: it will be remembered for the next scan.",
+  "scan.official_qr": "Official QR code ({agency}).",
+  "scan.official_host": "Opens {host} in your browser.",
+  "scan.open_official": "Open the official leaflet",
+  "scan.other_url_title": "This QR code leads to a website.",
+  "scan.other_url_body": "It is not an official medicines site that PocketPharma knows. Open it only if you trust it: a QR code can lead to a fake page.",
+  "scan.other_url_open": "Open in the browser",
+  "scan.other_url_confirm": "Open {url} in your browser?",
+  "links.title": "Search this code on a pharmacy website",
+  "links.warning": "Third-party commercial site, not affiliated with PocketPharma. Only the code {code} is sent, when you tap the link, and the page opens in your browser.",
+  "links.search_on": "Search on {site}"
 }

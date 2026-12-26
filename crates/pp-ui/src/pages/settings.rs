@@ -12,7 +12,7 @@ use crate::state::{now, sleep_ms, state, tr, tr_now, trf, Page};
 
 const COUNTRIES: [&str; 10] = ["BE", "FR", "NL", "LU", "DE", "AT", "IT", "PT", "ES", "CH"];
 
-fn country_name(c: &str) -> &'static str {
+pub(crate) fn country_name(c: &str) -> &'static str {
     match c {
         "BE" => "Belgique / België",
         "FR" => "France",
