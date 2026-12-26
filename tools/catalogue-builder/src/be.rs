@@ -208,6 +208,7 @@ fn finish(a: Amp) -> (usize, Vec<Row>) {
             form_text: format!("{} {}", a.form_fr, a.form_nl),
             rx: is_rx(&p.modus),
             leaflet,
+            supply: String::new(),
         });
     }
     (read, rows)

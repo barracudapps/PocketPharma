@@ -92,6 +92,10 @@ fn fetch(url: &str, cache: &Path, name: &str) -> Result<PathBuf, String> {
     Ok(path)
 }
 
+fn as_date(date: &str) -> chrono::NaiveDate {
+    chrono::NaiveDate::parse_from_str(date, "%Y-%m-%d").unwrap_or_default()
+}
+
 struct Output {
     country: &'static str,
     built: Built,
@@ -106,9 +110,23 @@ fn build_fr(cache: &Path, date: &str) -> Result<Output, String> {
         let p = fetch(&format!("{}{f}", fr::BASE), cache, &format!("fr_{f}"))?;
         data.push(fs::read(p).map_err(|e| e.to_string())?);
     }
-    let (rows, read) = fr::parse(&data[0], &data[1], &data[2], &data[3]);
+    let (mut rows, read) = fr::parse(&data[0], &data[1], &data[2], &data[3]);
     if rows.is_empty() {
         return Err("no rows parsed (format changed?)".into());
+    }
+    // Ruptures et tensions : facultatif, le catalogue reste utilisable sans.
+    match fetch(
+        &format!("{}{}", fr::BASE, fr::DISPO_FILE),
+        cache,
+        &format!("fr_{}", fr::DISPO_FILE),
+    )
+    .and_then(|p| fs::read(p).map_err(|e| e.to_string()))
+    {
+        Ok(bytes) => {
+            let n = fr::apply_supply(&mut rows, &bytes, as_date(date));
+            println!("  supply  {n} BDPM availability lines");
+        }
+        Err(e) => eprintln!("  WARNING no BDPM availability data: {e}"),
     }
     Ok(Output {
         country: "FR",
@@ -117,6 +135,29 @@ fn build_fr(cache: &Path, date: &str) -> Result<Output, String> {
         licence: fr::LICENCE,
         licence_url: fr::LICENCE_URL,
     })
+}
+
+/// Toutes les pages de CIMA `psuministro` (200 entrées par page).
+fn fetch_psuministro(cache: &Path) -> Result<Vec<serde_json::Value>, String> {
+    let mut pages = Vec::new();
+    let mut seen = 0usize;
+    for n in 1..=50 {
+        let p = fetch(
+            &format!("{}?pagina={n}", es::PSUM_URL),
+            cache,
+            &format!("es_psuministro_{n}.json"),
+        )?;
+        let v: serde_json::Value = serde_json::from_slice(&fs::read(p).map_err(|e| e.to_string())?)
+            .map_err(|e| format!("psuministro page {n}: {e}"))?;
+        let total = v["totalFilas"].as_u64().unwrap_or(0) as usize;
+        let got = v["resultados"].as_array().map_or(0, |a| a.len());
+        seen += got;
+        pages.push(v);
+        if got == 0 || seen >= total {
+            return Ok(pages);
+        }
+    }
+    Err("psuministro: too many pages".into())
 }
 
 fn build_es(cache: &Path, date: &str) -> Result<Output, String> {
@@ -142,9 +183,17 @@ fn build_es(cache: &Path, date: &str) -> Result<Output, String> {
     let z = zip
         .by_name("Prescripcion.xml")
         .map_err(|e| format!("Prescripcion.xml: {e}"))?;
-    let (rows, read, listing) = es::parse(BufReader::with_capacity(1 << 20, z), &pas, &forms)?;
+    let (mut rows, read, listing) = es::parse(BufReader::with_capacity(1 << 20, z), &pas, &forms)?;
     if rows.is_empty() {
         return Err("no rows parsed (format changed?)".into());
+    }
+    // Problèmes d'approvisionnement : facultatif, le catalogue reste utilisable sans.
+    match fetch_psuministro(cache) {
+        Ok(pages) => {
+            let n = es::apply_supply(&mut rows, &pages, as_date(date));
+            println!("  supply  {n} active AEMPS supply problems");
+        }
+        Err(e) => eprintln!("  WARNING no AEMPS supply data: {e}"),
     }
     let listing = if listing.is_empty() {
         date.to_string()
@@ -288,12 +337,13 @@ fn main() {
                 fs::write(args.out.join(&file), &z).expect("cannot write catalogue");
                 let s = &o.built.stats;
                 println!(
-                    "  packs read {} | kept {} | rx {} | with strength_mg {} | with leaflet {} | {} -> {} bytes",
+                    "  packs read {} | kept {} | rx {} | with strength_mg {} | with leaflet {} | with supply {} | {} -> {} bytes",
                     s.read,
                     s.kept,
                     s.rx,
                     s.with_strength_mg,
                     s.with_leaflet,
+                    s.with_supply,
                     o.built.tsv.len(),
                     z.len()
                 );

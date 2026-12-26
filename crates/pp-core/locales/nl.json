@@ -1062,5 +1062,16 @@
   "scan.other_url_confirm": "{url} openen in uw browser?",
   "links.title": "Deze code zoeken op een apotheekwebsite",
   "links.warning": "Commerciële site van derden, niet verbonden met PocketPharma. Alleen de code {code} wordt verstuurd, wanneer u op de link tikt, en de pagina opent in uw browser.",
-  "links.search_on": "Zoeken op {site}"
+  "links.search_on": "Zoeken op {site}",
+  "supply.title": "Beschikbaarheid",
+  "supply.shortage": "Niet op voorraad (tekort)",
+  "supply.tension": "Beperkte bevoorrading",
+  "supply.stopped": "Niet meer in de handel",
+  "supply.restored": "Opnieuw beschikbaar",
+  "supply.problem": "Bevoorradingsprobleem gemeld",
+  "supply.since": "sinds {date}",
+  "supply.until": "verwacht tot {date}",
+  "supply.as_of": "Bron: {source}, gegevens van {date}. Uw apotheker kent de actuele situatie.",
+  "supply.agency_note": "Opmerking van het agentschap (zoals gepubliceerd): {note}",
+  "supply.official_page": "Officiële pagina van het agentschap"
 }

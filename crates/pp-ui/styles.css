@@ -364,3 +364,4 @@ body:has(.onboarding) { padding-bottom: 0; }
 .plain-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .link-btn { background: none; border: 0; padding: 6px 0; color: var(--primary); text-decoration: underline; font: inherit; cursor: pointer; text-align: left; min-height: 44px; }
 .official-qr { border-left: 4px solid var(--ok, var(--primary)); }
+.warn-card { border-left: 4px solid var(--warn); background: var(--warn-soft); }

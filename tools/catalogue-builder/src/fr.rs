@@ -7,6 +7,8 @@ pub const SOURCE: &str = "ANSM – Base de données publique des médicaments";
 pub const LICENCE: &str = "Licence Ouverte / Open Licence (Etalab 1.0)";
 pub const LICENCE_URL: &str = "https://github.com/etalab/licence-ouverte/blob/master/LO.md";
 pub const BASE: &str = "https://base-donnees-publique.medicaments.gouv.fr/download/file/";
+/// Ruptures et tensions d'approvisionnement (même licence, mis à jour en continu).
+pub const DISPO_FILE: &str = "CIS_CIP_Dispo_Spec.txt";
 pub const FILES: [&str; 4] = [
     "CIS_bdpm.txt",
     "CIS_CIP_bdpm.txt",
@@ -117,9 +119,78 @@ pub fn parse(cis: &[u8], cip: &[u8], compo: &[u8], cpd: &[u8]) -> (Vec<Row>, usi
             form_text: form.clone(),
             rx: rx.contains(&c[0]),
             leaflet: c[0].clone(),
+            supply: String::new(),
         });
     }
     (rows, read)
+}
+
+fn fr_date(d: &str) -> Option<chrono::NaiveDate> {
+    chrono::NaiveDate::parse_from_str(d.trim(), "%d/%m/%Y").ok()
+}
+
+/// Ajoute le statut d'approvisionnement de `CIS_CIP_Dispo_Spec` aux lignes :
+/// colonnes CIS, CIP13 (vide = toutes les présentations), code statut
+/// (1 rupture, 2 tension, 3 arrêt, 4 remise à disposition), libellé, date de
+/// début, date de mise à jour, date de remise à disposition, lien ANSM.
+/// Une ligne propre au CIP13 l'emporte ; sinon la plus récemment mise à jour.
+/// Retourne le nombre de lignes du fichier lues.
+pub fn apply_supply(rows: &mut [Row], dispo: &[u8], as_of: chrono::NaiveDate) -> usize {
+    use pp_core::catalogue::{Supply, SupplyStatus};
+    // clé (CIS ou CIP13) -> (propre au CIP, date MAJ, statut)
+    let mut by_key: HashMap<String, (bool, Option<chrono::NaiveDate>, Supply)> = HashMap::new();
+    let mut read = 0;
+    for c in lines(dispo) {
+        if c.len() < 8 {
+            continue;
+        }
+        let status = match c[2].as_str() {
+            "1" => SupplyStatus::Shortage,
+            "2" => SupplyStatus::Tension,
+            "3" => SupplyStatus::Stopped,
+            "4" => SupplyStatus::Restored,
+            _ => continue,
+        };
+        read += 1;
+        let since = if status == SupplyStatus::Restored {
+            fr_date(&c[6]).or_else(|| fr_date(&c[4]))
+        } else {
+            fr_date(&c[4])
+        };
+        let url = if c[7].starts_with("https://ansm.sante.fr/") {
+            c[7].clone()
+        } else {
+            String::new()
+        };
+        let supply = Supply {
+            status,
+            since,
+            until: None,
+            as_of: Some(as_of),
+            note: url,
+        };
+        let cip = c[1].trim();
+        let (key, specific) = if cip.len() == 13 {
+            (format!("0{cip}"), true)
+        } else {
+            (c[0].clone(), false)
+        };
+        let updated = fr_date(&c[5]);
+        let better = match by_key.get(&key) {
+            None => true,
+            Some((_, u, _)) => updated > *u,
+        };
+        if better {
+            by_key.insert(key, (specific, updated, supply));
+        }
+    }
+    for r in rows.iter_mut() {
+        let hit = by_key.get(&r.gtin14).or_else(|| by_key.get(&r.leaflet));
+        if let Some((_, _, s)) = hit {
+            r.supply = s.to_field();
+        }
+    }
+    read
 }
 
 #[cfg(test)]
@@ -153,6 +224,44 @@ mod tests {
         assert_eq!(rows[0].strength, "1000 mg");
         assert!(!rows[0].rx);
         assert!(rows[1].rx);
+    }
+
+    #[test]
+    fn supply_from_dispo_spec() {
+        let mut rows = vec![
+            Row {
+                gtin14: "03400930000019".into(),
+                leaflet: "61266250".into(),
+                ..Default::default()
+            },
+            Row {
+                gtin14: "03400930000026".into(),
+                leaflet: "61266250".into(),
+                ..Default::default()
+            },
+            Row {
+                gtin14: "03400930000033".into(),
+                leaflet: "60000001".into(),
+                ..Default::default()
+            },
+        ];
+        // Extrait réel (format du 2026-12-26), CIS et CIP remplacés.
+        let dispo = "61266250\t\t2\tTension d'approvisionnement\t22/12/2026\t22/12/2026\t\thttps://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/x\r\n\
+                     61266250\t3400930000026\t1\tRupture de stock\t01/12/2026\t02/12/2026\t\thttps://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/y\r\n\
+                     60000001\t\t4\tRemise \u{e0} disposition\t11/12/2026\t16/12/2026\t15/12/2026\thttp://evil.example/\r\n";
+        let as_of = chrono::NaiveDate::from_ymd_opt(2026, 12, 26).unwrap();
+        // Fichier en Windows-1252, comme celui de la BDPM.
+        let bytes: Vec<u8> = dispo.chars().map(|c| c as u32 as u8).collect();
+        assert_eq!(apply_supply(&mut rows, &bytes, as_of), 3);
+        assert_eq!(rows[0].supply, "T|2026-12-22||2026-12-26|https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/x");
+        assert!(
+            rows[1].supply.starts_with("R|2026-12-01|"),
+            "the CIP-specific line wins"
+        );
+        assert_eq!(
+            rows[2].supply, "D|2026-12-15||2026-12-26|",
+            "restored: date of return, no non-ANSM link"
+        );
     }
 
     #[test]

@@ -3,7 +3,7 @@
 use pp_core::catalogue::{form_code, guess_form, parse_strength_mg};
 use std::collections::HashSet;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Row {
     /// 14-digit GTIN (or zero-padded national code, see the Italian source). Belgium lists
     /// several codes of one pack separated by commas (GTIN, then CNKs): the catalogue indexes
@@ -17,6 +17,8 @@ pub struct Row {
     pub rx: bool,
     /// Patient leaflet identifier (see `pp_core::catalogue::leaflet_url`), may be empty.
     pub leaflet: String,
+    /// Official supply status (`pp_core::catalogue::Supply::to_field`), may be empty.
+    pub supply: String,
 }
 
 #[derive(Debug, Default)]
@@ -26,6 +28,7 @@ pub struct Stats {
     pub rx: usize,
     pub with_strength_mg: usize,
     pub with_leaflet: usize,
+    pub with_supply: usize,
 }
 
 pub struct Built {
@@ -54,8 +57,9 @@ pub fn norm_strength(s: &str) -> String {
     format!("{trimmed}{rest}")
 }
 
-/// Catalogue format: 2 = trailing `leaflet` column and `| country XX` in the header.
-pub const FORMAT: u32 = 2;
+/// Catalogue format: 2 = trailing `leaflet` column and `| country XX` in the header;
+/// 3 = trailing `supply` column (official supply status).
+pub const FORMAT: u32 = 3;
 
 /// Build the TSV text (header + one line per unique-GTIN row).
 pub fn build_tsv(
@@ -93,7 +97,7 @@ pub fn build_tsv(
         let mg = parse_strength_mg(&r.strength);
         let mg_s = mg.map(|v| format!("{v}")).unwrap_or_default();
         body.push_str(&format!(
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
             codes.join(","),
             clean(&r.name),
             ingredients.join(";"),
@@ -101,9 +105,11 @@ pub fn build_tsv(
             form_code(guess_form(&r.form_text)),
             if r.rx { 1 } else { 0 },
             mg_s,
-            clean(&r.leaflet)
+            clean(&r.leaflet),
+            r.supply.replace(['\t', '\n', '\r'], " ")
         ));
         stats.with_leaflet += !r.leaflet.trim().is_empty() as usize;
+        stats.with_supply += !r.supply.is_empty() as usize;
         stats.kept += 1;
         stats.rx += r.rx as usize;
         stats.with_strength_mg += mg.is_some() as usize;
@@ -172,6 +178,7 @@ mod tests {
                 form_text: "comprimé".into(),
                 rx: false,
                 leaflet: "61266250".into(),
+                supply: String::new(),
             },
             Row {
                 gtin14: "03400930000019".into(),
@@ -181,6 +188,7 @@ mod tests {
                 form_text: "".into(),
                 rx: false,
                 leaflet: String::new(),
+                supply: String::new(),
             },
             Row {
                 gtin14: "08470007127296".into(),
@@ -190,6 +198,7 @@ mod tests {
                 form_text: "COMPRIMIDO".into(),
                 rx: true,
                 leaflet: String::new(),
+                supply: String::new(),
             },
         ];
         let b = build_tsv(rows, 3, "Src", "Lic", "2026-01-01", "FR");

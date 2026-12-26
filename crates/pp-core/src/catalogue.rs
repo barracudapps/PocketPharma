@@ -9,6 +9,9 @@
 //! of the official patient leaflet, see [`leaflet_url`]:
 //! FR = CIS code, ES = CIMA `nregistro`, IT = `<codice SIS>/<AIC6>`, BE = `<FR file id>/<NL file id>`.
 //!
+//! `supply` (format 3, optional) is the official supply status of the pack, see [`Supply`]:
+//! FR = BDPM `CIS_CIP_Dispo_Spec`, ES = AEMPS CIMA `psuministro`.
+//!
 //! The first column may list several codes of one product separated by commas (Belgium: GTIN-14,
 //! then the CNK codes left-padded to 14 digits); each one is a lookup key and `Product::gtin`
 //! is the first.
@@ -30,6 +33,114 @@ pub struct Product {
     pub leaflet: String,
     /// ISO country of the catalogue the product comes from ("FR", "ES", "IT", "BE"; "" if unknown).
     pub country: &'static str,
+    /// Official supply status (shortage, tension…), when the agency lists one.
+    pub supply: Option<Supply>,
+}
+
+/// Statut d'approvisionnement publié par l'autorité du pays.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SupplyStatus {
+    /// FR « Rupture de stock » (code 1).
+    Shortage,
+    /// FR « Tension d'approvisionnement » (code 2).
+    Tension,
+    /// FR « Arrêt de commercialisation » (code 3).
+    Stopped,
+    /// FR « Remise à disposition » (code 4).
+    Restored,
+    /// ES : problème d'approvisionnement signalé à l'AEMPS (CIMA `psuministro`).
+    Problem,
+}
+
+impl SupplyStatus {
+    pub fn letter(self) -> char {
+        match self {
+            Self::Shortage => 'R',
+            Self::Tension => 'T',
+            Self::Stopped => 'A',
+            Self::Restored => 'D',
+            Self::Problem => 'P',
+        }
+    }
+    pub fn from_letter(c: &str) -> Option<Self> {
+        Some(match c {
+            "R" => Self::Shortage,
+            "T" => Self::Tension,
+            "A" => Self::Stopped,
+            "D" => Self::Restored,
+            "P" => Self::Problem,
+            _ => return None,
+        })
+    }
+    /// i18n key of the status label.
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Shortage => "supply.shortage",
+            Self::Tension => "supply.tension",
+            Self::Stopped => "supply.stopped",
+            Self::Restored => "supply.restored",
+            Self::Problem => "supply.problem",
+        }
+    }
+}
+
+/// Colonne `supply` : `statut|depuis|jusqu'au|données du|note`, dates AAAA-MM-JJ
+/// (vides si inconnues). `note` = page officielle (FR, ANSM) ou observation de l'AEMPS (ES).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Supply {
+    pub status: SupplyStatus,
+    pub since: Option<chrono::NaiveDate>,
+    pub until: Option<chrono::NaiveDate>,
+    /// Date des données de l'autorité (date de construction du catalogue).
+    pub as_of: Option<chrono::NaiveDate>,
+    pub note: String,
+}
+
+impl Supply {
+    pub fn parse(s: &str) -> Option<Self> {
+        let mut f = s.trim().splitn(5, '|');
+        let status = SupplyStatus::from_letter(f.next()?)?;
+        let date = |x: Option<&str>| {
+            x.and_then(|d| chrono::NaiveDate::parse_from_str(d.trim(), "%Y-%m-%d").ok())
+        };
+        Some(Self {
+            status,
+            since: date(f.next()),
+            until: date(f.next()),
+            as_of: date(f.next()),
+            note: f.next().unwrap_or_default().trim().to_string(),
+        })
+    }
+
+    pub fn to_field(&self) -> String {
+        let d = |x: Option<chrono::NaiveDate>| x.map(|d| d.to_string()).unwrap_or_default();
+        let note: String = self
+            .note
+            .chars()
+            .map(|c| {
+                if matches!(c, '\t' | '\n' | '\r') {
+                    ' '
+                } else {
+                    c
+                }
+            })
+            .collect();
+        format!(
+            "{}|{}|{}|{}|{}",
+            self.status.letter(),
+            d(self.since),
+            d(self.until),
+            d(self.as_of),
+            note.trim()
+        )
+    }
+
+    /// Lien officiel à ouvrir (page ANSM), seulement s'il est en `https` sur un
+    /// domaine de l'autorité.
+    pub fn official_url(&self) -> Option<&str> {
+        let n = self.note.as_str();
+        (n.starts_with("https://ansm.sante.fr/") && !n.contains(char::is_whitespace)).then_some(n)
+    }
 }
 
 impl Product {
@@ -350,6 +461,7 @@ impl Catalogue {
                 strength_mg: f.get(6).and_then(|x| x.parse().ok()),
                 leaflet: f.get(7).map(|x| x.trim().to_string()).unwrap_or_default(),
                 country: c.country,
+                supply: f.get(8).and_then(|x| Supply::parse(x)),
             };
             // Several codes for one product (BE: GTIN, CNK...): `gtin` keeps the first.
             for code in f[0].split(',').filter(|s| !s.is_empty()) {
@@ -486,6 +598,29 @@ mod tests {
             .and_hms_opt(0, 0, 0)
             .unwrap();
         assert_eq!(p.to_item(now).gtin, "08470007127296");
+    }
+
+    #[test]
+    fn supply_column() {
+        let tsv = "# S | L | generated 2026-12-26 | 2 products | country FR\n03400930000019\tA\tx\t\ttab\t0\t\t61266250\tR|2026-12-22||2026-12-26|https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/x\n03400930000026\tB\tx\t\ttab\t0\t\t61266251\t\n";
+        let c = Catalogue::from_tsv(tsv);
+        let s = c.by_code("3400930000019").unwrap().supply.clone().unwrap();
+        assert_eq!(s.status, SupplyStatus::Shortage);
+        assert_eq!(s.since, chrono::NaiveDate::from_ymd_opt(2026, 12, 22));
+        assert_eq!(s.until, None);
+        assert_eq!(s.as_of, chrono::NaiveDate::from_ymd_opt(2026, 12, 26));
+        assert!(s.official_url().is_some());
+        assert_eq!(Supply::parse(&s.to_field()), Some(s));
+        assert!(c.by_code("3400930000026").unwrap().supply.is_none());
+        let es =
+            Supply::parse("P|2026-12-01|2027-02-01|2026-12-26|Existe otro medicamento").unwrap();
+        assert_eq!(es.official_url(), None);
+        assert_eq!(Supply::parse("Z|||"), None);
+        let tricky = Supply {
+            note: "a\tb\nc".into(),
+            ..es
+        };
+        assert!(!tricky.to_field().contains('\t'));
     }
 
     #[test]

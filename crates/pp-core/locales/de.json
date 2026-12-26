@@ -1062,5 +1062,16 @@
   "scan.other_url_confirm": "{url} in Ihrem Browser öffnen?",
   "links.title": "Diesen Code auf einer Apotheken-Website suchen",
   "links.warning": "Kommerzielle Website eines Dritten, nicht mit PocketPharma verbunden. Nur der Code {code} wird gesendet, wenn Sie auf den Link tippen, und die Seite öffnet sich in Ihrem Browser.",
-  "links.search_on": "Auf {site} suchen"
+  "links.search_on": "Auf {site} suchen",
+  "supply.title": "Verfügbarkeit",
+  "supply.shortage": "Lieferengpass: nicht vorrätig",
+  "supply.tension": "Angespannte Lieferlage",
+  "supply.stopped": "Vertrieb eingestellt",
+  "supply.restored": "Wieder lieferbar",
+  "supply.problem": "Lieferproblem gemeldet",
+  "supply.since": "seit {date}",
+  "supply.until": "voraussichtlich bis {date}",
+  "supply.as_of": "Quelle: {source}, Daten vom {date}. Ihre Apotheke kennt die aktuelle Lage.",
+  "supply.agency_note": "Hinweis der Behörde (wie veröffentlicht): {note}",
+  "supply.official_page": "Offizielle Seite der Behörde"
 }

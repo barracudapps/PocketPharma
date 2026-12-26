@@ -12,7 +12,7 @@ use crate::components::{
 };
 use crate::pages::people::Avatar;
 use crate::pages::treatments::frequency_text;
-use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, Page};
+use crate::state::{fmt_date, fmt_num, now, state, tr, tr_now, trf, trf_now, Page};
 
 /// Ingredient keys of an item: knowledge-base ids, or folded free-text names.
 fn ingredient_keys(i: &StockItem) -> Vec<(String, String)> {
@@ -127,6 +127,7 @@ pub fn ItemPage(id: String) -> impl IntoView {
                         <ExpiryCard item=it.clone() today=today/>
                         <DuplicatesCard item=it.clone()/>
                         <IngredientCard item=it.clone() unit=unit.clone()/>
+                        <SupplyCard item=it.clone()/>
                         <SideEffectsCard item=it.clone()/>
                         <TreatmentsCard item=it.clone() unit=unit.clone()/>
                         <DetailsCard item=it.clone()/>
@@ -543,6 +544,56 @@ fn TreatmentsCard(item: StockItem, unit: String) -> impl IntoView {
             })}
         </section>
     }
+}
+
+/// Statut d'approvisionnement officiel (ANSM BDPM, AEMPS CIMA), avec sa date.
+#[component]
+fn SupplyCard(item: StockItem) -> impl IntoView {
+    let st = state();
+    let found = (!item.gtin.is_empty())
+        .then(|| {
+            st.catalogue.with_untracked(|c| {
+                c.as_ref()
+                    .and_then(|c| c.by_code(&item.gtin))
+                    .and_then(|p| p.supply.clone().map(|s| (s, p.country)))
+            })
+        })
+        .flatten();
+    found.map(|(s, country)| {
+        let source = match country {
+            "FR" => "ANSM – BDPM",
+            "ES" => "AEMPS – CIMA",
+            other => other,
+        };
+        let serious = matches!(
+            s.status,
+            pp_core::catalogue::SupplyStatus::Shortage | pp_core::catalogue::SupplyStatus::Stopped
+        );
+        let mut when = vec![];
+        if let Some(d) = s.since {
+            when.push(trf_now("supply.since", &[("date", &fmt_date(d))]));
+        }
+        if let Some(d) = s.until {
+            when.push(trf_now("supply.until", &[("date", &fmt_date(d))]));
+        }
+        let as_of = s.as_of.map(fmt_date).unwrap_or_default();
+        let url = s.official_url().map(|u| StoredValue::new(u.to_string()));
+        let note = (s.official_url().is_none() && !s.note.is_empty()).then(|| s.note.clone());
+        let key = s.status.key();
+        view! {
+            <section class="card stack-sm" class:warn-card=serious aria-labelledby="sheet-supply">
+                <h3 id="sheet-supply" class="card-title">{move || tr("supply.title")}</h3>
+                <p><strong>{move || tr(key)}</strong>" "{when.join(", ")}</p>
+                {note.map(|n| view! { <p class="small">{move || trf("supply.agency_note", &[("note", &n)])}</p> })}
+                <p class="muted small">{move || trf("supply.as_of", &[("source", source), ("date", &as_of)])}</p>
+                {url.map(|u| view! {
+                    <button class="link-btn" type="button" on:click=move |_| crate::bridge::open_url(u.get_value())>
+                        {move || tr("supply.official_page")}
+                    </button>
+                })}
+            </section>
+        }
+    })
 }
 
 #[component]

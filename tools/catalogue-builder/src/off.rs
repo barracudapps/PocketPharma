@@ -273,6 +273,7 @@ pub fn parse<R: BufRead>(mut r: R) -> Result<(Vec<Row>, usize), String> {
             form_text: clean(base),
             rx: false,
             leaflet: String::new(),
+            supply: String::new(),
         });
     }
     Ok((rows, read))

@@ -213,7 +213,59 @@ fn finish(
         } else {
             String::new()
         },
+        supply: String::new(),
     })
+}
+
+/// Problèmes d'approvisionnement de l'AEMPS (CIMA REST `psuministro`, paginé).
+pub const PSUM_URL: &str = "https://cima.aemps.es/cima/rest/psuministro";
+
+fn ms_date(v: &serde_json::Value) -> Option<chrono::NaiveDate> {
+    chrono::DateTime::from_timestamp_millis(v.as_i64()?)
+        // Les dates CIMA sont des minuits heure de Madrid : +2 h évite la veille en UTC.
+        .map(|d| (d + chrono::Duration::hours(2)).date_naive())
+}
+
+/// Ajoute les problèmes d'approvisionnement actifs (`activo`) aux lignes, par CN
+/// (6 chiffres dans l'EAN `847000` + CN + clé). Retourne le nombre d'entrées actives.
+pub fn apply_supply(
+    rows: &mut [Row],
+    pages: &[serde_json::Value],
+    as_of: chrono::NaiveDate,
+) -> usize {
+    use pp_core::catalogue::{Supply, SupplyStatus};
+    let mut by_cn: std::collections::HashMap<String, Supply> = std::collections::HashMap::new();
+    for r in pages
+        .iter()
+        .filter_map(|p| p["resultados"].as_array())
+        .flatten()
+    {
+        if r["activo"].as_bool() != Some(true) {
+            continue;
+        }
+        let Some(cn) = r["cn"].as_str().map(str::trim) else {
+            continue;
+        };
+        if cn.len() != 6 || !cn.bytes().all(|b| b.is_ascii_digit()) {
+            continue;
+        }
+        by_cn.insert(
+            cn.to_string(),
+            Supply {
+                status: SupplyStatus::Problem,
+                since: ms_date(&r["fini"]),
+                until: ms_date(&r["ffin"]),
+                as_of: Some(as_of),
+                note: crate::common::clean(r["observ"].as_str().unwrap_or_default()),
+            },
+        );
+    }
+    for row in rows.iter_mut() {
+        if let Some(s) = pp_core::gs1::spanish_cn(&row.gtin14).and_then(|cn| by_cn.get(&cn)) {
+            row.supply = s.to_field();
+        }
+    }
+    by_cn.len()
 }
 
 /// Resolve an XML entity reference name (`amp`, `#233`, `#xE9`...).
@@ -237,6 +289,31 @@ pub(crate) fn entity(name: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn supply_from_psuministro() {
+        // Forme réelle de la réponse du 2026-12-26 (page 1), CN de l'Aspirina C.
+        let page: serde_json::Value = serde_json::from_str(r#"{"totalFilas":2,"pagina":1,"tamanioPagina":200,"resultados":[
+            {"cn":"712729","nombre":"X","tipoProblemaSuministro":5,"fini":1797980400000,"ffin":1802386800000,"activo":true,"observ":"Existe/n otro/s medicamento/s con el mismo principio activo."},
+            {"cn":"700331","nombre":"Y","tipoProblemaSuministro":5,"fini":1797980400000,"activo":false,"observ":""}]}"#).unwrap();
+        let mut rows = vec![
+            Row {
+                gtin14: "08470007127291".into(),
+                ..Default::default()
+            },
+            Row {
+                gtin14: "08470007003311".into(),
+                ..Default::default()
+            },
+        ];
+        let as_of = chrono::NaiveDate::from_ymd_opt(2026, 12, 26).unwrap();
+        assert_eq!(apply_supply(&mut rows, &[page], as_of), 1);
+        let s = pp_core::catalogue::Supply::parse(&rows[0].supply).unwrap();
+        assert_eq!(s.since, chrono::NaiveDate::from_ymd_opt(2026, 12, 23));
+        assert_eq!(s.until, chrono::NaiveDate::from_ymd_opt(2027, 2, 12));
+        assert!(s.note.starts_with("Existe"));
+        assert!(rows[1].supply.is_empty(), "inactive entries are ignored");
+    }
     use pp_core::gs1::gtin_checksum_ok;
 
     #[test]

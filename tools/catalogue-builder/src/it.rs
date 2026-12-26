@@ -119,6 +119,7 @@ pub fn parse(bytes: &[u8]) -> Result<(Vec<Row>, usize), String> {
                 .replace("compressa", "compresse"),
             rx: false,
             leaflet: leaflet_id(f[c_ditta], f[c_farmaco], aic),
+            supply: String::new(),
         });
     }
     Ok((rows, read))

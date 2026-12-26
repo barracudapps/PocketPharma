@@ -1062,5 +1062,16 @@
   "scan.other_url_confirm": "Abrir {url} no seu navegador?",
   "links.title": "Pesquisar este código no site de uma farmácia",
   "links.warning": "Site comercial de terceiros, sem ligação à PocketPharma. Só o código {code} é enviado, quando toca na ligação, e a página abre no seu navegador.",
-  "links.search_on": "Pesquisar em {site}"
+  "links.search_on": "Pesquisar em {site}",
+  "supply.title": "Disponibilidade",
+  "supply.shortage": "Rutura de stock",
+  "supply.tension": "Abastecimento sob pressão",
+  "supply.stopped": "Comercialização terminada",
+  "supply.restored": "Novamente disponível",
+  "supply.problem": "Problema de abastecimento comunicado",
+  "supply.since": "desde {date}",
+  "supply.until": "previsto até {date}",
+  "supply.as_of": "Fonte: {source}, dados de {date}. O seu farmacêutico conhece a situação atual.",
+  "supply.agency_note": "Nota da agência (tal como publicada): {note}",
+  "supply.official_page": "Página oficial da agência"
 }
