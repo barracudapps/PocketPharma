@@ -201,6 +201,28 @@ impl AppState {
         bridge::scrollTop();
     }
 
+    /// Écran principal : un onglet de la barre du bas. Le retour Android n'y
+    /// quitte l'app que s'il n'y a plus d'historique interne.
+    pub fn is_main_page(&self, p: &Page) -> bool {
+        if self.is_pro() {
+            matches!(p, Page::Patients | Page::Map | Page::Sos | Page::Settings)
+        } else {
+            matches!(
+                p,
+                Page::Home | Page::Pharmacy | Page::Treatments | Page::Symptoms | Page::More
+            )
+        }
+    }
+
+    /// Vrai si le retour doit rester dans l'app (page précédente ou retour à
+    /// l'accueil). Jamais hors de la phase déverrouillée : l'écran du PIN ne
+    /// doit pas pouvoir être contourné.
+    pub fn can_go_back(&self) -> bool {
+        self.phase.get_untracked() == Phase::Unlocked
+            && (self.history.with_value(|h| !h.is_empty())
+                || !self.is_main_page(&self.page.get_untracked()))
+    }
+
     /// Go to a top-level tab, clearing history.
     pub fn tab(&self, p: Page) {
         self.history.set_value(vec![]);

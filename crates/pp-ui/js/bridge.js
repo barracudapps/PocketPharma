@@ -145,6 +145,7 @@ export async function scanBarcode(hint) {
       // le retour par la WebView (popstate), d'où l'appel à `cancel`.
       let backed = false;
       const onPop = () => { backed = true; invoke("plugin:barcode-scanner|cancel").catch(() => {}); };
+      scanPop = true; // le pop qui suivra (retour ou fin du scan) n'est pas un « retour » de page
       history.pushState({ ppScan: true }, "");
       window.addEventListener("popstate", onPop);
       let r;
@@ -372,6 +373,51 @@ let lastActivity = Date.now();
 export function lastActivityMs() { return lastActivity; }
 export function onUpdateReady(cb) {
   if (isTauri() && T().event) T().event.listen("update-ready", (e) => cb((e.payload && e.payload.version) || ""));
+}
+// ------------------------------------------------------------------ back button
+// Le retour Android passe par l'historique de la WebView : tant qu'il y a
+// quelque chose à fermer ou une page précédente, une entrée « sentinelle »
+// reste dans l'historique et le retour déclenche popstate au lieu de fermer
+// l'app. Sur un écran principal sans fenêtre ouverte, la sentinelle est
+// retirée : le retour suivant quitte l'app, comme avant.
+let backCb = null;      // rappel Rust : page précédente
+let pageCanBack = false; // dicté par Rust (historique interne, écran secondaire)
+let backArmed = false;   // la sentinelle est dans l'historique
+let selfPops = 0;        // pops provoqués ici en retirant la sentinelle
+let scanPop = false;     // pop attendu du scanner natif (voir scanBarcode)
+let syncQueued = false;
+const overlayOpen = () => !!document.querySelector(".modal, .scan-overlay");
+function syncBack() {
+  syncQueued = false;
+  if (scanPop || selfPops > 0) return; // on attend la fin d'un pop en cours
+  const want = pageCanBack || overlayOpen();
+  if (want && !backArmed) { history.pushState({ ppBack: true }, ""); backArmed = true; }
+  else if (!want && backArmed) { backArmed = false; selfPops++; history.back(); }
+}
+function queueSync() { if (!syncQueued) { syncQueued = true; setTimeout(syncBack, 0); } }
+export function setBackPage(canBack) { pageCanBack = !!canBack; queueSync(); }
+export function onBack(cb) {
+  backCb = cb;
+  window.addEventListener("popstate", () => {
+    if (scanPop) { scanPop = false; queueSync(); return; }
+    if (selfPops > 0) { selfPops--; queueSync(); return; }
+    // Revenu sur la sentinelle depuis une entrée plus récente : rien à faire.
+    if (history.state && history.state.ppBack) return;
+    backArmed = false;
+    const modals = document.querySelectorAll(".modal");
+    const scan = document.querySelector(".scan-overlay .scan-close");
+    if (modals.length) {
+      const close = modals[modals.length - 1].querySelector(".modal-head .icon-btn");
+      if (close) close.click();
+    } else if (scan) {
+      scan.click();
+    } else if (backCb) {
+      backCb();
+    }
+    queueSync();
+  });
+  // Une fenêtre modale qui s'ouvre ou se ferme change aussi le besoin de sentinelle.
+  new MutationObserver(queueSync).observe(document.body, { childList: true, subtree: true });
 }
 export async function restartApp() { if (isTauri()) { try { await invoke("restart_app"); } catch (_) {} } else { location.reload(); } }
 export function setDocumentLang(l) { document.documentElement.lang = l; }

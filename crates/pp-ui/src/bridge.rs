@@ -59,6 +59,8 @@ extern "C" {
     pub fn browserLanguage() -> String;
     pub fn lastActivityMs() -> f64;
     pub fn onUpdateReady(cb: &Closure<dyn FnMut(String)>);
+    pub fn onBack(cb: &Closure<dyn FnMut()>);
+    pub fn setBackPage(can_back: bool);
     #[wasm_bindgen(catch)]
     async fn restartApp() -> Result<JsValue, JsValue>;
     pub fn setDocumentLang(l: &str);

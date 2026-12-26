@@ -57,6 +57,24 @@ pub fn App() -> impl IntoView {
     bridge::onUpdateReady(&cb);
     cb.forget();
 
+    // Bouton retour (Android, navigateur) : ferme d'abord une fenêtre ouverte
+    // (géré dans bridge.js), puis revient à la page précédente. Rien hors de
+    // la phase déverrouillée, pour ne jamais passer outre l'écran du PIN.
+    let back = Closure::<dyn FnMut()>::new(move || {
+        if st.can_go_back() {
+            st.back();
+        }
+        bridge::setBackPage(st.can_go_back());
+    });
+    bridge::onBack(&back);
+    back.forget();
+    Effect::new(move |_| {
+        st.phase.track();
+        st.page.track();
+        st.vault.with(|v| v.as_ref().map(|v| v.profile.kind));
+        bridge::setBackPage(st.can_go_back());
+    });
+
     // Clock tick + auto-lock.
     let tick = Closure::<dyn FnMut()>::new(move || {
         st.tick.update(|t| *t += 1);
