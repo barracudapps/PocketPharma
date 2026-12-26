@@ -1,6 +1,6 @@
-PocketPharma 1.0.5
-• Compatibile con i nuovi dispositivi Android con pagine di memoria da 16 KB
-• Farmaci belgi: scansione del codice CNK o DataMatrix, foglietto AFMPS
-• Integratori alimentari e parafarmacia offline
-• Scheda farmaco, emergenza 112, guide di primo soccorso, schede di emergenza
-Promemoria: PocketPharma non è un dispositivo medico; chiedi consiglio a un professionista.
+PocketPharma 1.1.0
+• Nuovi codici: DataMatrix tedesco (PZN), bollino italiano (Code 32, AIC), Code 39
+• Carenze e problemi di fornitura ufficiali sulla scheda (ANSM, AEMPS, AFMPS), con la data
+• QR ufficiale: «Apri il foglio illustrativo ufficiale»; gli altri link chiedono conferma
+• Illustrazioni, primo avvio più breve e prova con dati di esempio
+PocketPharma non è un dispositivo medico.

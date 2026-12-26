@@ -6,8 +6,10 @@ I SUOI DATI RESTANO CON LEI
 • Blocco facoltativo con PIN o password, blocco automatico
 
 ARMADIETTO DEI MEDICINALI
-• Scansione di codici a barre, QR e GS1 DataMatrix (nome, scadenza, lotto compilati)
-• Catalogo integrato da dati aperti ufficiali (Francia, Spagna, Italia)
+• Scansione di codici a barre, QR e DataMatrix: GS1 europeo, IFA tedesco (PZN), bollino italiano (AIC), CNK belga; nome, scadenza e lotto compilati
+• Catalogo integrato da dati aperti ufficiali (Belgio, Francia, Spagna, Italia), con le carenze e i problemi di fornitura pubblicati dalle agenzie, con la data
+• Codice QR ufficiale su scatola o foglietto: «Apri il foglio illustrativo ufficiale»; ogni altro link viene mostrato e si apre solo dopo conferma
+• Prova subito con dati di esempio, senza salvare nulla
 • Foto della confezione, quantità, posizioni, note
 
 TERAPIE E PROMEMORIA
@@ -43,4 +45,11 @@ LEI HA IL CONTROLLO
 IMPORTANTE
 PocketPharma non è un dispositivo medico. Non formula diagnosi, non calcola dosi individuali e non sostituisce un medico o un farmacista. Chieda sempre consiglio a un professionista sanitario. In caso di emergenza chiami il 112.
 
-I dati sui medicinali provengono da fonti ufficiali (SAM v2 in Belgio: AFMPS, CBIP, INAMI, SPF Economia; BDPM/ANSM, AEMPS, AIFA) e sono forniti così come sono. Integratori alimentari: © contributori di Open Food Facts (ODbL).
+FONTI UFFICIALI (dati riportati come pubblicati, con la loro data)
+• BDPM (ANSM, FR): https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES): https://cima.aemps.es
+• AIFA open data (IT): https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE): https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+PocketPharma è un’app indipendente, non affiliata ad alcuna agenzia del farmaco né ad alcuna farmacia. I link alle farmacie online sono semplici link di testo, senza affiliazione. Integratori alimentari: © contributori di Open Food Facts (ODbL).

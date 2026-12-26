@@ -6,8 +6,10 @@ YOUR DATA STAYS WITH YOU
 • Optional PIN or password lock, automatic lock
 
 MEDICINE CABINET
-• Scan barcodes, QR and GS1 DataMatrix codes (name, expiry, batch filled in)
-• Bundled catalogue from official open data (France, Spain, Italy)
+• Scan barcodes, QR and DataMatrix codes: EU GS1, German IFA (PZN), Italian bollino (AIC), Belgian CNK; name, expiry and batch filled in
+• Bundled catalogue from official open data (Belgium, France, Spain, Italy), with the dated shortages and supply problems published by the agencies
+• Official QR code on a box or leaflet: "Open the official leaflet"; any other link is shown and only opens after confirmation
+• Try it at once with example data, nothing saved
 • Photos of the box, quantities, locations, notes
 
 TREATMENTS AND REMINDERS
@@ -43,4 +45,11 @@ YOU STAY IN CONTROL
 IMPORTANT
 PocketPharma is not a medical device. It does not diagnose, does not calculate individual doses and does not replace a doctor or pharmacist. Always ask a healthcare professional for advice. In an emergency, call 112.
 
-Medicine data comes from official sources (SAM v2 in Belgium: FAMHP, BCFI/CBIP, NIHDI, FPS Economy; BDPM/ANSM, AEMPS, AIFA) and is provided as is. Food supplements: © Open Food Facts contributors (ODbL).
+OFFICIAL SOURCES (data shown as published, with its date)
+• BDPM (ANSM, FR): https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES): https://cima.aemps.es
+• AIFA open data (IT): https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE): https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+PocketPharma is an independent app, not affiliated with any medicines agency or pharmacy. Links to online pharmacies are plain text links, without affiliation. Food supplements: © Open Food Facts contributors (ODbL).

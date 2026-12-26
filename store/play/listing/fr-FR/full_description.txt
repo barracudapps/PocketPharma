@@ -6,8 +6,10 @@ VOS DONNÉES RESTENT CHEZ VOUS
 • Verrouillage facultatif par code PIN ou mot de passe, verrouillage automatique
 
 ARMOIRE À PHARMACIE
-• Scannez codes-barres, QR et GS1 DataMatrix (nom, péremption, lot remplis)
-• Catalogue intégré issu de données ouvertes officielles (France, Espagne, Italie)
+• Scannez codes-barres, QR et DataMatrix : GS1 européen, IFA allemand (PZN), bollino italien (AIC), CNK belge ; nom, péremption et lot remplis
+• Catalogue intégré issu de données ouvertes officielles (Belgique, France, Espagne, Italie), avec les ruptures et tensions d’approvisionnement publiées par les agences, datées
+• Code QR officiel d’une boîte ou d’une notice : « Ouvrir la notice officielle » ; tout autre lien s’affiche et ne s’ouvre qu’après confirmation
+• Essai immédiat avec des données d’exemple, sans rien enregistrer
 • Photos de la boîte, quantités, emplacements, notes
 
 TRAITEMENTS ET RAPPELS
@@ -43,4 +45,11 @@ VOUS GARDEZ LE CONTRÔLE
 IMPORTANT
 PocketPharma n’est pas un dispositif médical. Elle ne pose aucun diagnostic, ne calcule pas de doses individuelles et ne remplace ni un médecin ni un pharmacien. Demandez toujours conseil à un professionnel de santé. En cas d’urgence, appelez le 112.
 
-Les données sur les médicaments proviennent de sources officielles (SAM v2 en Belgique : AFMPS, CBIP, INAMI, SPF Économie ; BDPM/ANSM, AEMPS, AIFA) et sont fournies en l’état. Compléments alimentaires : © les contributeurs d’Open Food Facts (ODbL).
+SOURCES OFFICIELLES (données reprises telles que publiées, avec leur date)
+• BDPM (ANSM, FR) : https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES) : https://cima.aemps.es
+• AIFA open data (IT) : https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE) : https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+PocketPharma est une app indépendante : elle n’est affiliée à aucune agence du médicament ni à aucune pharmacie. Les liens vers des pharmacies en ligne sont de simples liens texte, sans affiliation. Compléments alimentaires : © les contributeurs d’Open Food Facts (ODbL).

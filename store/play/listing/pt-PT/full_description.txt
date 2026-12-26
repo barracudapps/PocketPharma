@@ -6,8 +6,10 @@ OS SEUS DADOS FICAM CONSIGO
 • Bloqueio facultativo com PIN ou palavra-passe, bloqueio automático
 
 FARMÁCIA CASEIRA
-• Leia códigos de barras, QR e GS1 DataMatrix (nome, validade e lote preenchidos)
-• Catálogo integrado a partir de dados abertos oficiais (França, Espanha, Itália)
+• Leia códigos de barras, QR e DataMatrix: GS1 europeu, IFA alemão (PZN), bollino italiano (AIC), CNK belga; nome, validade e lote preenchidos
+• Catálogo integrado a partir de dados abertos oficiais (Bélgica, França, Espanha, Itália), com as ruturas e problemas de abastecimento publicados pelas agências, datados
+• Código QR oficial numa caixa ou folheto: «Abrir o folheto oficial»; qualquer outra ligação é mostrada e só abre após confirmação
+• Experimente já com dados de exemplo, sem guardar nada
 • Fotografias da embalagem, quantidades, locais, notas
 
 TRATAMENTOS E LEMBRETES
@@ -43,4 +45,11 @@ MANTENHA O CONTROLO
 IMPORTANTE
 A PocketPharma não é um dispositivo médico. Não efetua diagnósticos, não calcula doses individuais e não substitui um médico nem um farmacêutico. Peça sempre aconselhamento a um profissional de saúde. Em caso de emergência, ligue 112.
 
-Os dados dos medicamentos provêm de fontes oficiais (SAM v2 na Bélgica: AFMPS, CBIP, INAMI, SPF Economia; BDPM/ANSM, AEMPS, AIFA) e são fornecidos no estado em que se encontram. Suplementos alimentares: © contribuidores do Open Food Facts (ODbL).
+FONTES OFICIAIS (dados tal como publicados, com a sua data)
+• BDPM (ANSM, FR): https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES): https://cima.aemps.es
+• AIFA open data (IT): https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE): https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+A PocketPharma é uma app independente, sem ligação a qualquer agência do medicamento ou farmácia. Não existe catálogo aberto para Portugal: o nome é escrito uma vez e fica memorizado. Suplementos alimentares: © contribuidores do Open Food Facts (ODbL).

@@ -6,8 +6,10 @@ IHRE DATEN BLEIBEN BEI IHNEN
 • Optionale Sperre per PIN oder Passwort, automatische Sperre
 
 HAUSAPOTHEKE
-• Barcodes, QR- und GS1-DataMatrix-Codes scannen (Name, Verfall, Charge werden ausgefüllt)
-• Integrierter Katalog aus offiziellen offenen Daten (Frankreich, Spanien, Italien)
+• Barcodes, QR- und DataMatrix-Codes scannen: EU-GS1, deutscher IFA-Code (PZN), italienischer Bollino (AIC), belgischer CNK; Name, Verfall und Charge werden ausgefüllt
+• Integrierter Katalog aus offiziellen offenen Daten (Belgien, Frankreich, Spanien, Italien), mit den datierten Lieferengpässen, die die Behörden veröffentlichen
+• Offizieller QR-Code auf Packung oder Beipackzettel: „Offizielle Packungsbeilage öffnen“; jeder andere Link wird angezeigt und öffnet sich erst nach Bestätigung
+• Sofort mit Beispieldaten ausprobieren, ohne etwas zu speichern
 • Fotos der Packung, Mengen, Aufbewahrungsorte, Notizen
 
 BEHANDLUNGEN UND ERINNERUNGEN
@@ -43,4 +45,11 @@ SIE BEHALTEN DIE KONTROLLE
 WICHTIG
 PocketPharma ist kein Medizinprodukt. Die App stellt keine Diagnosen, berechnet keine individuellen Dosierungen und ersetzt weder Arzt noch Apotheker. Fragen Sie stets eine Gesundheitsfachkraft um Rat. Im Notfall rufen Sie die 112 an.
 
-Die Arzneimitteldaten stammen aus offiziellen Quellen (SAM v2 in Belgien: FAGG/AFMPS, BCFI/CBIP, LIKIV/INAMI, FÖD Wirtschaft; BDPM/ANSM, AEMPS, AIFA) und werden wie besehen bereitgestellt. Nahrungsergänzungsmittel: © Mitwirkende von Open Food Facts (ODbL).
+OFFIZIELLE QUELLEN (Daten wie veröffentlicht, mit Datum)
+• BDPM (ANSM, FR): https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES): https://cima.aemps.es
+• AIFA open data (IT): https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE): https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+PocketPharma ist eine unabhängige App, mit keiner Arzneimittelbehörde und keiner Apotheke verbunden. Links zu Online-Apotheken sind einfache Textlinks ohne Affiliate. Für Deutschland gibt es keinen offenen Arzneimittelkatalog: Der Name wird einmal eingegeben und gemerkt. Nahrungsergänzungsmittel: © Mitwirkende von Open Food Facts (ODbL).

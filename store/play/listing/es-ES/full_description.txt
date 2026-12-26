@@ -6,8 +6,10 @@ SUS DATOS SE QUEDAN CON USTED
 • Bloqueo opcional con PIN o contraseña, bloqueo automático
 
 BOTIQUÍN
-• Escanee códigos de barras, QR y GS1 DataMatrix (nombre, caducidad y lote rellenados)
-• Catálogo integrado de datos abiertos oficiales (Francia, España, Italia)
+• Escanee códigos de barras, QR y DataMatrix: GS1 europeo, IFA alemán (PZN), bollino italiano (AIC), CNK belga; nombre, caducidad y lote rellenados
+• Catálogo integrado de datos abiertos oficiales (Bélgica, Francia, España, Italia), con los problemas de suministro publicados por las agencias, con su fecha
+• Código QR oficial de una caja o prospecto: «Abrir el prospecto oficial»; cualquier otro enlace se muestra y solo se abre tras confirmar
+• Pruébela al instante con datos de ejemplo, sin guardar nada
 • Fotos del envase, cantidades, ubicaciones, notas
 
 TRATAMIENTOS Y RECORDATORIOS
@@ -43,4 +45,11 @@ USTED MANTIENE EL CONTROL
 IMPORTANTE
 PocketPharma no es un producto sanitario. No emite diagnósticos, no calcula dosis individuales y no sustituye a un médico ni a un farmacéutico. Consulte siempre a un profesional sanitario. En caso de urgencia, llame al 112.
 
-Los datos de medicamentos proceden de fuentes oficiales (SAM v2 en Bélgica: AFMPS, CBIP, INAMI, SPF Economía; BDPM/ANSM, AEMPS, AIFA) y se ofrecen tal cual. Complementos alimenticios: © colaboradores de Open Food Facts (ODbL).
+FUENTES OFICIALES (datos tal como se publican, con su fecha)
+• BDPM (ANSM, FR): https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES): https://cima.aemps.es
+• AIFA open data (IT): https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE): https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+PocketPharma es una app independiente, sin relación con ninguna agencia del medicamento ni farmacia. Los enlaces a farmacias en línea son simples enlaces de texto, sin afiliación. Complementos alimenticios: © colaboradores de Open Food Facts (ODbL).

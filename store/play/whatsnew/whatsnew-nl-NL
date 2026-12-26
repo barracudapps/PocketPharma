@@ -1,6 +1,6 @@
-PocketPharma 1.0.5
-• Geschikt voor nieuwe Android-toestellen met geheugenpagina's van 16 KB
-• Belgische geneesmiddelen: scan de CNK-code of DataMatrix, FAGG-bijsluiter
-• Voedingssupplementen en parafarmacie offline
-• Geneesmiddelfiche, noodnummer 112, EHBO-gidsen, noodkaarten
-Let op: PocketPharma is geen medisch hulpmiddel; vraag advies aan een zorgverlener.
+PocketPharma 1.1.0
+• Nieuwe codes: Duitse DataMatrix (PZN), Italiaanse bollino (Code 32, AIC), Code 39
+• Officiële tekorten en bevoorradingsproblemen op de fiche (ANSM, AEMPS, FAGG), met datum
+• Officiële QR-code: „Officiële bijsluiter openen”; andere links vragen bevestiging
+• Illustraties, kortere eerste start en uitproberen met voorbeeldgegevens
+PocketPharma is geen medisch hulpmiddel.

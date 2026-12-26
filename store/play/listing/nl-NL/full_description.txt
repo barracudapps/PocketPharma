@@ -6,8 +6,10 @@ UW GEGEVENS BLIJVEN BIJ U
 • Optionele vergrendeling met pincode of wachtwoord, automatische vergrendeling
 
 MEDICIJNKASTJE
-• Scan streepjescodes, QR en GS1 DataMatrix (naam, vervaldatum, batch worden ingevuld)
-• Ingebouwde catalogus uit officiële open data (Frankrijk, Spanje, Italië)
+• Scan streepjescodes, QR en DataMatrix: Europese GS1, Duitse IFA (PZN), Italiaanse bollino (AIC), Belgische CNK; naam, vervaldatum en batch worden ingevuld
+• Ingebouwde catalogus uit officiële open data (België, Frankrijk, Spanje, Italië), met de gedateerde tekorten en bevoorradingsproblemen die de agentschappen publiceren
+• Officiële QR-code op een doos of bijsluiter: „Officiële bijsluiter openen”; elke andere link wordt getoond en opent pas na bevestiging
+• Meteen uitproberen met voorbeeldgegevens, zonder iets te bewaren
 • Foto's van de verpakking, hoeveelheden, locaties, notities
 
 BEHANDELINGEN EN HERINNERINGEN
@@ -43,4 +45,11 @@ U BLIJFT IN CONTROLE
 BELANGRIJK
 PocketPharma is geen medisch hulpmiddel. De app stelt geen diagnoses, berekent geen individuele doseringen en vervangt geen arts of apotheker. Vraag altijd advies aan een zorgverlener. Bel bij nood 112.
 
-De geneesmiddelengegevens komen uit officiële bronnen (SAM v2 in België: FAGG, BCFI, RIZIV, FOD Economie; BDPM/ANSM, AEMPS, AIFA) en worden aangeboden zoals ze zijn. Voedingssupplementen: © bijdragers van Open Food Facts (ODbL).
+OFFICIËLE BRONNEN (gegevens zoals gepubliceerd, met hun datum)
+• BDPM (ANSM, FR): https://base-donnees-publique.medicaments.gouv.fr
+• CIMA (AEMPS, ES): https://cima.aemps.es
+• AIFA open data (IT): https://www.aifa.gov.it/it/open-data
+• SAM v2 (AFMPS/FAMHP, BE): https://www.famhp.be/en/human_use/medicines/medicines/information_about_medicines/authentic_source_of_medicines_sam
+• Open Food Facts : https://world.openfoodfacts.org
+
+PocketPharma is een onafhankelijke app, niet verbonden met een geneesmiddelenagentschap of apotheek. Links naar online apotheken zijn gewone tekstlinks, zonder affiliatie. Voedingssupplementen: © bijdragers van Open Food Facts (ODbL).
