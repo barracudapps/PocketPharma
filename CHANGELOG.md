@@ -27,6 +27,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - A PZN or an AIC no longer offers the Open Food Facts look-up, which has no medicines.
 - Catalogue format 3 (trailing supply column); the French, Spanish and Belgian catalogues are refreshed (2026-12-26).
 
+### Fixed
+
+- **Android**: the back button cancels the full-screen barcode scanner instead of closing the app.
+
 ## [1.0.5] - 2026-12-13
 
 ### Fixed
