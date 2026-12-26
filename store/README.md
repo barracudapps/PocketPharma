@@ -6,7 +6,7 @@ Publisher: **BarracudApps** (Belgium). Android package: `com.barracudapps.pocket
 - Legal texts were prepared carefully but not reviewed by a lawyer: have them checked before production.
 - The accessibility statement is based on the publisher's self-assessment of 30 November 2026 (no third-party audit yet); review it at each major release.
 - Check `play/permissions-justification.md` against the final `AndroidManifest.xml`.
-- Publisher contact used everywhere: barracudapps@gmail.com; legal pages are hosted at https://barracudapps.github.io/PocketPharma/legal/<file>.html.
+- Publisher contact used everywhere: contact@barracudapps.com; legal pages are hosted at https://barracudapps.github.io/PocketPharma/legal/<file>.html.
 
 ## What is where
 | Path | Content |

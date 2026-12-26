@@ -16,7 +16,7 @@ O nosso objetivo é o nível **WCAG 2.2 AA** e a norma **EN 301 549**. A aplica�
 - Alguns componentes de sistema de terceiros (seletor de ficheiros, mosaicos do mapa, notificações) seguem a acessibilidade do seu sistema operativo.
 
 ## 4. Comentários e contacto
-Se encontrar uma barreira de acessibilidade, comunique-nos: barracudapps@gmail.com (contacto de acessibilidade). Descreva o ecrã, o dispositivo e a tecnologia de apoio. Procuraremos responder num prazo razoável e oferecer uma alternativa.
+Se encontrar uma barreira de acessibilidade, comunique-nos: contact@barracudapps.com (contacto de acessibilidade). Descreva o ecrã, o dispositivo e a tecnologia de apoio. Procuraremos responder num prazo razoável e oferecer uma alternativa.
 
 ## 5. Procedimento de execução
 Se a nossa resposta não for satisfatória, pode contactar a autoridade competente em matéria de acessibilidade no seu país (na Bélgica: o SPF Economia, SPF Économie / FOD Economie / FÖD Wirtschaft, autoridade de fiscalização do mercado para o Ato Europeu da Acessibilidade); também pode contactar-nos primeiro.

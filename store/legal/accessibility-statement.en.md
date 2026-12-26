@@ -16,7 +16,7 @@ Our target is **WCAG 2.2 level AA** and **EN 301 549**. The app has been designe
 - Some third-party system components (file picker, map tiles, notifications) follow the accessibility of your operating system.
 
 ## 4. Feedback and contact
-If you meet an accessibility barrier, tell us: barracudapps@gmail.com (in Belgium: the FPS Economy, the market-surveillance authority for the European Accessibility Act, also known as SPF Économie / FOD Economie / FÖD Wirtschaft); you are also welcome to contact us first. Describe the page, your device and assistive technology. We will try to reply within a reasonable time and to offer an alternative.
+If you meet an accessibility barrier, tell us: contact@barracudapps.com (in Belgium: the FPS Economy, the market-surveillance authority for the European Accessibility Act, also known as SPF Économie / FOD Economie / FÖD Wirtschaft); you are also welcome to contact us first. Describe the page, your device and assistive technology. We will try to reply within a reasonable time and to offer an alternative.
 
 ## 5. Enforcement
 If our reply is unsatisfactory you may contact the authority competent for accessibility in your country (in Belgium: the FPS Economy, the market-surveillance authority for the European Accessibility Act, also known as SPF Économie / FOD Economie / FÖD Wirtschaft); you are also welcome to contact us first.

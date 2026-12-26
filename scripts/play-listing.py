@@ -26,7 +26,7 @@ PACKAGE = "com.barracudapps.pocket_pharma"
 DEFAULT_LANGUAGE = "fr-FR"
 # Public store contact details (same publisher details as store/legal)
 CONTACT = {
-    "contactEmail": "barracudapps@gmail.com",
+    "contactEmail": "contact@barracudapps.com",
     "contactWebsite": "https://barracudapps.github.io/PocketPharma/",
 }
 ROOT = pathlib.Path(__file__).resolve().parent.parent

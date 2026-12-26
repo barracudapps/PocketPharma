@@ -16,7 +16,7 @@ Ons doel is niveau **WCAG 2.2 AA** en **EN 301 549**. De app werd met deze eisen
 - Sommige systeemonderdelen van derden (bestandskiezer, kaarttegels, meldingen) volgen de toegankelijkheid van uw besturingssysteem.
 
 ## 4. Feedback en contact
-Stuit u op een toegankelijkheidsbarrière, laat het ons weten: barracudapps@gmail.com (contactpunt toegankelijkheid). Beschrijf het scherm, uw toestel en uw hulptechnologie. Wij proberen binnen een redelijke termijn te antwoorden en een alternatief aan te bieden.
+Stuit u op een toegankelijkheidsbarrière, laat het ons weten: contact@barracudapps.com (contactpunt toegankelijkheid). Beschrijf het scherm, uw toestel en uw hulptechnologie. Wij proberen binnen een redelijke termijn te antwoorden en een alternatief aan te bieden.
 
 ## 5. Handhaving
 Bent u niet tevreden met ons antwoord, dan kunt u zich wenden tot de voor toegankelijkheid bevoegde autoriteit in uw land (in België: de FOD Economie, de markttoezichtautoriteit voor de Europese toegankelijkheidsrichtlijn, ook SPF Économie / FÖD Wirtschaft genoemd); u kunt ook eerst contact met ons opnemen.

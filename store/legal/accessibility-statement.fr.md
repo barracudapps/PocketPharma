@@ -16,7 +16,7 @@ Notre objectif est le niveau **WCAG 2.2 AA** et la norme **EN 301 549**. L’app
 - Certains composants système tiers (sélecteur de fichiers, tuiles de carte, notifications) suivent l’accessibilité de votre système d’exploitation.
 
 ## 4. Retour d’information et contact
-Si vous rencontrez un obstacle d’accessibilité, signalez-le-nous : barracudapps@gmail.com (contact accessibilité). Décrivez l’écran, votre appareil et votre technologie d’assistance. Nous nous efforcerons de répondre dans un délai raisonnable et de proposer une alternative.
+Si vous rencontrez un obstacle d’accessibilité, signalez-le-nous : contact@barracudapps.com (contact accessibilité). Décrivez l’écran, votre appareil et votre technologie d’assistance. Nous nous efforcerons de répondre dans un délai raisonnable et de proposer une alternative.
 
 ## 5. Voies de recours
 Si notre réponse ne vous satisfait pas, vous pouvez vous adresser à l’autorité compétente en matière d’accessibilité dans votre pays (en Belgique : le SPF Économie, autorité de surveillance du marché pour l’Acte européen sur l’accessibilité, aussi appelé FOD Economie / FÖD Wirtschaft) ; vous pouvez aussi nous contacter d’abord.

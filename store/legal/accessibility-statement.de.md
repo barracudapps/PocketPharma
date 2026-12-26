@@ -16,7 +16,7 @@ Unser Ziel ist die Stufe **WCAG 2.2 AA** sowie **EN 301 549**. Die App wurde unt
 - Einige Systemkomponenten von Dritten (Dateiauswahl, Kartenkacheln, Benachrichtigungen) folgen der Barrierefreiheit Ihres Betriebssystems.
 
 ## 4. Rückmeldung und Kontakt
-Wenn Sie auf eine Barriere stoßen, teilen Sie uns dies mit: barracudapps@gmail.com (Kontakt für Barrierefreiheit). Beschreiben Sie die Seite, Ihr Gerät und Ihre Hilfstechnologie. Wir bemühen uns, innerhalb angemessener Frist zu antworten und eine Alternative anzubieten.
+Wenn Sie auf eine Barriere stoßen, teilen Sie uns dies mit: contact@barracudapps.com (Kontakt für Barrierefreiheit). Beschreiben Sie die Seite, Ihr Gerät und Ihre Hilfstechnologie. Wir bemühen uns, innerhalb angemessener Frist zu antworten und eine Alternative anzubieten.
 
 ## 5. Durchsetzung
 Wenn Sie mit unserer Antwort nicht zufrieden sind, können Sie sich an die in Ihrem Land für Barrierefreiheit zuständige Behörde wenden (in Belgien: die FÖD Wirtschaft, die Marktüberwachungsbehörde für den European Accessibility Act, auch SPF Économie / FOD Economie genannt); Sie können sich auch zuerst an uns wenden.

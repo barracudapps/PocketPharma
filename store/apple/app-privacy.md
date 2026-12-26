@@ -37,7 +37,7 @@ Answer the questionnaire truthfully: no violence, no mature content, no gambling
 > - Data is local and encrypted (Argon2id + XChaCha20-Poly1305). A forgotten PIN cannot be recovered, by design; the app offers encrypted backups and "Erase everything".
 > - Sharing creates codes/files that the **user** sends by SMS/e-mail/QR; the app does not transmit anything itself.
 >
-> Support / contact: barracudapps@gmail.com
+> Support / contact: contact@barracudapps.com
 
 ## Other App Store Connect items
 - Category: Medical (primary) or Health & Fitness; secondary: Productivity.
