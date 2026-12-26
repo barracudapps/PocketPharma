@@ -4,6 +4,35 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
+### Added
+
+- **More box codes understood**:
+  - German DataMatrix in the IFA format (`[)>` … `9N` PPN): PZN, batch, expiry and serial are filled in; the German NTIN (`04150…`) and the PZN Code 39 (`-12345678`) give the PZN too, with their check digits verified;
+  - Italian codes: the AIC of the Italian DataMatrix (GS1 AI 716, mandatory since February 2025) and the Code 32 of the old "bollino" are looked up in the AIFA catalogue;
+  - GS1 AI 714 (Portugal), 715 (United States) and 717 (Costa Rica);
+  - the scanner now reads Code 39;
+  - the code printed on the box can be typed instead of scanned.
+- **When no open catalogue covers the code** (Germany, Portugal, Netherlands, Luxembourg…), the app says what it recognised (PZN, batch, expiry) and remembers the name typed once.
+- **Official QR codes**: a QR code of a box or leaflet that leads to an official medicines site (AEMPS CIMA, ANSM BDPM, FAMHP, AIFA, EMA; exact `https` hosts) offers "Open the official leaflet" and fills in the medicine when the address names it. Any other QR address is shown in full with a phishing warning and only opens after confirmation.
+- **Official supply status** on the medicine sheet, with the source and the date of the data: shortages, supply under strain, stopped or back in supply (France, ANSM BDPM), supply problems (Spain, AEMPS CIMA; Belgium, SAM v2). The monthly catalogue job refreshes them.
+- **"Search this code on…"** text links to two online pharmacies whose search address was checked by hand (aponeo.de by PZN, amicafarmacia.com by AIC), only for the country chosen in Settings: the page opens in the browser, only the code is sent, no affiliation. Nothing is ever read from these sites.
+- **Illustrations** for empty screens, the welcome screen and twelve dosage forms.
+- **Try it first**: the welcome screen opens example data in memory; nothing is saved until you create your own cabinet.
+
+### Changed
+
+- **Shorter first launch**: the disclaimer is on the welcome screen (one screen less) and the first name is optional for a household.
+- A PZN or an AIC no longer offers the Open Food Facts look-up, which has no medicines.
+- Catalogue format 3 (trailing supply column); the French, Spanish and Belgian catalogues are refreshed (2026-12-26).
+
+## [1.0.5] - 2026-12-13
+
+### Fixed
+
+- **Android**: native libraries aligned on 16 KB memory pages (Google Play requirement for new devices).
+
 ## [1.0.4] - 2026-12-07
 
 ### Fixed
