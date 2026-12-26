@@ -1080,5 +1080,7 @@
   "demo.try": "Primeiro explorar, com dados de exemplo",
   "demo.banner": "Dados de exemplo: nada do que alterar é guardado.",
   "demo.create": "Criar o meu armário",
-  "demo.not_saved": "Indisponível com os dados de exemplo. Crie primeiro o seu armário."
+  "demo.not_saved": "Indisponível com os dados de exemplo. Crie primeiro o seu armário.",
+  "item.type_code": "Escrever o código impresso na caixa",
+  "item.type_code_apply": "Usar este código"
 }

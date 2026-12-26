@@ -1080,5 +1080,7 @@
   "demo.try": "Look around first, with example data",
   "demo.banner": "Example data: nothing you change is saved.",
   "demo.create": "Create my own cabinet",
-  "demo.not_saved": "Not available with the example data. Create your own cabinet first."
+  "demo.not_saved": "Not available with the example data. Create your own cabinet first.",
+  "item.type_code": "Type the code printed on the box",
+  "item.type_code_apply": "Use this code"
 }

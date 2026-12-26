@@ -334,7 +334,8 @@ fn apply_code(
         extra.set(ScanExtra::from_qr(&target));
         return match target {
             QrTarget::Official { host, deduced, .. } => {
-                let mut msg = trf_now("scan.official_qr", &[("agency", host.agency)]);
+                // La carte « QR officiel » dit déjà l'essentiel : message seulement si rattaché.
+                let mut msg = String::new();
                 // Rattache le médicament quand l'URL le désigne (GTIN ou notice).
                 let found = deduced.and_then(|d| {
                     st.catalogue.with_untracked(|c| {
@@ -357,14 +358,11 @@ fn apply_code(
                         );
                         f.gtin.set(p.gtin.clone());
                     }
-                    msg = format!(
-                        "{msg} {}",
-                        trf_now("item.catalogue_found", &[("name", &p.name)])
-                    );
+                    msg = trf_now("item.catalogue_found", &[("name", &p.name)]);
                 }
                 msg
             }
-            QrTarget::OtherUrl(_) => tr_now("scan.other_url_title"),
+            QrTarget::OtherUrl(_) => String::new(),
             QrTarget::NotUrl => tr_now("scan.not_medicine"),
         };
     }
@@ -434,8 +432,11 @@ fn apply_code(
             }
         }
         extra.set(ScanExtra::default().with_links(&country, &data));
-        // Offer the optional online look-up (consent handled by the page).
-        if let Some(ean) = pp_core::offlookup::ean13(&data.gtin) {
+        // Offer the optional online look-up (consent handled by the page), not for
+        // a national medicine code (PZN, AIC…): Open Food Facts has no medicines.
+        if let Some(ean) =
+            pp_core::offlookup::ean13(&data.gtin).filter(|_| data.national_scheme.is_none())
+        {
             miss.set(Some(ean));
         }
     }
@@ -464,6 +465,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
     // Code not found offline: EAN-13 to look up online (opt-in).
     let miss: RwSignal<Option<String>> = RwSignal::new(None);
     let extra: RwSignal<ScanExtra> = RwSignal::new(ScanExtra::default());
+    let typed = RwSignal::new(String::new());
     let do_scan = move || {
         spawn_local(async move {
             match bridge::scan_barcode(&tr_now("scan.pointing")).await {
@@ -717,6 +719,19 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 <div class="row gap wrap">
                     <button class="btn btn-primary" type="button" on:click=move |_| do_scan()><Icon name="scan"/>" "{move || tr("item.scan")}</button>
                 </div>
+                // Saisie du code imprimé (sans caméra, ou code abîmé) : même traitement qu'un scan.
+                <details class="type-code">
+                    <summary>{move || tr("item.type_code")}</summary>
+                    <div class="row gap">
+                        <input id="item-typed-code" class="grow" type="text" autocomplete="off" spellcheck="false"
+                            aria-label=move || tr("item.type_code")
+                            prop:value=move || typed.get() on:input=move |ev| typed.set(event_target_value(&ev))/>
+                        <button class="btn" type="button" disabled=move || typed.get().trim().is_empty()
+                            on:click=move |_| { let c = typed.get_untracked(); info.set(apply_code(f, &c, miss, extra)); }>
+                            {move || tr("item.type_code_apply")}
+                        </button>
+                    </div>
+                </details>
                 <Show when=move || !info.get().is_empty()>
                     <p class="info-box" role="status">{move || info.get()}</p>
                 </Show>
@@ -728,7 +743,7 @@ pub fn ItemEditPage(id: Option<String>, scan: Option<String>) -> impl IntoView {
                 <Show when=move || lookup_credit.get()>
                     <p class="muted small">{move || trf("item.lookup_credit", &[("source", pp_core::offlookup::SOURCE)])}</p>
                 </Show>
-                <Show when=move || !lookup_busy.get() && f.name.get().trim().is_empty() && pp_core::offlookup::ean13(&f.gtin.get()).is_some()>
+                <Show when=move || !lookup_busy.get() && f.name.get().trim().is_empty() && pp_core::offlookup::ean13(&f.gtin.get()).is_some() && pp_core::gs1::pzn_from_gtin(&f.gtin.get()).is_none()>
                     <button class="btn btn-small" type="button" on:click=move |_| manual_lookup()>
                         <Icon name="search"/>" "{move || tr("item.lookup_button")}
                     </button>

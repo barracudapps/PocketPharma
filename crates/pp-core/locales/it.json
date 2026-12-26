@@ -1080,5 +1080,7 @@
   "demo.try": "Prima dai un’occhiata, con dati di esempio",
   "demo.banner": "Dati di esempio: nessuna modifica viene salvata.",
   "demo.create": "Crea il mio armadietto",
-  "demo.not_saved": "Non disponibile con i dati di esempio. Crea prima il tuo armadietto."
+  "demo.not_saved": "Non disponibile con i dati di esempio. Crea prima il tuo armadietto.",
+  "item.type_code": "Digita il codice stampato sulla confezione",
+  "item.type_code_apply": "Usa questo codice"
 }

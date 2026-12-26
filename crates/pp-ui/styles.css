@@ -378,3 +378,8 @@ body:has(.onboarding) { padding-bottom: 0; }
 .empty-art-sm { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; flex: none; }
 :root[data-theme="dark"] .empty-art-sm { filter: brightness(0.9); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .empty-art-sm { filter: brightness(0.9); } }
+.type-code summary { cursor: pointer; color: var(--primary); padding: 6px 0; }
+.type-code input { min-width: 0; }
+.demo-banner { font-size: 0.85rem; padding: 6px 12px; }
+.demo-banner { flex-wrap: wrap; text-align: center; }
+.type-code input { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-family: ui-monospace, monospace; font-size: 0.9rem; }

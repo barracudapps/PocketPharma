@@ -9,11 +9,12 @@ Read this file first to resume the work: each step is committed and pushed.
 | 2 | Official QR whitelist + "open official leaflet", URL confirmation for other QR | done |
 | 3 | Open sources: BDPM shortages / MITM / important info, CIMA psuministro, SAM check | done |
 | 4 | Pharmacy deep links (verified table) | done |
-| 5 | Midjourney illustrations (WebP, dark theme) | todo |
-| 6 | First launch / retention, Play listing in 7 languages | todo |
+| 5 | Midjourney illustrations (WebP, dark theme) | done |
+| 6 | First launch / retention, Play listing in 7 languages | done |
 | 7 | Emulator checks, screenshots | todo |
 | 8 | Release 1.1.0 (GitHub, local copy), Play command only | todo |
 
 ## Notes
 - 2026-12-26: the owner confirms commercial use of the Midjourney images is allowed (account on the Pro plan). Write it in `THIRD_PARTY_NOTICES.md` and in the copied `PROMPTS.md` if it goes into the repo.
 - Steps 1-4 done: `gs1.rs` (IFA, PZN, NTIN, Code 32, AI 714-717), `links.rs` (QR whitelist, deep links aponeo.de + amicafarmacia.com; Medi-Market rejected, robots.txt), supply column (FR BDPM, ES CIMA, BE SAM SupplyProblem; SAM prices not used). Docs: `technical/links.md`, `technical/catalogue.md`.
+- Steps 5-6 done: art in `crates/pp-ui/assets/art` (choices in `docs/assets/illustrations/PROMPTS.md`), demo mode (`AppState::start_demo`), disclaimer merged into welcome, optional first name, listings + whatsnew 1.1.0.

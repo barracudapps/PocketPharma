@@ -1080,5 +1080,7 @@
   "demo.try": "Echar un vistazo primero, con datos de ejemplo",
   "demo.banner": "Datos de ejemplo: nada de lo que cambie se guarda.",
   "demo.create": "Crear mi botiquín",
-  "demo.not_saved": "No disponible con los datos de ejemplo. Cree primero su botiquín."
+  "demo.not_saved": "No disponible con los datos de ejemplo. Cree primero su botiquín.",
+  "item.type_code": "Escribir el código impreso en la caja",
+  "item.type_code_apply": "Usar este código"
 }

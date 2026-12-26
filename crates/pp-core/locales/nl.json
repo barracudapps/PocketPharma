@@ -1080,5 +1080,7 @@
   "demo.try": "Eerst rondkijken, met voorbeeldgegevens",
   "demo.banner": "Voorbeeldgegevens: niets wat u wijzigt wordt bewaard.",
   "demo.create": "Mijn eigen kast maken",
-  "demo.not_saved": "Niet beschikbaar met de voorbeeldgegevens. Maak eerst uw eigen kast."
+  "demo.not_saved": "Niet beschikbaar met de voorbeeldgegevens. Maak eerst uw eigen kast.",
+  "item.type_code": "De code op de doos intypen",
+  "item.type_code_apply": "Deze code gebruiken"
 }
