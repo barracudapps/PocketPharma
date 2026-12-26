@@ -152,7 +152,7 @@ details.card summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .dose-time { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 3.2em; }
 /* Le nom garde une largeur lisible : si les boutons (longs en allemand ou en
    néerlandais) ne tiennent pas à côté, ils passent sur une ligne à part, sous le nom. */
-.dose > .grow { flex: 1 1 8.5rem; }
+.dose > .grow { flex: 1 1 11rem; }
 .dose > .grow > strong { overflow-wrap: break-word; hyphens: auto; }
 .dose-actions { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
 .empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 32px 16px; color: var(--muted); }
