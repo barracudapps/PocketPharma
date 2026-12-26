@@ -140,9 +140,22 @@ export async function scanBarcode(hint) {
     try {
       const perm = await invoke("plugin:barcode-scanner|request_permissions");
       if (perm && (perm === "denied" || perm.camera === "denied")) return null;
-      const r = await invoke("plugin:barcode-scanner|scan", {
-        windowed: false, formats: ["QR_CODE", "EAN_13", "EAN_8", "DATA_MATRIX", "CODE_128", "CODE_39", "UPC_A"],
-      });
+      // Le scanner plein écran n'a pas de bouton Annuler : le retour Android doit
+      // l'annuler au lieu de fermer l'app. Une entrée d'historique fait passer
+      // le retour par la WebView (popstate), d'où l'appel à `cancel`.
+      let backed = false;
+      const onPop = () => { backed = true; invoke("plugin:barcode-scanner|cancel").catch(() => {}); };
+      history.pushState({ ppScan: true }, "");
+      window.addEventListener("popstate", onPop);
+      let r;
+      try {
+        r = await invoke("plugin:barcode-scanner|scan", {
+          windowed: false, formats: ["QR_CODE", "EAN_13", "EAN_8", "DATA_MATRIX", "CODE_128", "CODE_39", "UPC_A"],
+        });
+      } finally {
+        window.removeEventListener("popstate", onPop);
+        if (!backed) history.back();
+      }
       return r && r.content ? withSymbology(r.format, r.content) : null;
     } catch (e) { console.warn("scan", e); return null; }
   }
