@@ -1082,5 +1082,12 @@
   "demo.create": "Criar o meu armário",
   "demo.not_saved": "Indisponível com os dados de exemplo. Crie primeiro o seu armário.",
   "item.type_code": "Escrever o código impresso na caixa",
-  "item.type_code_apply": "Usar este código"
+  "item.type_code_apply": "Usar este código",
+  "home.greeting_plain": "Olá",
+  "country.de": "a Alemanha",
+  "country.at": "a Áustria",
+  "country.pt": "Portugal",
+  "country.nl": "os Países Baixos",
+  "country.lu": "o Luxemburgo",
+  "country.ch": "a Suíça"
 }

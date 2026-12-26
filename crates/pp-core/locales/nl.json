@@ -1082,5 +1082,12 @@
   "demo.create": "Mijn eigen kast maken",
   "demo.not_saved": "Niet beschikbaar met de voorbeeldgegevens. Maak eerst uw eigen kast.",
   "item.type_code": "De code op de doos intypen",
-  "item.type_code_apply": "Deze code gebruiken"
+  "item.type_code_apply": "Deze code gebruiken",
+  "home.greeting_plain": "Hallo",
+  "country.de": "Duitsland",
+  "country.at": "Oostenrijk",
+  "country.pt": "Portugal",
+  "country.nl": "Nederland",
+  "country.lu": "Luxemburg",
+  "country.ch": "Zwitserland"
 }

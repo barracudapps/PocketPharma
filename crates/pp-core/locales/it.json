@@ -1051,7 +1051,7 @@
   "sam.licence_accept": "Ho letto e accetto la licenza di riutilizzo della banca dati SAM.",
   "sam.licence_enable": "Attiva i medicinali belgi",
   "scan.recognised_code": "Riconosciuto: {code}.",
-  "scan.no_open_catalogue": "Per {country} non esiste un catalogo aperto dei medicinali: PocketPharma non può trovare il nome da sola.",
+  "scan.no_open_catalogue": "Non esiste un catalogo aperto dei medicinali per {country}: PocketPharma non può trovare il nome da sola.",
   "scan.type_name": "Inserisci il nome una volta: verrà ricordato per la prossima scansione.",
   "scan.official_qr": "Codice QR ufficiale ({agency}).",
   "scan.official_host": "Apre {host} nel browser.",
@@ -1082,5 +1082,12 @@
   "demo.create": "Crea il mio armadietto",
   "demo.not_saved": "Non disponibile con i dati di esempio. Crea prima il tuo armadietto.",
   "item.type_code": "Digita il codice stampato sulla confezione",
-  "item.type_code_apply": "Usa questo codice"
+  "item.type_code_apply": "Usa questo codice",
+  "home.greeting_plain": "Ciao",
+  "country.de": "la Germania",
+  "country.at": "l’Austria",
+  "country.pt": "il Portogallo",
+  "country.nl": "i Paesi Bassi",
+  "country.lu": "il Lussemburgo",
+  "country.ch": "la Svizzera"
 }

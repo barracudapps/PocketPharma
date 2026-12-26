@@ -53,7 +53,14 @@ pub fn HomePage() -> impl IntoView {
     view! {
         <div class="page">
             <header class="page-header home-header">
-                <h1 id="page-title" tabindex="-1">{move || trf("home.greeting", &[("name", &name())])}</h1>
+                <h1 id="page-title" tabindex="-1">{move || {
+                    // Prénom non saisi au premier lancement (« Moi », « Me »…) : salut simple.
+                    let n = name();
+                    let default = pp_core::Lang::ALL
+                        .iter()
+                        .any(|l| pp_core::t(*l, "onboarding.default_name") == n);
+                    if n.trim().is_empty() || default { tr("home.greeting_plain") } else { trf("home.greeting", &[("name", &n)]) }
+                }}</h1>
                 <button class="icon-btn" type="button" on:click=move |_| st.go(Page::Settings) aria-label=move || tr("nav.settings")>
                     <Icon name="settings"/>
                 </button>

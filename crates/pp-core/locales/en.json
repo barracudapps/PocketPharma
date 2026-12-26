@@ -1082,5 +1082,12 @@
   "demo.create": "Create my own cabinet",
   "demo.not_saved": "Not available with the example data. Create your own cabinet first.",
   "item.type_code": "Type the code printed on the box",
-  "item.type_code_apply": "Use this code"
+  "item.type_code_apply": "Use this code",
+  "home.greeting_plain": "Hello",
+  "country.de": "Germany",
+  "country.at": "Austria",
+  "country.pt": "Portugal",
+  "country.nl": "the Netherlands",
+  "country.lu": "Luxembourg",
+  "country.ch": "Switzerland"
 }

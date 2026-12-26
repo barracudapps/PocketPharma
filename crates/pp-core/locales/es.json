@@ -1082,5 +1082,12 @@
   "demo.create": "Crear mi botiquín",
   "demo.not_saved": "No disponible con los datos de ejemplo. Cree primero su botiquín.",
   "item.type_code": "Escribir el código impreso en la caja",
-  "item.type_code_apply": "Usar este código"
+  "item.type_code_apply": "Usar este código",
+  "home.greeting_plain": "Hola",
+  "country.de": "Alemania",
+  "country.at": "Austria",
+  "country.pt": "Portugal",
+  "country.nl": "los Países Bajos",
+  "country.lu": "Luxemburgo",
+  "country.ch": "Suiza"
 }

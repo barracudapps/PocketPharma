@@ -1082,5 +1082,12 @@
   "demo.create": "Meine eigene Hausapotheke anlegen",
   "demo.not_saved": "Mit den Beispieldaten nicht verfügbar. Legen Sie zuerst Ihre Hausapotheke an.",
   "item.type_code": "Den Code auf der Packung eingeben",
-  "item.type_code_apply": "Diesen Code verwenden"
+  "item.type_code_apply": "Diesen Code verwenden",
+  "home.greeting_plain": "Hallo",
+  "country.de": "Deutschland",
+  "country.at": "Österreich",
+  "country.pt": "Portugal",
+  "country.nl": "die Niederlande",
+  "country.lu": "Luxemburg",
+  "country.ch": "die Schweiz"
 }

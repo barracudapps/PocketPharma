@@ -56,6 +56,12 @@ pub fn pharmacy_links(country: &str, data: &ScanData) -> Vec<(&'static str, Stri
 
 /// Nom de pays pour les messages (langue du pays, comme dans les réglages).
 pub fn country_label(cc: &str) -> String {
+    // Nom traduit pour les pays sans catalogue ouvert, sinon le nom local.
+    let key = format!("country.{}", cc.to_ascii_lowercase());
+    let t = tr_now(&key);
+    if t != key {
+        return t;
+    }
     match crate::pages::settings::country_name(cc) {
         "" => cc.to_string(),
         n => n.to_string(),

@@ -1051,7 +1051,7 @@
   "sam.licence_accept": "J’ai lu et j’accepte la licence de réutilisation de la base SAM.",
   "sam.licence_enable": "Activer les médicaments belges",
   "scan.recognised_code": "Reconnu : {code}.",
-  "scan.no_open_catalogue": "Il n’existe pas de catalogue ouvert des médicaments pour {country} : PocketPharma ne peut pas trouver le nom seul.",
+  "scan.no_open_catalogue": "Il n’existe pas de catalogue ouvert des médicaments pour {country} : PocketPharma ne peut pas trouver le nom seule.",
   "scan.type_name": "Saisissez le nom une fois : il sera retenu pour le prochain scan.",
   "scan.official_qr": "Code QR officiel ({agency}).",
   "scan.official_host": "Ouvre {host} dans votre navigateur.",
@@ -1082,5 +1082,12 @@
   "demo.create": "Créer ma propre armoire",
   "demo.not_saved": "Indisponible avec les données d’exemple. Créez d’abord votre armoire.",
   "item.type_code": "Saisir le code imprimé sur la boîte",
-  "item.type_code_apply": "Utiliser ce code"
+  "item.type_code_apply": "Utiliser ce code",
+  "home.greeting_plain": "Bonjour",
+  "country.de": "l’Allemagne",
+  "country.at": "l’Autriche",
+  "country.pt": "le Portugal",
+  "country.nl": "les Pays-Bas",
+  "country.lu": "le Luxembourg",
+  "country.ch": "la Suisse"
 }
