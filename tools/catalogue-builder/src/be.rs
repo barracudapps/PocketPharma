@@ -66,6 +66,9 @@ struct Pack {
     leaflet_fr: String,
     leaflet_nl: String,
     cnks: Vec<String>,
+    /// Problème d'approvisionnement en cours (`SupplyProblem` valide à la date de build) :
+    /// (début, fin prévue, raison FR, raison NL).
+    supply: Option<(String, String, String, String)>,
 }
 
 #[derive(Default)]
@@ -138,7 +141,25 @@ fn desc_strength(d: &str) -> Option<String> {
     (!num.is_empty() && !den.is_empty()).then(|| format!("{num}/{den}"))
 }
 
-fn finish(a: Amp) -> (usize, Vec<Row>) {
+/// Colonne `supply` d'un problème d'approvisionnement SAM.
+fn supply_field(sp: &Option<(String, String, String, String)>, today: &str) -> String {
+    use pp_core::catalogue::{Supply, SupplyStatus};
+    let Some((from, end, fr, nl)) = sp else {
+        return String::new();
+    };
+    let d = |x: &str| chrono::NaiveDate::parse_from_str(x.get(..10).unwrap_or(x), "%Y-%m-%d").ok();
+    Supply {
+        status: SupplyStatus::Problem,
+        since: d(from),
+        until: d(end),
+        as_of: d(today),
+        // Texte tel que publié (pas de traduction, comme l'exige la licence SAM).
+        note: clean(if fr.is_empty() { nl } else { fr }),
+    }
+    .to_field()
+}
+
+fn finish(a: Amp, today: &str) -> (usize, Vec<Row>) {
     let read = a.packs.len();
     if !a.current || a.status != "AUTHORIZED" {
         return (read, vec![]);
@@ -208,7 +229,7 @@ fn finish(a: Amp) -> (usize, Vec<Row>) {
             form_text: format!("{} {}", a.form_fr, a.form_nl),
             rx: is_rx(&p.modus),
             leaflet,
-            supply: String::new(),
+            supply: supply_field(&p.supply, today),
         });
     }
     (read, rows)
@@ -284,6 +305,10 @@ impl Parser<'_> {
         } else if at(&self.stack, &["Amp", "Ampp", "Data", "DeliveryModus"]) {
             if let Some(p) = self.pack.as_mut() {
                 p.modus = attr(e, "code");
+            }
+        } else if at(&self.stack, &["Amp", "Ampp", "SupplyProblem", "Data"]) {
+            if let Some(p) = self.pack.as_mut() {
+                p.supply = Some((attr(e, "from"), String::new(), String::new(), String::new()));
             }
         } else if at(&self.stack, &["Amp", "Ampp", "Dmpp"]) {
             if attr(e, "codeType") == "CNK" {
@@ -368,6 +393,15 @@ impl Parser<'_> {
                 p.leaflet_fr = leaflet_id(v);
             } else if at(&self.stack, &["Amp", "Ampp", "Data", "LeafletLink", "Nl"]) {
                 p.leaflet_nl = leaflet_id(v);
+            } else if let Some(sp) = p.supply.as_mut() {
+                const S: [&str; 4] = ["Amp", "Ampp", "SupplyProblem", "Data"];
+                if at(&self.stack, &[&S[..], &["ExpectedEndOn"]].concat()) {
+                    sp.1 = v.into();
+                } else if at(&self.stack, &[&S[..], &["Reason", "Fr"]].concat()) {
+                    sp.2 = v.into();
+                } else if at(&self.stack, &[&S[..], &["Reason", "Nl"]].concat()) {
+                    sp.3 = v.into();
+                }
             }
         }
     }
@@ -393,7 +427,7 @@ impl Parser<'_> {
             }
         } else if at(&self.stack, &["Amp"]) {
             if let Some(a) = self.amp.take() {
-                let (read, rows) = finish(a);
+                let (read, rows) = finish(a, self.today);
                 self.read += read;
                 self.rows.extend(rows);
             }
@@ -482,6 +516,8 @@ mod tests {
     <ns4:DeliveryModus code="TF"><ns5:Description><ns2:Fr>Délivrance libre</ns2:Fr></ns5:Description></ns4:DeliveryModus>
    </ns4:Data>
    <ns4:Commercialization><ns4:Data from="2020-02-01"/></ns4:Commercialization>
+   <ns4:SupplyProblem><ns4:Data from="2026-11-20"><ExpectedEndOn>2027-01-31</ExpectedEndOn><ReportedOn>2026-11-19</ReportedOn>
+    <Reason><ns2:Fr>Problème de production</ns2:Fr><ns2:Nl>Productieprobleem</ns2:Nl></Reason></ns4:Data></ns4:SupplyProblem>
    <ns4:Dmpp ProductId="a" deliveryEnvironment="P" code="4757811" codeType="CNK"><ns4:Data from="2020-01-01"><Price>3</Price></ns4:Data></ns4:Dmpp>
    <ns4:Dmpp ProductId="b" deliveryEnvironment="H" code="4757829" codeType="CNK"><ns4:Data from="2020-01-01" to="2021-01-01"/></ns4:Dmpp>
    <ns4:Dmpp ProductId="c" deliveryEnvironment="A" code="4757837" codeType="CNK"><ns4:Data from="2020-01-01"/></ns4:Dmpp>
@@ -543,6 +579,12 @@ mod tests {
             d.leaflet,
             "655e0957e524702e9be51746/655e0962e524702e9be5174e"
         );
+        // SupplyProblem valide à la date de build : raison FR telle que publiée.
+        assert_eq!(
+            d.supply,
+            "P|2026-11-20|2027-01-31|2026-12-01|Problème de production"
+        );
+        assert!(rows[1].supply.is_empty());
         let i = &rows[1];
         assert_eq!(i.gtin14, "05400000000015,00000000046128");
         assert!(i.rx);

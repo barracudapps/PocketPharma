@@ -15,6 +15,16 @@ Sources: `crates/pp-core/src/catalogue.rs`, `crates/pp-core/src/gs1.rs`, `tools/
 
 Belgium is the primary market of the project: a scanned Belgian CNK barcode or FMD DataMatrix finds the medicine in `be.tsv.z` (about 10 200 commercialised packs, 326 KB).
 
+Supply status sources (format 3, `supply` column, refreshed by the monthly catalogue job; checked 2026-12-26):
+
+| Country | Source | Licence / reuse | Content used |
+|---|---|---|---|
+| France | ANSM, BDPM `CIS_CIP_Dispo_Spec.txt` (`https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_Dispo_Spec.txt`; columns from `Contenu_et_format_des_fichiers_telechargeables_dans_la_BDM_v5.pdf`) | Licence Ouverte, same as the catalogue: cite the BDPM and the update date, do not alter the meaning, do not suggest an endorsement by ANSM, HAS or UNCAM | status 1 shortage, 2 tension, 3 stopped, 4 back in supply; start date (date of return for 4); link to the ANSM page (only `https://ansm.sante.fr/…`) |
+| Spain | AEMPS, CIMA REST `psuministro` (`https://cima.aemps.es/cima/rest/psuministro?pagina=<n>`, documented in "CIMA REST API v1.19", `https://sede.aemps.gob.es/docs/CIMA-REST-API_1_19.pdf`) | AEMPS legal notice (`https://www.aemps.gob.es/avisoLegal/`): reproduction allowed when the origin is cited, with the date of the data | active entries only (`activo`); `fini`, `ffin`, `observ` (Spanish, shown as published); matched by CN |
+| Belgium | SAM v2 export, `Ampp/SupplyProblem` (XSD 5, `SupplyProblemFullDataType`: `Data from/to`, `ExpectedEndOn`, `Reason`…) | SAM reuse licence, as for the catalogue (attribution and "unofficial reuse" notice shown on the sheet) | entry valid on the build date: start, expected end, reason in French (Dutch if missing), untranslated |
+
+Not used: `CIS_MITM.txt` (list of major therapeutic interest medicines: an obligation for manufacturers, of little use to a household), `CIS_InfoImportantes.txt` (generated on demand; the download of 2026-12-26 was empty, to revisit), SAM `Dmpp/Price` (a price per delivery environment, not clearly the public price without the SAM documentation tables; prices are therefore not shown).
+
 Before enabling any new source, record the licence text, attribution wording and the date checked in this table and in `THIRD_PARTY_NOTICES.md`. A licence the publisher has not confirmed in writing is treated as "not allowed".
 
 ## Catalogue format
@@ -23,10 +33,10 @@ Per country, `<cc>.tsv.z` is a DEFLATE-compressed TSV; `index.json` lists countr
 
 ```
 # <source> | <licence> | generated <date> | <n> products | country <CC>
-gtin14 \t name \t ingredients(;) \t strength \t form_code \t rx(0|1) \t strength_mg \t leaflet
+gtin14 \t name \t ingredients(;) \t strength \t form_code \t rx(0|1) \t strength_mg \t leaflet \t supply
 ```
 
-Format 2 (`"format": 2` in `index.json`) adds the `leaflet` column and the `country` header field; format-1 files (7 columns) still parse with an empty leaflet.
+Format 2 (`"format": 2` in `index.json`) adds the `leaflet` column and the `country` header field; format-1 files (7 columns) still parse with an empty leaflet. Format 3 adds a trailing `supply` column (`status|since|until|as_of|note`, see `catalogue::Supply`; empty when the agency lists nothing); older readers ignore it.
 
 - `gtin14`: 14 digits, unique per row (`build_tsv` drops duplicates and non-14-digit codes). A row may list several codes separated by commas (Belgium: the FMD GTIN-14 first, then each CNK); `Catalogue` indexes every code, `Product::gtin` is the first, and a search returns the product once.
 - `form_code`: three-letter code (`tab cap syr drp sac spr crm oin gel sup inj inh pat loz eye oth`), from `catalogue::guess_form` on the free-text form (FR/ES/IT/EN/NL/DE keywords).

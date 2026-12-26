@@ -42,11 +42,11 @@
   {
     "country": "BE",
     "file": "be.tsv.z",
-    "format": 2,
-    "generated": "2026-12-01",
+    "format": 3,
+    "generated": "2026-12-26",
     "licence": "Licence de réutilisation SAM (AFMPS, CBIP, INAMI, SPF Économie, 2023-06-08)",
     "licence_url": "https://www.inami.fgov.be/SiteCollectionDocuments/accord_licence_reutilisation_software_20230608.docx",
-    "products": 10179,
-    "source": "AFMPS/FAMHP – SAM v2 (export 12757 du 2026-12-01, XSD 5)"
+    "products": 10169,
+    "source": "AFMPS/FAMHP – SAM v2 (export 12858 du 2026-12-26, XSD 5)"
   }
 ]

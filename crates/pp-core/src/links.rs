@@ -202,7 +202,24 @@ pub struct PharmacyLink {
 }
 
 /// Table de configuration, documentée dans `docs/technical/links.md`.
-pub const PHARMACY_LINKS: &[PharmacyLink] = &[];
+/// Seuls les sites dont le modèle a été rouvert le 2026-12-26 (robots.txt
+/// respecté, bon produit affiché, aucun paramètre de suivi) y figurent.
+pub const PHARMACY_LINKS: &[PharmacyLink] = &[
+    PharmacyLink {
+        site: "aponeo.de",
+        country: "DE",
+        code: CodeType::Pzn,
+        template: "https://www.aponeo.de/suche/?s={code}",
+        checked: "2026-12-26",
+    },
+    PharmacyLink {
+        site: "amicafarmacia.com",
+        country: "IT",
+        code: CodeType::Aic,
+        template: "https://www.amicafarmacia.com/search?q={code}",
+        checked: "2026-12-26",
+    },
+];
 
 /// Code du type demandé, déduit d'un scan ou d'un code saisi.
 pub fn code_of(kind: CodeType, data: &ScanData) -> Option<String> {
@@ -359,5 +376,17 @@ mod tests {
             }
             assert!(pharmacy_links("XX", &parse("-05020875")).is_empty());
         }
+        assert_eq!(
+            pharmacy_links("de", &parse("-14190180")),
+            vec![(
+                "aponeo.de",
+                "https://www.aponeo.de/suche/?s=14190180".to_string()
+            )]
+        );
+        assert!(
+            pharmacy_links("BE", &parse("-14190180")).is_empty(),
+            "wrong country"
+        );
+        assert_eq!(pharmacy_links("IT", &parse("A012745168")).len(), 1);
     }
 }

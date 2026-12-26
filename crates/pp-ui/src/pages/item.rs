@@ -563,6 +563,7 @@ fn SupplyCard(item: StockItem) -> impl IntoView {
         let source = match country {
             "FR" => "ANSM – BDPM",
             "ES" => "AEMPS – CIMA",
+            "BE" => "AFMPS – SAM v2",
             other => other,
         };
         let serious = matches!(

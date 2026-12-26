@@ -47,8 +47,8 @@ pub enum NationalScheme {
     Ndc,
     /// Italy, AIC (AI 716, Code 32, bollino).
     Aic,
-    /// Other national number (AI 717).
-    Other,
+    /// Costa Rica, Sanitary Register Number (AI 717).
+    Srn,
 }
 
 impl NationalScheme {
@@ -62,7 +62,7 @@ impl NationalScheme {
             Self::Aim => "AIM",
             Self::Ndc => "NDC",
             Self::Aic => "AIC",
-            Self::Other => "NHRN",
+            Self::Srn => "SRN",
         }
     }
     /// Country (ISO 3166 alpha-2) of the scheme, when there is one.
@@ -75,7 +75,7 @@ impl NationalScheme {
             Self::Aim => Some("PT"),
             Self::Ndc => Some("US"),
             Self::Aic => Some("IT"),
-            Self::Other => None,
+            Self::Srn => Some("CR"),
         }
     }
 }
@@ -512,7 +512,7 @@ fn apply(out: &mut ScanData, ai: &str, data: &str) {
         "714" => NationalScheme::Aim,
         "715" => NationalScheme::Ndc,
         "716" => NationalScheme::Aic,
-        "717" => NationalScheme::Other,
+        "717" => NationalScheme::Srn,
         _ => return,
     };
     out.national_code = data.to_string();
@@ -606,7 +606,7 @@ mod tests {
         let us = parse("0100312345678906\u{1d}7150312345678");
         assert_eq!(us.national_scheme, Some(NationalScheme::Ndc));
         let other = parse("(01)05601234567893(717)1234");
-        assert_eq!(other.national_scheme, Some(NationalScheme::Other));
+        assert_eq!(other.national_scheme, Some(NationalScheme::Srn));
         assert_eq!(other.national_code, "1234");
     }
 
@@ -618,6 +618,9 @@ mod tests {
         assert!(pzn_check_ok("14190180"));
         assert!(!pzn_check_ok("12345670"));
         assert_eq!(pzn_from_ppn("111234567842").as_deref(), Some("12345678"));
+        // Exemple IFA (« Technical Information regarding PZN Coding ») : somme 3409, clé 14.
+        assert_eq!(pzn_from_ppn("110375286414").as_deref(), Some("03752864"));
+        assert!(pzn_check_ok("27580899"));
         assert_eq!(pzn_from_ppn("111234567843"), None, "bad PPN check");
         assert_eq!(ntin_from_pzn("12345678").as_deref(), Some("04150123456782"));
         assert_eq!(pzn_from_gtin("04150123456782").as_deref(), Some("12345678"));
