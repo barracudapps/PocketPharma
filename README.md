@@ -319,7 +319,7 @@ Il n'y a pas de sauvegarde automatique dans le cloud : **les sauvegardes sont de
 **Par le catalogue (illustré ci-contre).**
 
 1. Dans **Armoire**, touchez **+**.
-2. Ouvrez **Rechercher dans le catalogue officiel** et tapez quelques lettres : `doliprane 1000`.
+2. Ouvrez **Rechercher dans le catalogue officiel** et tapez quelques lettres : `paracétamol 1000`.
 3. Touchez le bon produit : nom, principe actif, dosage, forme et code-barres sont remplis.
 4. Indiquez la **quantité restante**, la **date de péremption** et, si vous voulez, l'**emplacement**.
 5. Dans **Détails**, ajoutez au besoin le lot, le seuil de stock bas ou le maximum d'unités par 24 h.

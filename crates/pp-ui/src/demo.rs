@@ -1,5 +1,7 @@
 //! Demo data for development, manual testing and screenshots.
 //! Compiled only in debug builds; activated with `?demo` or `?demo=pro`.
+//! Noms génériques uniquement (DCI + dosage) : aucune marque déposée ne doit
+//! apparaître dans les captures, les GIF ni la vidéo.
 #![allow(clippy::too_many_arguments)]
 
 use chrono::{Duration, NaiveDate, NaiveDateTime};
@@ -76,11 +78,11 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
     let doli_name = l(
         lang,
         [
-            "Doliprane 1000 mg",
+            "Paracétamol 1000 mg",
             "Paracetamol 1000 mg",
             "Paracetamol 1000 mg",
             "Paracetamol 1000 mg",
-            "Tachipirina 1000 mg",
+            "Paracetamolo 1000 mg",
             "Paracetamol 1000 mg",
             "Paracetamol 1000 mg",
         ],
@@ -155,7 +157,6 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         today + Duration::days(18),
         now,
     );
-    doli.gtin = "03400935955838".into();
     doli.low_stock_threshold = Some(4.0);
     doli.location = l(
         lang,
@@ -170,7 +171,18 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         ],
     );
     let nuro = item(
-        "Nurofen 400 mg",
+        &l(
+            lang,
+            [
+                "Ibuprofène 400 mg",
+                "Ibuprofen 400 mg",
+                "Ibuprofen 400 mg",
+                "Ibuprofen 400 mg",
+                "Ibuprofene 400 mg",
+                "Ibuprofeno 400 mg",
+                "Ibuprofeno 400 mg",
+            ],
+        ),
         &[&l(
             lang,
             [
@@ -246,7 +258,18 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         now,
     );
     let mov = item(
-        "Movicol",
+        &l(
+            lang,
+            [
+                "Macrogol 3350 13,8 g",
+                "Macrogol 3350 13,8 g",
+                "Macrogol 3350 13.8 g",
+                "Macrogol 3350 13,8 g",
+                "Macrogol 3350 13,8 g",
+                "Macrogol 3350 13,8 g",
+                "Macrogol 3350 13,8 g",
+            ],
+        ),
         &["macrogol 3350"],
         "13,8 g",
         None,
@@ -259,13 +282,13 @@ pub fn personal(lang: Lang, now: NaiveDateTime) -> Vault {
         &l(
             lang,
             [
-                "Otrivine 0,1 %",
-                "Otrivine 0,1 %",
-                "Otrivin 0.1%",
-                "Otriven 0,1 %",
-                "Otrivin 0,1%",
-                "Otrivin 0,1%",
-                "Otrivin 0,1 %",
+                "Xylométazoline 0,1 %",
+                "Xylometazoline 0,1 %",
+                "Xylometazoline 0.1%",
+                "Xylometazolin 0,1 %",
+                "Xilometazolina 0,1%",
+                "Xilometazolina 0,1%",
+                "Xilometazolina 0,1 %",
             ],
         ),
         &[&l(
