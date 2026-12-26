@@ -19,6 +19,10 @@ PocketPharma includes or uses the data and software below. A complete, machine-r
 | Map data and tiles, points of interest, geocoding | OpenStreetMap contributors via OpenStreetMap Foundation tile servers, Overpass API, Nominatim | Open Database Licence (ODbL) 1.0 for the data; tiles under the OSM tile usage policy | (c) OpenStreetMap contributors, shown on the map |
 | Self-medication knowledge base | Curated by the project from public patient leaflets and product information (EMA, FAMHP/AFMPS, ANSM, BCFI/CBIP) | Project content, general information only | Sources named in `crates/pp-core/data/kb.json` |
 
+## Illustrations
+
+The illustrations in `crates/pp-ui/assets/art/` (empty states, onboarding, dosage forms) and the Play Store header were generated with Midjourney on the owner's paid plan (Pro). Midjourney's terms give paid subscribers ownership of the images they generate, commercial use included; the owner confirmed commercial use on 2026-12-26. Prompts and choices: `docs/assets/illustrations/PROMPTS.md`. No real person, brand or logo is depicted.
+
 Belgian medicines come from SAM v2 (see the Data table): the licence requires the source and SAM v2 version, the logos of the managers (AFMPS/FAMHP, CBIP/BCFI, INAMI/RIZIV, FPS Economy), the date of the last update and a notice that the reuse is not official and not approved by the licensor to be shown by the app, and the licence to be imposed on its users.
 
 The catalogues are produced by `tools/catalogue-builder` and carry source, licence and generation date in their header and in `index.json`.

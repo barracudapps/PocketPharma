@@ -71,6 +71,8 @@ pub struct AppState {
     pub update_ready: RwSignal<Option<String>>,
     /// Bumped every 30 s so "now"-dependent views refresh.
     pub tick: RwSignal<u64>,
+    /// Mode démo : données d'exemple en mémoire, sans clé, rien n'est écrit.
+    pub demo: RwSignal<bool>,
 }
 
 thread_local! {
@@ -157,6 +159,7 @@ impl AppState {
             info: RwSignal::new(Default::default()),
             update_ready: RwSignal::new(None),
             tick: RwSignal::new(0),
+            demo: RwSignal::new(false),
         }
     }
 
@@ -247,7 +250,30 @@ impl AppState {
     }
 
     /// Create a new vault (onboarding / restore) with the chosen secret.
+    /// Ouvre la démo : coffre d'exemple en mémoire, sans clé. `persist` ne fait
+    /// alors rien (pas d'écriture, pas de rappel programmé).
+    pub fn start_demo(&self) {
+        let lang = self.lang.get_untracked();
+        let mut v = crate::demo::personal(lang, now());
+        v.settings.country = demo_country(lang).into();
+        self.key.set_value(None);
+        self.demo.set(true);
+        self.vault.set(Some(v));
+        self.after_unlock();
+    }
+
+    /// Quitte la démo et revient au premier lancement.
+    pub fn end_demo(&self) {
+        self.demo.set(false);
+        self.key.set_value(None);
+        self.vault.set(None);
+        self.catalogue.set(None);
+        self.history.set_value(vec![]);
+        self.phase.set(Phase::Onboarding);
+    }
+
     pub async fn create(&self, mut v: Vault, lock: LockKind, secret: &str) -> Result<(), String> {
+        self.demo.set(false);
         sleep_ms(30).await; // let the UI paint the spinner before Argon2 runs
         v.lock = lock;
         let key = SealKey::create(secret, KdfParams::default()).map_err(|e| e.to_string())?;
@@ -264,6 +290,9 @@ impl AppState {
 
     /// Change PIN/password: new salt, new key, rewrite.
     pub async fn change_secret(&self, lock: LockKind, secret: &str) -> Result<(), String> {
+        if self.demo.get_untracked() {
+            return Err(tr_now("demo.not_saved"));
+        }
         sleep_ms(30).await;
         let key = SealKey::create(secret, KdfParams::default()).map_err(|e| e.to_string())?;
         self.vault.update(|v| {
@@ -455,4 +484,16 @@ pub fn register_failure() {
 pub fn reset_failures() {
     bridge::prefSet("fails", "0");
     bridge::prefSet("fail_until", "0");
+}
+
+/// Pays de la démo d'après la langue (catalogue cohérent avec les noms d'exemple).
+fn demo_country(lang: Lang) -> &'static str {
+    match lang {
+        Lang::Fr => "FR",
+        Lang::Es => "ES",
+        Lang::It => "IT",
+        Lang::De => "DE",
+        Lang::Pt => "PT",
+        Lang::Nl | Lang::En => "BE",
+    }
 }

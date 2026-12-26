@@ -1073,5 +1073,12 @@
   "supply.until": "previsto até {date}",
   "supply.as_of": "Fonte: {source}, dados de {date}. O seu farmacêutico conhece a situação atual.",
   "supply.agency_note": "Nota da agência (tal como publicada): {note}",
-  "supply.official_page": "Página oficial da agência"
+  "supply.official_page": "Página oficial da agência",
+  "onboarding.default_name": "Eu",
+  "onboarding.your_name_optional": "O seu nome próprio (opcional)",
+  "onboarding.disclaimer_continue": "Compreendi, continuar",
+  "demo.try": "Primeiro explorar, com dados de exemplo",
+  "demo.banner": "Dados de exemplo: nada do que alterar é guardado.",
+  "demo.create": "Criar o meu armário",
+  "demo.not_saved": "Indisponível com os dados de exemplo. Crie primeiro o seu armário."
 }

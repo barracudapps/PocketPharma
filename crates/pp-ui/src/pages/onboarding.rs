@@ -16,7 +16,6 @@ use crate::state::{
 enum Step {
     Welcome,
     Profile,
-    Disclaimer,
     Lock,
     Transfer,
 }
@@ -34,12 +33,14 @@ pub fn Onboarding() -> impl IntoView {
     let finish = Callback::new(move |(lock, secret): (LockKind, String)| {
         busy.set(true);
         let lang = st.lang.get_untracked();
-        let mut v = Vault::new(
-            kind.get_untracked(),
-            name.get_untracked().trim(),
-            lang,
-            now(),
-        );
+        // Prénom facultatif pour un particulier : « Moi » par défaut, modifiable ensuite.
+        let typed = name.get_untracked().trim().to_string();
+        let shown = if typed.is_empty() {
+            tr_now("onboarding.default_name")
+        } else {
+            typed
+        };
+        let mut v = Vault::new(kind.get_untracked(), &shown, lang, now());
         v.profile.specialty = specialty.get_untracked().trim().to_string();
         v.settings.disclaimer_accepted = true;
         let tag = bridge::browserLanguage();
@@ -74,6 +75,7 @@ pub fn Onboarding() -> impl IntoView {
             {move || match step.get() {
                 Step::Welcome => view! {
                     <section class="stack">
+                        <img class="onboard-hero" src="art/onboard-welcome.webp" alt="" width="160" height="160"/>
                         <h1 id="page-title" tabindex="-1">{move || tr("onboarding.welcome")}</h1>
                         <p class="lead">{move || tr("onboarding.intro")}</p>
                         <div class="field">
@@ -85,11 +87,17 @@ pub fn Onboarding() -> impl IntoView {
                             </select>
                         </div>
                         <div class="card privacy-card">
+                            <img class="onboard-art" src="art/onboard-privacy.webp" alt="" width="96" height="96"/>
                             <h2><Icon name="lock"/>" "{move || tr("onboarding.privacy_title")}</h2>
                             <p>{move || tr("onboarding.privacy_body")}</p>
                         </div>
+                        // Avertissement (ex-écran séparé) : lu avant de continuer.
+                        <div class="disclaimer"><p>{move || tr("onboarding.disclaimer_body")}</p></div>
                         <button class="btn btn-primary btn-block" type="button" on:click=move |_| step.set(Step::Profile)>
-                            {move || tr("common.next")}
+                            {move || tr("onboarding.disclaimer_continue")}
+                        </button>
+                        <button class="btn btn-block" type="button" on:click=move |_| st.start_demo()>
+                            {move || tr("demo.try")}
                         </button>
                         <button class="btn btn-ghost btn-block" type="button" on:click=move |_| step.set(Step::Transfer)>
                             <Icon name="transfer"/>" "{move || tr("transfer.import")}
@@ -112,25 +120,16 @@ pub fn Onboarding() -> impl IntoView {
                                 }).collect_view()}
                         </div>
                         <p class="small muted">{move || tr("onboarding.profile_final")}</p>
-                        <TextField label=Signal::derive(move || if kind.get() == ProfileKind::Professional { tr("onboarding.your_name_pro") } else { tr("onboarding.your_name") })
-                            value=name required=true autocomplete="given-name"/>
+                        <TextField label=Signal::derive(move || if kind.get() == ProfileKind::Professional { tr("onboarding.your_name_pro") } else { tr("onboarding.your_name_optional") })
+                            value=name autocomplete="given-name"/>
                         <Show when=move || kind.get() == ProfileKind::Professional>
                             <TextField label=Signal::derive(move || tr("onboarding.specialty")) value=specialty/>
                         </Show>
                         <div class="row between">
                             <button class="btn" type="button" on:click=move |_| step.set(Step::Welcome)>{move || tr("common.back")}</button>
-                            <button class="btn btn-primary" type="button" disabled=move || name.get().trim().is_empty()
-                                on:click=move |_| step.set(Step::Disclaimer)>{move || tr("common.next")}</button>
-                        </div>
-                    </section>
-                }.into_any(),
-                Step::Disclaimer => view! {
-                    <section class="stack">
-                        <h1 id="page-title" tabindex="-1">{move || tr("onboarding.disclaimer_title")}</h1>
-                        <div class="disclaimer"><p>{move || tr("onboarding.disclaimer_body")}</p></div>
-                        <div class="row between">
-                            <button class="btn" type="button" on:click=move |_| step.set(Step::Profile)>{move || tr("common.back")}</button>
-                            <button class="btn btn-primary" type="button" on:click=move |_| step.set(Step::Lock)>{move || tr("onboarding.disclaimer_accept")}</button>
+                            <button class="btn btn-primary" type="button"
+                                disabled=move || kind.get() == ProfileKind::Professional && name.get().trim().is_empty()
+                                on:click=move |_| step.set(Step::Lock)>{move || tr("common.next")}</button>
                         </div>
                     </section>
                 }.into_any(),
@@ -144,7 +143,7 @@ pub fn Onboarding() -> impl IntoView {
                         <Show when=move || !error.get().is_empty()>
                             <p class="error" role="alert">{move || error.get()}</p>
                         </Show>
-                        <button class="btn btn-ghost" type="button" on:click=move |_| step.set(Step::Disclaimer)>{move || tr("common.back")}</button>
+                        <button class="btn btn-ghost" type="button" on:click=move |_| step.set(Step::Profile)>{move || tr("common.back")}</button>
                     </section>
                 }.into_any(),
                 Step::Transfer => view! {

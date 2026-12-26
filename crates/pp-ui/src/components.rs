@@ -157,10 +157,16 @@ pub fn Confirm(
 pub fn Empty(
     #[prop(into)] text: Signal<String>,
     #[prop(optional, into)] icon: Option<String>,
+    /// Illustration d'état vide (`assets/art/empty-*.webp`), à la place de l'icône.
+    #[prop(optional)]
+    art: Option<&'static str>,
 ) -> impl IntoView {
     view! {
         <div class="empty">
-            <Icon name=icon.unwrap_or_else(|| "box".into()) size=40/>
+            {match art {
+                Some(src) => view! { <img class="empty-art" src=src alt="" width="160" height="160" loading="lazy"/> }.into_any(),
+                None => view! { <Icon name=icon.unwrap_or_else(|| "box".into()) size=40/> }.into_any(),
+            }}
             <p>{move || text.get()}</p>
         </div>
     }
@@ -372,11 +378,43 @@ pub fn FormArt(
 ) -> impl IntoView {
     let (bg, art) = form_art_svg(form);
     let s = size.unwrap_or(52);
-    view! {
-        <span class="form-art" style:background=bg style:width=format!("{s}px") style:height=format!("{s}px") aria-hidden="true">
-            <svg viewBox="0 0 48 48" width=s height=s inner_html=art></svg>
-        </span>
+    match form_art_image(form) {
+        Some(src) => view! {
+            <span class="form-art form-art-img" style:width=format!("{s}px") style:height=format!("{s}px") aria-hidden="true">
+                <img src=src alt="" width=s height=s loading="lazy"/>
+            </span>
+        }
+        .into_any(),
+        None => view! {
+            <span class="form-art" style:background=bg style:width=format!("{s}px") style:height=format!("{s}px") aria-hidden="true">
+                <svg viewBox="0 0 48 48" width=s height=s inner_html=art></svg>
+            </span>
+        }
+        .into_any(),
     }
+}
+
+/// Illustration Midjourney retenue pour la forme (comparée à 96 px avec le
+/// pictogramme). Suppositoire, injection et pastille gardent le pictogramme :
+/// les images étaient ambiguës, et la pastille ressemblait à un bonbon.
+pub fn form_art_image(form: pp_core::model::DosageForm) -> Option<&'static str> {
+    use pp_core::model::DosageForm as F;
+    Some(match form {
+        F::Tablet => "art/form-tablet.webp",
+        F::Capsule => "art/form-capsule.webp",
+        F::Syrup => "art/form-syrup.webp",
+        F::Drops => "art/form-drops.webp",
+        F::EyeDrops => "art/form-eyedrops.webp",
+        F::Sachet => "art/form-sachet.webp",
+        F::Spray => "art/form-spray.webp",
+        F::Cream => "art/form-cream.webp",
+        F::Ointment => "art/form-ointment.webp",
+        F::Gel => "art/form-gel.webp",
+        F::Patch => "art/form-patch.webp",
+        F::Inhaler => "art/form-inhaler.webp",
+        F::Other => "art/form-other.webp",
+        F::Suppository | F::Injection | F::Lozenge => return None,
+    })
 }
 
 /// True when `code` is a product of the Belgian SAM catalogue.

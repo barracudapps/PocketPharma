@@ -76,7 +76,12 @@ pub fn HomePage() -> impl IntoView {
 
             <section class="section">
                 <h2 class="section-title">{move || tr("home.today_doses")}</h2>
-                <Show when=move || !doses.get().is_empty() fallback=move || view! { <p class="muted">{tr("home.no_doses")}</p> }>
+                <Show when=move || !doses.get().is_empty() fallback=move || view! {
+                    <div class="row gap empty-inline">
+                        <img class="empty-art-sm" src="art/empty-today.webp" alt="" width="72" height="72" loading="lazy"/>
+                        <p class="muted">{tr("home.no_doses")}</p>
+                    </div>
+                }>
                     <ul class="list">
                         <For each=move || doses.get() key=|d| (d.regimen_id.clone(), d.at, d.answered.clone().map(|a| a.0)) let:d>
                             <DoseRow dose=d/>
@@ -98,7 +103,12 @@ pub fn HomePage() -> impl IntoView {
 
             <section class="section">
                 <h2 class="section-title">{move || tr("home.alerts")}</h2>
-                <Show when=move || !alerts.get().is_empty() fallback=move || view! { <p class="ok-line"><Icon name="check"/>" "{tr("home.no_alerts")}</p> }>
+                <Show when=move || !alerts.get().is_empty() fallback=move || view! {
+                    <div class="row gap empty-inline">
+                        <img class="empty-art-sm" src="art/empty-alerts.webp" alt="" width="72" height="72" loading="lazy"/>
+                        <p class="ok-line"><Icon name="check"/>" "{tr("home.no_alerts")}</p>
+                    </div>
+                }>
                     <ul class="list">
                         <For each=move || alerts.get() key=|a| a.id.clone() let:a>
                             <AlertCard alert=a dismissable=true/>

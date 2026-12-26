@@ -107,7 +107,7 @@ pub fn TreatmentsPage() -> impl IntoView {
             {move || {
                 let g = groups();
                 if g.is_empty() {
-                    return view! { <Empty text=Signal::derive(|| tr("treat.empty")) icon="pill"/> }.into_any();
+                    return view! { <Empty text=Signal::derive(|| tr("treat.empty")) art="art/empty-treatments.webp"/> }.into_any();
                 }
                 g.into_iter().map(|(p, regs)| view! {
                     <section class="section">

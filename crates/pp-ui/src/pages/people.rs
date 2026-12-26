@@ -208,7 +208,7 @@ pub fn PeoplePage() -> impl IntoView {
             {move || {
                 let list = people();
                 if list.is_empty() {
-                    return view! { <Empty text=Signal::derive(|| tr("people.add")) icon="users"/> }.into_any();
+                    return view! { <Empty text=Signal::derive(|| tr("people.add")) art="art/empty-household.webp"/> }.into_any();
                 }
                 let today = now().date();
                 view! {

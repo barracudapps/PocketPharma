@@ -1073,5 +1073,12 @@
   "supply.until": "prévu jusqu’au {date}",
   "supply.as_of": "Source : {source}, données du {date}. Votre pharmacien connaît la situation actuelle.",
   "supply.agency_note": "Note de l’agence (telle que publiée) : {note}",
-  "supply.official_page": "Page officielle de l’agence"
+  "supply.official_page": "Page officielle de l’agence",
+  "onboarding.default_name": "Moi",
+  "onboarding.your_name_optional": "Votre prénom (facultatif)",
+  "onboarding.disclaimer_continue": "J’ai compris, continuer",
+  "demo.try": "D’abord faire le tour, avec des données d’exemple",
+  "demo.banner": "Données d’exemple : rien de ce que vous modifiez n’est enregistré.",
+  "demo.create": "Créer ma propre armoire",
+  "demo.not_saved": "Indisponible avec les données d’exemple. Créez d’abord votre armoire."
 }

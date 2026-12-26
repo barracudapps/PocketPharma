@@ -1073,5 +1073,12 @@
   "supply.until": "voraussichtlich bis {date}",
   "supply.as_of": "Quelle: {source}, Daten vom {date}. Ihre Apotheke kennt die aktuelle Lage.",
   "supply.agency_note": "Hinweis der Behörde (wie veröffentlicht): {note}",
-  "supply.official_page": "Offizielle Seite der Behörde"
+  "supply.official_page": "Offizielle Seite der Behörde",
+  "onboarding.default_name": "Ich",
+  "onboarding.your_name_optional": "Ihr Vorname (optional)",
+  "onboarding.disclaimer_continue": "Verstanden, weiter",
+  "demo.try": "Erst umsehen, mit Beispieldaten",
+  "demo.banner": "Beispieldaten: Änderungen werden nicht gespeichert.",
+  "demo.create": "Meine eigene Hausapotheke anlegen",
+  "demo.not_saved": "Mit den Beispieldaten nicht verfügbar. Legen Sie zuerst Ihre Hausapotheke an."
 }

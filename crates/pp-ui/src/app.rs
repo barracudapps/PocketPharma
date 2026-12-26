@@ -122,6 +122,12 @@ fn Shell() -> impl IntoView {
     let st = state();
     let _ = now();
     view! {
+        <Show when=move || st.demo.get()>
+            <div class="update-banner demo-banner" role="status">
+                <span>{move || tr("demo.banner")}</span>
+                <button class="btn btn-small btn-light" type="button" on:click=move |_| st.end_demo()>{move || tr("demo.create")}</button>
+            </div>
+        </Show>
         <Show when=move || st.update_ready.get().is_some()>
             <div class="update-banner" role="status">
                 <span>{move || crate::state::trf("home.update_ready", &[("version", &st.update_ready.get().unwrap_or_default())])}</span>

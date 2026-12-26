@@ -1073,5 +1073,12 @@
   "supply.until": "verwacht tot {date}",
   "supply.as_of": "Bron: {source}, gegevens van {date}. Uw apotheker kent de actuele situatie.",
   "supply.agency_note": "Opmerking van het agentschap (zoals gepubliceerd): {note}",
-  "supply.official_page": "Officiële pagina van het agentschap"
+  "supply.official_page": "Officiële pagina van het agentschap",
+  "onboarding.default_name": "Ik",
+  "onboarding.your_name_optional": "Uw voornaam (optioneel)",
+  "onboarding.disclaimer_continue": "Begrepen, doorgaan",
+  "demo.try": "Eerst rondkijken, met voorbeeldgegevens",
+  "demo.banner": "Voorbeeldgegevens: niets wat u wijzigt wordt bewaard.",
+  "demo.create": "Mijn eigen kast maken",
+  "demo.not_saved": "Niet beschikbaar met de voorbeeldgegevens. Maak eerst uw eigen kast."
 }

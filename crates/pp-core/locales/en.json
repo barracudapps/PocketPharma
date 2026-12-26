@@ -1073,5 +1073,12 @@
   "supply.until": "expected until {date}",
   "supply.as_of": "Source: {source}, data of {date}. Your pharmacist knows the current situation.",
   "supply.agency_note": "Note from the agency (as published): {note}",
-  "supply.official_page": "Official page of the agency"
+  "supply.official_page": "Official page of the agency",
+  "onboarding.default_name": "Me",
+  "onboarding.your_name_optional": "Your first name (optional)",
+  "onboarding.disclaimer_continue": "I understand, continue",
+  "demo.try": "Look around first, with example data",
+  "demo.banner": "Example data: nothing you change is saved.",
+  "demo.create": "Create my own cabinet",
+  "demo.not_saved": "Not available with the example data. Create your own cabinet first."
 }

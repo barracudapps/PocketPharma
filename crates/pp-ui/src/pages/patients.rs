@@ -146,7 +146,7 @@ pub fn PatientsPage() -> impl IntoView {
             {move || {
                 let l = list();
                 if l.is_empty() {
-                    view! { <Empty text=label("pro.empty") icon="users"/> }.into_any()
+                    view! { <Empty text=label("pro.empty") art="art/empty-caregivers.webp"/> }.into_any()
                 } else {
                     view! {
                         <ul class="list">

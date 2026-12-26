@@ -3,7 +3,6 @@
 mod app;
 mod bridge;
 mod components;
-#[cfg(debug_assertions)]
 mod demo;
 mod pages;
 mod state;

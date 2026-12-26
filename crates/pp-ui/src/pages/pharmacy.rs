@@ -136,7 +136,11 @@ pub fn PharmacyPage() -> impl IntoView {
                 </label>
             </div>
             <Show when=move || !items.get().is_empty() fallback=move || view! {
-                <Empty text=Signal::derive(move || tr(if total() == 0 { "pharmacy.empty" } else { "pharmacy.no_match" }))/>
+                {move || if total() == 0 {
+                    view! { <Empty text=Signal::derive(move || tr("pharmacy.empty")) art="art/empty-cabinet.webp"/> }.into_any()
+                } else {
+                    view! { <Empty text=Signal::derive(move || tr("pharmacy.no_match"))/> }.into_any()
+                }}
             }>
                 <ul class="list">
                     <For each=move || items.get() key=|i| (i.id.clone(), i.updated_at, i.quantity.to_bits()) let:item>
