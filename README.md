@@ -165,6 +165,10 @@ La navigation principale comprend : *Aujourd'hui*, *Armoire*, *Traitements*, *Sy
 
 - **Scan** du code-barres, d'un QR code ou du **DataMatrix GS1** des boîtes européennes : code produit (GTIN), **péremption**, **lot** et **numéro de série** sont remplis automatiquement. Si le produit est connu, le nom, la substance, le dosage et la forme aussi.
 - **Catalogue officiel embarqué** (Belgique, France, Espagne, Italie ; plus de 10 000 boîtes pour la Belgique, 17 000 pour la France), consultable hors ligne. En Belgique, le code **CNK** et le DataMatrix sont reconnus, après acceptation unique de la licence de la base SAM.
+- **Autres codes reconnus** (1.1) : DataMatrix allemand IFA (PZN, lot, péremption, série), NTIN et Code 39 de la PZN, AIC italien (AI 716 du DataMatrix et Code 32 du bollino), AI 714 à 717. Sans catalogue ouvert (Allemagne, Portugal, Pays-Bas…), l'app dit ce qu'elle a reconnu et retient le nom saisi une fois. Le code imprimé peut aussi être **saisi à la main**.
+- **QR officiels** (1.1) : un QR de boîte ou de notice qui mène à l'AEMPS (CIMA), à la BDPM, à l'AFMPS, à l'AIFA ou à l'EMA propose « Ouvrir la notice officielle » ; toute autre adresse est affichée et ne s'ouvre qu'après confirmation (hameçonnage).
+- **Ruptures et tensions d'approvisionnement** (1.1) publiées par l'ANSM (BDPM), l'AEMPS (CIMA) et l'AFMPS (SAM v2), sur la fiche du médicament, avec la date des données.
+- **Liens « Chercher ce code sur… »** (1.1) : liens texte vers deux pharmacies en ligne vérifiées (PZN en Allemagne, AIC en Italie), ouverts dans le navigateur ; seul le code part, rien n'est lu sur ces sites ([liens](docs/technical/links.md)).
 - **Compléments alimentaires et parapharmacie** (probiotiques, vitamines…) : catalogue hors ligne de près de 17 000 produits vendus en Europe (Open Food Facts), et **recherche en ligne facultative** d'un code inconnu (seul le numéro du code-barres est envoyé).
 - **Produits mémorisés** : un produit saisi une fois avec son code-barres est reconnu au scan suivant, y compris dans les pays non couverts par le catalogue (Pays-Bas, Allemagne, Portugal, Luxembourg…).
 - **Saisie manuelle**, toujours possible.
