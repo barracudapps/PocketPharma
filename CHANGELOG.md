@@ -4,6 +4,15 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-26
+
+### Fixed
+
+- **Android back button**: it returns to the previous screen or closes the open dialog, and only leaves the app from a main tab with nothing open (it used to close the app everywhere except the scanner). It does nothing on the PIN screen except leave the app, as before.
+- **Today screen**: in German, Dutch and other long languages the medicine name no longer shrinks to a narrow column; the Taken / Skip buttons move under the name when they do not fit beside it (checked at 360 dp).
+- **No trademarks in the visuals**: the example data, store screenshots, README images and promo video use generic names (INN and strength, e.g. "Paracetamol 1000 mg").
+- **Public contact address**: contact@barracudapps.com in the Play listing and the legal pages.
+
 ## [1.1.0] - 2026-12-26
 
 ### Added
