@@ -200,7 +200,7 @@ pub fn days_of_stock_left(v: &Vault, item_id: &str, today: NaiveDate) -> Option<
         .filter(|r| r.item_id.as_deref() == Some(item_id) && r.is_running(today))
         .map(|r| r.dose * times_on(r, today).len() as f64)
         .sum();
-    (per_day > 0.0).then(|| item.quantity / per_day)
+    (per_day > 0.0).then_some(item.quantity / per_day)
 }
 
 #[cfg(test)]
