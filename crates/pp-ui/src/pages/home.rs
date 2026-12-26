@@ -191,7 +191,7 @@ fn DoseRow(dose: DueDose) -> impl IntoView {
             </span>
             {match status {
                 None => view! {
-                    <span class="row gap">
+                    <span class="row gap dose-actions">
                         <button class="btn btn-small btn-primary" type="button" on:click=move |_| answer(IntakeStatus::Taken)>
                             <Icon name="check" size=18/>" "{tr("home.taken")}
                         </button>
@@ -199,7 +199,7 @@ fn DoseRow(dose: DueDose) -> impl IntoView {
                     </span>
                 }.into_any(),
                 Some(s) => view! {
-                    <span class="row gap">
+                    <span class="row gap dose-actions">
                         <span class=if s == IntakeStatus::Taken { "badge badge-ok" } else { "badge badge-info" }>
                             {tr(if s == IntakeStatus::Taken { "home.taken" } else { "home.skipped" })}
                         </span>
@@ -251,9 +251,11 @@ fn AsNeededRow(regimen: pp_core::model::Regimen) -> impl IntoView {
                     Err(None) => Some(view! { <span class="badge badge-danger">{tr("home.daily_cap")}</span> }.into_any()),
                 }}
             </span>
-            <button class="btn btn-small btn-primary" type="button" disabled=move || allowed.get().is_err() on:click=take>
-                {move || tr("home.take_now")}
-            </button>
+            <span class="row gap dose-actions">
+                <button class="btn btn-small btn-primary" type="button" disabled=move || allowed.get().is_err() on:click=take>
+                    {move || tr("home.take_now")}
+                </button>
+            </span>
         </li>
     }
 }
